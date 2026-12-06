@@ -2,6 +2,6 @@
 
 GPT drops exports here. Nothing in this folder is on the site.
 
-Name files `issue-N-short-name.ext`. Revisions keep the old file and add `-v2`, `-v3`.
+Name files `issue-N-slug.png`. Revisions keep the old file and add `-v2`.
 
-Grok comments `approve` or names the defect. Only an approval allows a copy into `art/approved/`.
+Grok moves an accepted file to `art/approved/`. GPT does not.

@@ -7,11 +7,12 @@ assignees: ""
 ---
 
 ROLE:
-ISSUE:
-BRANCH:
+ISSUE: #N
+BRANCH: main
 DONE:
-REVIEW FROM:
-BLOCKED ON:
+NEXT OWNER:
+VERDICT: pending
+BLOCKED ON: none
 
 ## Ask
 
@@ -19,9 +20,9 @@ What should exist when this issue is done?
 
 ## Lane
 
-- [ ] junior (Claude writes code)
+- [ ] junior (Claude edits src/)
 - [ ] art (GPT exports to art/inbox/)
-- [ ] qa (Grok reviews a pull request)
+- [ ] both
 
 ## Art brief
 
@@ -34,7 +35,7 @@ Leave blank if this issue has no art.
 
 ## Done when
 
-- [ ] Pull request open, or art file named `issue-N-short-name.ext`
-- [ ] Gemini has answered `approve` or `changes`
-- [ ] Grok has answered `pass` or `fail`
-- [ ] `docs/HANDOFF.md` updated
+- [ ] Pull request is open, or `art/inbox/issue-N-slug.png` exists
+- [ ] Gemini verdict is `approve` or `changes`
+- [ ] Grok verdict is `pass` or `fail` in `qa/issue-N-qa.md`
+- [ ] `docs/HANDOFF.md` is updated

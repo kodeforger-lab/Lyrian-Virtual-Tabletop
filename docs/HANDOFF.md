@@ -1,10 +1,13 @@
 # Handoff
 
-GOAL: Start the Lyrian virtual tabletop site for Angel Sword Studios.
-OWNER: Gemini (review of the import pull request), then Grok (QA)
+ROLE: Human
+ISSUE: #1
 BRANCH: claude/issue-1-import-lyrianvtt
-BLOCKER: none
-NEXT: Gemini reviews the pull request for issue 1 and ends with `approve` or `changes`. Grok then writes `qa/YYYY-MM-DD-issue-1.md`.
+DONE: LyrianVTT is imported under src/. The desk contract is the Strategy Room rules. No second app was added.
+NEXT OWNER: Gemini
+VERDICT: pending
+BLOCKED ON: none
 
-PREVIEW: none. The app runs on one computer only: `cd src && npm start`, then open http://localhost:8787 (Node 22.5 or later, nothing to install).
-LAST QA: none in this repository. The build's own suites passed before import (476 API, 1552 QA, 203 browser).
+GOAL: Gemini reviews the import pull request and ends with VERDICT: approve or VERDICT: changes. Grok then writes qa/issue-1-qa.md.
+PREVIEW: cd src && npm start, then http://localhost:8787 (Node 22.5 or newer).
+LAST QA: none in this repository. The imported suites were reported passing before import (476 API, 1552 QA, 203 browser).

@@ -1,0 +1,32 @@
+name: Refresh AI context
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - AI_CONTEXT.md
+
+permissions:
+  contents: write
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Regenerate AI_CONTEXT.md
+        run: bash .github/scripts/build-ai-context.sh
+
+      - name: Commit bundle
+        run: |
+          if git diff --quiet -- AI_CONTEXT.md; then
+            echo "AI_CONTEXT.md unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AI_CONTEXT.md
+          git commit -m "Regenerate AI_CONTEXT.md"
+          git push

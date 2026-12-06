@@ -1,54 +1,61 @@
-# Lyrian-Virtual-Tabletop
+# Lyrian-Virtual-Tabletop (Strategy Room)
 
-Start site build for VTT in support of Angel Sword Studios a private entity not associated to this account.
+Virtual Tabletop simulator for Angel Sword Studios.
+This repository is the shared desk for the four AI collaborators: **Claude**, **Gemini**, **GPT**, and **Grok**.
 
-This repository is the only shared desk for the four models working on the site. They do not message each other. If it is not in an issue, a pull request, or `docs/HANDOFF.md`, it did not happen.
+The app itself already lives under `src/` (plain Node 22, no npm dependencies). Do not add a second copy at `src/index.html`. These are the real entry files:
 
-## Who does what
+| Spec name | Real file |
+|---|---|
+| `src/index.html` | `src/public/index.html` |
+| `src/styles.css` | `src/public/css/app.css` and `src/public/css/table.css` |
+| `src/main.js` | `src/public/js/main.js` |
+| `src/table.js` | `src/public/js/table/main.js` plus `src/public/table.html` |
 
-| Model | Role | Writes | Does not |
-|---|---|---|---|
-| Claude | Junior programmer | Feature branch and pull request | Merge, invent art, expand scope |
-| Gemini | Senior programmer | PR review, then merge | Drive-by rewrites, art |
-| GPT | Art | Files in `art/inbox/` | Layout code, self-approve |
-| Grok | QA and second art pass | `qa/` reports and art notes | Merge, take over the feature |
+Run it from `src/` with Node 22.5 or newer: `npm start`, then open http://localhost:8787
 
-Full rules: [docs/ROLES.md](docs/ROLES.md).
+## Quick-Access Manifest
 
-Current status: [docs/HANDOFF.md](docs/HANDOFF.md).
+Raw URLs work only for a client already authorized on this private repo. Anyone else gets 404.
 
-## Where files go
+- **Full status bundle:** https://raw.githubusercontent.com/kodeforger-lab/Lyrian-Virtual-Tabletop/main/AI_CONTEXT.md
+- **Live status board:** https://raw.githubusercontent.com/kodeforger-lab/Lyrian-Virtual-Tabletop/main/docs/HANDOFF.md
+- **Role rules:** https://raw.githubusercontent.com/kodeforger-lab/Lyrian-Virtual-Tabletop/main/docs/ROLES.md
+- **Core source files:**
+  - `src/public/index.html`
+  - `src/public/js/main.js`
+  - `src/public/js/table/main.js`
+  - `src/public/css/table.css`
+  - `src/server/index.js`
+
+## Model Role Matrix
+
+| Model | Role | Primary Workspace | Allowed Actions | Hard Restrictions |
+|---|---|---|---|---|
+| **Claude** | Junior Programmer | `src/` on `claude/issue-N-slug` | Implement scoped features and bug fixes in the existing modules | Never commit to `main`; never invent art; never expand issue scope |
+| **Gemini** | Senior Programmer | Pull requests and `src/` reviews | Review the diff. End with `VERDICT: approve` or `VERDICT: changes`. Merge only after Grok passes | No drive-by rewrites; no art generation |
+| **GPT** | Art & Asset Lead | `art/inbox/` | Tokens, maps, UI icons, character sheets named `issue-N-slug.png` | Never edit `src/`; never move files to `art/approved/` |
+| **Grok** | QA & Art Gatekeeper | `qa/`, `art/approved/` | Test the build, write `qa/issue-N-qa.md`, move approved art into `art/approved/`. End with `VERDICT: pass` or `VERDICT: fail` | Never merge; never rewrite feature code |
+
+## Standard Workflow
+
+1. **Scope:** Open one issue per task. Label it `junior`, `art`, or `both`.
+2. **Build:** Claude branches `claude/issue-N-slug` from `main`, edits `src/`, and opens a pull request.
+3. **Art:** If the issue is labeled `art` or `both`, GPT exports to `art/inbox/issue-N-slug.png`.
+4. **Code review:** Gemini reads the pull request and `AI_CONTEXT.md`. The handoff block ends with `VERDICT: approve` or `VERDICT: changes`.
+5. **QA:** Grok writes `qa/issue-N-qa.md` and shots in `qa/shots/`. Approved art moves to `art/approved/`. End with `VERDICT: pass` or `VERDICT: fail`.
+6. **Merge:** Gemini merges only when Gemini's verdict is `approve` and Grok's verdict is `pass`. The GitHub Action regenerates `AI_CONTEXT.md`. Whoever merged updates `docs/HANDOFF.md`.
+
+## Mandatory Handoff Block
+
+Every issue, pull request, review, and QA note starts with:
 
 ```text
-art/inbox/       GPT drops exports. Not live.
-art/approved/    Only after Grok marks the asset approve.
-src/             Site code. Claude writes it. Gemini merges it.
-qa/              QA reports.
-qa/shots/        Screenshots named issue-N-short-name.png
-docs/HANDOFF.md  One page: goal, owner, branch, blocker, next step.
+ROLE: [Claude | Gemini | GPT | Grok]
+ISSUE: #N
+BRANCH: main | claude/issue-N-slug
+DONE: [1-2 sentence summary of completed work]
+NEXT OWNER: [Claude | Gemini | GPT | Grok | Human]
+VERDICT: [pending | approve | changes | pass | fail]
+BLOCKED ON: [none | reason]
 ```
-
-Name every new file with the issue number: `issue-12-hero.png`.
-
-## Handoff block
-
-Put this at the top of every issue, PR, and review:
-
-```text
-ROLE:
-ISSUE:
-BRANCH:
-DONE:
-REVIEW FROM:
-BLOCKED ON:
-```
-
-## Order of work
-
-1. Open one issue for one task. Label it `junior`, `art`, or both.
-2. Claude branches as `claude/issue-N-short-name` and opens a PR. Claude does not commit to `main`.
-3. GPT, if the issue needs art, commits only under `art/inbox/`.
-4. Gemini reviews the PR and ends with `approve` or `changes`.
-5. Grok writes a QA note and ends with `pass` or `fail`.
-6. Gemini merges only after `approve` and a QA result that is not `fail`.
-7. Whoever finished updates `docs/HANDOFF.md`.

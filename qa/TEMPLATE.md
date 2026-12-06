@@ -1,9 +1,10 @@
-# QA issue-N
-
 ROLE: Grok
-ISSUE:
+ISSUE: #N
 BRANCH:
-PREVIEW:
+DONE:
+NEXT OWNER:
+VERDICT: fail
+BLOCKED ON: none
 
 ## Steps
 
@@ -15,10 +16,4 @@ PREVIEW:
 
 ## Art
 
-approve
-
-or name the defect. Delete the line that does not apply.
-
-## Result
-
-fail
+Name the file moved to art/approved/, or name the defect.

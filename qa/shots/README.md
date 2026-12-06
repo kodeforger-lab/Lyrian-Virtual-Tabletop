@@ -1,3 +1,3 @@
 # QA shots
 
-Screenshots only. Name them `issue-N-short-name.png`.
+Screenshots only. Name them `issue-N-slug.png`.
