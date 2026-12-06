@@ -3,6 +3,8 @@
 Virtual Tabletop simulator for Angel Sword Studios.
 This repository is the shared desk for the four AI collaborators: **Claude**, **Gemini**, **GPT**, and **Grok**.
 
+The repo is public so Gemini can read it without a GitHub login. Do not put tokens, passwords, or private customer data in it.
+
 The app itself already lives under `src/` (plain Node 22, no npm dependencies). Do not add a second copy at `src/index.html`. These are the real entry files:
 
 | Spec name | Real file |
@@ -16,7 +18,7 @@ Run it from `src/` with Node 22.5 or newer: `npm start`, then open http://localh
 
 ## Quick-Access Manifest
 
-Raw URLs work only for a client already authorized on this private repo. Anyone else gets 404.
+These raw URLs are public. Gemini can fetch them directly.
 
 - **Full status bundle:** https://raw.githubusercontent.com/kodeforger-lab/Lyrian-Virtual-Tabletop/main/AI_CONTEXT.md
 - **Live status board:** https://raw.githubusercontent.com/kodeforger-lab/Lyrian-Virtual-Tabletop/main/docs/HANDOFF.md
