@@ -1,0 +1,15 @@
+{
+ "console": [],
+ "network": [
+  "^404 POST \\S+/api/games/join-by-code$",
+  "^404 GET \\S+/api/games/gam_\\w+$",
+  "^404 GET \\S+/api/characters/chr_\\w+$",
+  "^GET \\S+/api/world-map/events net::ERR_ABORTED$"
+ ],
+ "_why": [
+  "join-by-code with an invalid or rotated code answers 404 by contract (docs/API.md 5); the audit and flows visit invite/NOSUCHCODE on purpose.",
+  "a private game answers 404 to non-members (docs/API.md 5); the audit and flows open the fixture room as staff/outsider on purpose.",
+  "a character is readable only by its owner or the GM of the game it is active in (docs/API.md 7); staff and outsiders get 404 on purpose.",
+  "the world map page closes its live channel when the tab is hidden or the person leaves the page (v0.3.9); the browser reports a closed stream as an aborted request."
+ ]
+}

@@ -1,0 +1,491 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Button style choices - LyrianVTT</title>
+<style>/* =============================================================================
+   LyrianVTT design tokens                                   owner: Wayfinder (UX)
+   Prism consumes this file and never edits it. Ask in team/COMMS.md for changes.
+   Contrast of every text/background pair is verified by docs/ux/tools/contrast.py
+   and recorded in docs/ux/contrast.md. Run it after any colour change.
+
+   HOW TO SWITCH (all attributes go on <html>):
+     data-theme    = dark | light | system        (default dark; "system" follows the OS)
+     data-flow     = hearth | chronicle | workbench   (site navigation model, see docs/ux/flow-*.md)
+     data-table    = classic | command | theater      (table layout, see docs/ux/flow-*.md; defaults
+                                                       to the table layout paired with data-flow, but
+                                                       it is a separate attribute so they can be mixed)
+     data-density  = comfortable | compact            (optional override of the flow's density)
+     data-textsize = standard | large | xlarge        (Account > Text size; scales every rem)
+     data-motion   = auto | reduce                    (auto follows the OS; reduce is the in-app switch)
+     data-phonenav = drawer | tabs                    (phones only: slide-over sidebar vs bottom tab bar; Chronicle always uses tabs)
+
+   BREAKPOINTS (custom properties cannot be used inside @media, so write the literal values):
+     phone    : max-width 599px        (test size 390 x 844)
+     tablet   : 600px to 1023px        (test size 820 x 1180)
+     compact  : 1024px to 1279px       (test size 1024 x 768)
+     desktop  : min-width 1280px       (test size 1440 x 900)
+     wide     : min-width 1600px
+   Use mobile-first min-width queries. Pointer queries are separate from width:
+     @media (pointer: coarse)  -> touch: every control gets --target-touch (44px).
+     @media (hover: none)      -> never put information only in a hover tooltip.
+     @media (prefers-reduced-motion: reduce), (prefers-contrast: more), (forced-colors: active)
+   Height matters for the table: @media (max-height: 520px) is "landscape phone".
+
+   RULES FOR COMPONENTS
+     1. No raw colours, font sizes, radii or z-index numbers in component CSS. Use tokens.
+     2. Body text uses --text on --surface-*; never --text-muted for anything the user must read
+        to act (muted is for secondary captions and meets AA, but keep it short).
+     3. Colour is never the only signal: pair every status colour with a word or an icon.
+     4. System fonts only. The owner may later supply a self-hosted display font: add an
+        @font-face pointing at a same-origin file and put its name first in --font-display.
+   ============================================================================= */
+
+/* ---------------------------------------------------------------------------
+   1. COLOUR. Dark is the default and the brand look (matches the official site).
+   --------------------------------------------------------------------------- */
+/*@dark*/
+:root,
+[data-theme="dark"]{
+  color-scheme:dark;
+
+  /* surfaces, darkest to lightest */
+  --surface-deep:#05060b;     /* map letterbox, behind canvases */
+  --surface-bar:#0a0b14;      /* top bars, tracks */
+  --surface-0:#0d0f1a;        /* page */
+  --surface-1:#141624;        /* cards, panels */
+  --surface-2:#1b1e30;        /* inputs, nested panels */
+  --surface-3:#262a40;        /* hover, selected nav, raised */
+
+  /* text */
+  --text-bright:#fff8ee;      /* headings */
+  --text:#e8dcc8;             /* body */
+  --text-muted:#a89c8a;       /* captions, helper text */
+  --text-disabled:#7c7566;    /* exempt from contrast, still legible */
+  --placeholder:#a89c8a;
+
+  /* brand accent (gold) */
+  --accent:#dfb858;           /* gold: links, primary button fill, active marks */
+  --accent-hover:#ecc970;
+  --accent-ink:#14100a;       /* text on a gold fill */
+
+  /* status and role colours (always pair with a word or icon) */
+  --info:#5bb5a6;             /* teal */
+  --danger:#e07a6a;
+  --danger-solid:#a8382a;     /* fill for a destructive confirm button */
+  --danger-ink:#fff8ee;       /* label on --danger-solid, same in both themes */
+  --success:#8fbf6a;
+  --role-player:#5bb5a6;
+  --role-gm:#dfb858;
+  --role-staff:#b7a6ff;       /* staff space is violet so it never looks like the player site */
+  --role-spectator:#9aa7c7;
+  --staff-bg:#1a1630;         /* tint behind the staff chrome */
+
+  /* control boundaries (WCAG 1.4.11: at least 3:1 against the surface they sit on) */
+  --border-ui:#8a8470;
+  --line:rgba(223,184,88,.2);         /* decorative dividers only */
+  --line-strong:rgba(223,184,88,.5);  /* decorative emphasis only */
+
+  /* focus */
+  --focus:#7fd9c9;
+  --focus-halo:rgba(5,6,11,.9);
+
+  /* overlays */
+  --scrim:rgba(5,6,11,.75);
+  --glass:rgba(20,22,36,.8);          /* decoration only, never behind small text */
+  --glass-top:rgba(20,22,36,.96);
+  --hud-bg:rgba(13,15,26,.9);         /* translucent table HUD: text allowed, alpha must stay >= .85 */
+  --fade:rgba(13,15,26,.92);
+
+  /* table resource bars and token rings (graphics, 3:1 against track and panel) */
+  --hp:#d4685b;
+  --mana:#5a8fd6;
+  --rp:#d9a441;
+  --ap:#8fbf6a;
+  --shield:#9aa7c7;
+  --track:#0a0b14;
+  --ring-player:#5bb5a6;
+  --ring-npc:#e07a6a;
+
+  /* elevation */
+  --shadow-1:0 1px 2px rgba(0,0,0,.45);
+  --shadow-2:0 6px 18px rgba(0,0,0,.5);
+  --shadow-3:0 16px 40px rgba(0,0,0,.6);
+}
+
+/*@light*/
+[data-theme="light"]{
+  color-scheme:light;
+  --surface-deep:#d8cdb2;
+  --surface-bar:#e3d8bf;
+  --surface-0:#f3ede0;
+  --surface-1:#fbf6ea;
+  --surface-2:#efe6d2;
+  --surface-3:#e6dcc4;
+
+  --text-bright:#14100a;
+  --text:#2d2720;
+  --text-muted:#5f5646;
+  --text-disabled:#8a826f;
+  --placeholder:#5f5646;
+
+  --accent:#7a5811;
+  --accent-hover:#664a0e;
+  --accent-ink:#fffaf0;
+
+  --info:#236a60;
+  --danger:#a63826;
+  --danger-solid:#a8382a;
+  --danger-ink:#fff8ee;
+  --success:#336a23;
+  --role-player:#236a60;
+  --role-gm:#7a5811;
+  --role-staff:#5a3db3;
+  --role-spectator:#4a5678;
+  --staff-bg:#ece6fa;
+
+  --border-ui:#7b6f58;
+  --line:rgba(110,80,20,.25);
+  --line-strong:rgba(110,80,20,.55);
+
+  --focus:#1d6a5f;
+  --focus-halo:rgba(255,251,240,.95);
+
+  --scrim:rgba(40,32,18,.5);
+  --glass:rgba(255,251,240,.9);
+  --glass-top:rgba(251,246,234,.97);
+  --hud-bg:rgba(251,246,234,.92);
+  --fade:rgba(243,237,224,.92);
+
+  --hp:#a63826;
+  --mana:#2f63ad;
+  --rp:#8c5f07;
+  --ap:#336a23;
+  --shield:#4a5678;
+  --track:#d9ccae;
+  --ring-player:#236a60;
+  --ring-npc:#a63826;
+
+  --shadow-1:0 1px 2px rgba(60,45,15,.18);
+  --shadow-2:0 6px 18px rgba(60,45,15,.2);
+  --shadow-3:0 16px 40px rgba(60,45,15,.25);
+}
+
+/* "system": follow the OS. Same values as the light block above. */
+@media (prefers-color-scheme: light){
+  :root[data-theme="system"]{
+    color-scheme:light;
+    --surface-deep:#d8cdb2; --surface-bar:#e3d8bf; --surface-0:#f3ede0; --surface-1:#fbf6ea; --surface-2:#efe6d2; --surface-3:#e6dcc4;
+    --text-bright:#14100a; --text:#2d2720; --text-muted:#5f5646; --text-disabled:#8a826f; --placeholder:#5f5646;
+    --accent:#7a5811; --accent-hover:#664a0e; --accent-ink:#fffaf0;
+    --info:#236a60; --danger:#a63826; --danger-solid:#a8382a; --danger-ink:#fff8ee; --success:#336a23;
+    --role-player:#236a60; --role-gm:#7a5811; --role-staff:#5a3db3; --role-spectator:#4a5678; --staff-bg:#ece6fa;
+    --border-ui:#7b6f58; --line:rgba(110,80,20,.25); --line-strong:rgba(110,80,20,.55);
+    --focus:#1d6a5f; --focus-halo:rgba(255,251,240,.95);
+    --scrim:rgba(40,32,18,.5); --glass:rgba(255,251,240,.9); --glass-top:rgba(251,246,234,.97); --hud-bg:rgba(251,246,234,.92); --fade:rgba(243,237,224,.92);
+    --hp:#a63826; --mana:#2f63ad; --rp:#8c5f07; --ap:#336a23; --shield:#4a5678; --track:#d9ccae; --ring-player:#236a60; --ring-npc:#a63826;
+    --shadow-1:0 1px 2px rgba(60,45,15,.18); --shadow-2:0 6px 18px rgba(60,45,15,.2); --shadow-3:0 16px 40px rgba(60,45,15,.25);
+  }
+}
+
+/* High-contrast preference: stronger boundaries, no translucency behind text. */
+@media (prefers-contrast: more){
+  :root{ --text-muted:var(--text); --border-ui:var(--text); --hud-bg:var(--surface-1); --glass:var(--surface-1); --glass-top:var(--surface-1); }
+}
+
+/* ---------------------------------------------------------------------------
+   2. TYPOGRAPHY. System fonts only (no network at runtime).
+   --------------------------------------------------------------------------- */
+:root{
+  --font-display:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif;
+  --font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --font-mono:ui-monospace,'SF Mono','Cascadia Mono','Segoe UI Mono',Consolas,monospace;
+
+  /* scale in rem, so Account > Text size scales everything. 12px is the floor: no 10-11px text. */
+  --text-xs:.75rem;     /* 12  chips, captions */
+  --text-sm:.8125rem;   /* 13  helper text, table dense */
+  --text-md:var(--text-base);  /* body, set per flow below */
+  --text-lg:1.0625rem;  /* 17  card titles, lead text */
+  --text-xl:1.25rem;    /* 20  h3 */
+  --text-2xl:1.5rem;    /* 24  h2 */
+  --text-3xl:1.875rem;  /* 30  h1 */
+  --text-4xl:2.375rem;  /* 38  hero */
+  --text-base:.9375rem; /* 15  default body */
+
+  --leading-tight:1.2;
+  --leading-snug:1.35;
+  --leading-body:1.5;
+  --tracking-display:.06em;   /* uppercase-ish engraved headings, as the official site */
+  --tracking-caps:.12em;      /* eyebrows and chips */
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-strong:600;
+
+  /* legacy names used by the prototype CSS and Prism's first draft */
+  --display:var(--font-display);
+  --deco:var(--font-display);
+  --body:var(--font-body);
+}
+html{ font-size:100%; }
+html[data-textsize="large"]{ font-size:112.5%; }
+html[data-textsize="xlarge"]{ font-size:125%; }
+
+/* ---------------------------------------------------------------------------
+   3. SPACE, SHAPE, SIZE. Everything scales with --density (set by the flow).
+   --------------------------------------------------------------------------- */
+:root{
+  --density:1;
+  --space-1:calc(.25rem * var(--density));   /*  4 */
+  --space-2:calc(.5rem * var(--density));    /*  8 */
+  --space-3:calc(.75rem * var(--density));   /* 12 */
+  --space-4:calc(1rem * var(--density));     /* 16 */
+  --space-5:calc(1.25rem * var(--density));  /* 20 */
+  --space-6:calc(1.5rem * var(--density));   /* 24 */
+  --space-8:calc(2rem * var(--density));     /* 32 */
+  --space-10:calc(2.5rem * var(--density));  /* 40 */
+  --space-12:calc(3rem * var(--density));    /* 48 */
+  --space-16:calc(4rem * var(--density));    /* 64 */
+
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:14px;
+  --radius-pill:999px;
+  --border-w:1px;
+
+  /* interactive size: 40 with a mouse, 44 on touch (raised below). Never smaller than --target-min. */
+  --target-min:32px;      /* absolute floor for a pointer control, WCAG 2.2 requires 24 */
+  --target-touch:44px;    /* WCAG AAA and Apple/Google guidance; our rule for touch */
+  --control-h:40px;
+  --icon-sm:16px;
+  --icon-md:20px;
+  --icon-lg:24px;
+
+  --focus-w:2px;
+  --focus-offset:2px;
+}
+@media (pointer: coarse){
+  :root{ --control-h:var(--target-touch); --target-min:var(--target-touch); }
+}
+
+/* ---------------------------------------------------------------------------
+   4. MOTION. Durations collapse to ~0 for reduced motion (OS setting or in-app switch).
+   --------------------------------------------------------------------------- */
+:root{
+  --dur-fast:120ms;
+  --dur:200ms;
+  --dur-slow:320ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-in-out:cubic-bezier(.45,0,.2,1);
+  --transition-ui:var(--dur) var(--ease-out);
+  --scroll-behavior:smooth;
+}
+@media (prefers-reduced-motion: reduce){
+  :root{ --dur-fast:.01ms; --dur:.01ms; --dur-slow:.01ms; --scroll-behavior:auto; }
+}
+html[data-motion="reduce"]{ --dur-fast:.01ms; --dur:.01ms; --dur-slow:.01ms; --scroll-behavior:auto; }
+html[data-motion="auto"]{ /* follows the OS rule above; kept so Prism can set it explicitly */ }
+html{ scroll-behavior:var(--scroll-behavior); }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after{
+  animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important;
+}
+
+/* ---------------------------------------------------------------------------
+   5. Z-INDEX SCALE. Only these values. Floating table windows use
+      calc(var(--z-window) + n) where n is their stacking order (0 to 40).
+   --------------------------------------------------------------------------- */
+:root{
+  --z-base:0;
+  --z-raised:10;      /* sticky headers inside a panel, map HUD chips */
+  --z-sticky:100;     /* top bar, ribbon, tab strip, bottom tab bar */
+  --z-rail:150;       /* table tool rail, docked panels */
+  --z-drawer:300;     /* slide-over sidebar, bottom sheets, context rail on tablet */
+  --z-window:400;     /* floating table windows (400 to 440) */
+  --z-popover:500;    /* menus, command palette results, dropdowns */
+  --z-tooltip:600;
+  --z-modal:700;      /* dialog and its scrim */
+  --z-toast:800;
+  --z-skip:900;       /* skip link, always on top when focused */
+}
+
+/* ---------------------------------------------------------------------------
+   6. FOCUS RING AND BASE ACCESSIBILITY HELPERS
+      Zero specificity (:where) so a component can restyle deliberately.
+   --------------------------------------------------------------------------- */
+:where(a,button,input,select,textarea,summary,[tabindex],[role="button"],[role="tab"],[role="menuitem"],[role="switch"]):focus-visible{
+  outline:var(--focus-w) solid var(--focus);
+  outline-offset:var(--focus-offset);
+  box-shadow:0 0 0 calc(var(--focus-w) + var(--focus-offset) + 1px) var(--focus-halo);
+  border-radius:var(--radius-sm);
+}
+:where(a,button,input,select,textarea,summary,[tabindex],[role="button"],[role="tab"],[role="menuitem"],[role="switch"]):focus:not(:focus-visible){ outline:none; }
+@media (forced-colors: active){
+  :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{ outline:3px solid Highlight; box-shadow:none; }
+}
+/* When a target is smaller than --target-touch, give it an invisible hit area. */
+.hit-44{ position:relative; }
+.hit-44::after{ content:""; position:absolute; inset:50% auto auto 50%; width:max(100%,var(--target-touch)); height:max(100%,var(--target-touch)); transform:translate(-50%,-50%); }
+
+/* ---------------------------------------------------------------------------
+   7. FLOW VARIANTS. Geometry and density only. Colours never change per flow.
+      Hearth    : left sidebar + dashboard hub + command palette
+      Chronicle : guided journey, next-step ribbon, context rail, bottom tab bar on phones
+      Workbench : dock + page tabs + docked side panel
+      Tokens a flow does not use are 0 so shared CSS can calc() with them safely.
+   --------------------------------------------------------------------------- */
+:root,[data-flow]{
+  --topbar-h:56px;
+  --sidebar-w:0px;
+  --sidebar-w-collapsed:0px;
+  --ribbon-h:0px;
+  --tabstrip-h:0px;
+  --activitybar-w:0px;
+  --dock-w:0px;
+  --context-w:0px;
+  --tabbar-h:0px;           /* bottom tab bar, phones only */
+  --content-max:72rem;
+  --page-pad:var(--space-6);
+  --card-pad:var(--space-5);
+  --section-gap:var(--space-6);
+}
+[data-flow="hearth"]{
+  --density:1;
+  --text-base:.9375rem;                 /* 15px */
+  --topbar-h:56px;
+  --sidebar-w:15.5rem;                  /* 248px, >= 1024; icon-only (--sidebar-w-collapsed) at 600-1023; drawer on phone */
+  --sidebar-w-collapsed:4.5rem;
+  --content-max:70rem;
+  --page-pad:var(--space-6);
+  --card-pad:var(--space-5);
+  --section-gap:var(--space-6);
+  --radius-md:10px; --radius-lg:14px;
+}
+[data-flow="chronicle"]{
+  --density:1.1;
+  --text-base:1rem;                     /* 16px: roomier, one guided column */
+  --topbar-h:60px;
+  --ribbon-h:56px;                      /* next-step ribbon under the top bar */
+  --context-w:20rem;                    /* 320px context rail (recap, schedule, inbox); a drawer below 1280 */
+  --content-max:52rem;                  /* narrow reading column */
+  --page-pad:var(--space-6);
+  --card-pad:var(--space-6);
+  --section-gap:var(--space-8);
+  --radius-md:12px; --radius-lg:18px;
+}
+[data-flow="workbench"]{
+  --density:.85;
+  --text-base:.875rem;                  /* 14px: dense */
+  --topbar-h:44px;
+  --tabstrip-h:40px;                    /* page tabs */
+  --activitybar-w:3.5rem;               /* 56px icon bar, left */
+  --dock-w:22.5rem;                     /* 360px docked side panel, right (280px min, resizable) */
+  --content-max:none;
+  --page-pad:var(--space-4);
+  --card-pad:var(--space-4);
+  --section-gap:var(--space-4);
+  --control-h:34px;                     /* coarse pointers still get 44 (rule below) */
+  --radius-sm:4px; --radius-md:6px; --radius-lg:8px;
+}
+@media (pointer: coarse){
+  [data-flow="workbench"]{ --control-h:var(--target-touch); }
+}
+@media (max-width:599px){
+  [data-flow]{ --page-pad:var(--space-4); --card-pad:var(--space-4); --section-gap:var(--space-5); --sidebar-w:0px; --context-w:0px; --dock-w:0px; --activitybar-w:0px; }
+  [data-flow="chronicle"]{ --ribbon-h:52px; --tabbar-h:64px; }       /* Chronicle: bottom tab bar on phones */
+  html[data-phonenav="tabs"]{ --tabbar-h:64px; }                       /* any flow can opt in (DECISION.md amendment for Hearth) */
+  [data-flow="workbench"]{ --tabstrip-h:44px; --density:1; --text-base:.9375rem; }
+  /* Hearth on phones: top bar + slide-over sidebar + sticky Play button. DECISION.md recommends also setting <html data-phonenav="tabs"> for the bottom tab bar. */
+}
+@media (min-width:600px) and (max-width:1023px){
+  [data-flow="hearth"]{ --sidebar-w:var(--sidebar-w-collapsed); }   /* icon rail, labels on focus/hover and in the Menu button */
+  [data-flow="chronicle"]{ --context-w:0px; --tabbar-h:0px; }       /* context rail becomes a drawer */
+  [data-flow="workbench"]{ --dock-w:0px; }                          /* dock becomes a drawer */
+}
+@media (min-width:1024px) and (max-width:1279px){
+  [data-flow="chronicle"]{ --context-w:0px; }                       /* context rail is a drawer under 1280 */
+  [data-flow="workbench"]{ --dock-w:18rem; }
+}
+
+/* ---------------------------------------------------------------------------
+   8. TABLE LAYOUT VARIANTS. Geometry for the game table (see docs/ux/flow-*.md).
+      Panels and windows must never be wider than the stage allows:
+      min stage width is --table-stage-min; when a docked panel would breach it, the panel
+      becomes a floating window or offers "Open in a new window" (docs/ux/README.md section 4).
+   --------------------------------------------------------------------------- */
+:root,[data-table]{
+  --table-top-h:48px;        /* top bar: campaign, scene, session controls, menu */
+  --table-ribbon-h:44px;     /* initiative ribbon, always visible (all layouts) */
+  --table-rail-w:64px;       /* tool rail, buttons are 44px */
+  --table-chat-w:340px;
+  --table-chat-min:260px;
+  --table-chat-max:560px;
+  --table-strip-h:112px;     /* player quick bar (bars + abilities) */
+  --table-strip-gm-h:148px;  /* GM scene planner strip, collapsible to 40px */
+  --table-dock-w:380px;      /* docked sheet / GM panel */
+  --table-stage-min:560px;   /* below this the stage refuses another docked panel */
+  --table-window-min-w:320px;
+  --table-window-min-h:240px;
+  --table-sheet-drawer-h:46vh;
+  --table-hud-alpha:.9;
+  --table-hud-blur:6px;
+}
+[data-table="classic"]{
+  /* rail left, chat right, strip bottom, panels dock beside the rail, sheet docks between stage and chat */
+  --table-rail-w:64px;
+  --table-chat-w:340px;
+}
+[data-table="command"]{
+  /* top toolbar with labels, drawers slide in from the right/bottom, sheet is a bottom drawer */
+  --table-top-h:56px;
+  --table-rail-w:0px;
+  --table-chat-w:0px;        /* chat is a drawer; it opens at --table-drawer-w */
+  --table-drawer-w:360px;
+  --table-strip-h:0px;
+}
+[data-table="theater"]{
+  /* map fills the window; translucent HUD; panels auto-hide; pop-outs are the default for big panels */
+  --table-top-h:0px;
+  --table-rail-w:0px;
+  --table-chat-w:0px;
+  --table-strip-h:0px;
+  --table-hud-alpha:.9;
+}
+@media (max-width:1023px){
+  :root,[data-table]{ --table-chat-w:0px; --table-rail-w:0px; --table-strip-h:0px; --table-dock-w:0px; }   /* below 1024 only bottom bar + sheets exist */
+}
+@media (min-width:1024px) and (max-width:1279px){
+  [data-table="classic"]{ --table-chat-w:288px; --table-dock-w:340px; }
+}
+
+*{box-sizing:border-box}body{margin:0;background:var(--surface-0);color:var(--text);font-family:var(--font-body,system-ui,sans-serif);line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:var(--font-display);color:var(--text-bright);margin:.2em 0}
+h2{font-family:var(--font-display);color:var(--text-bright);margin:0 0 4px;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+h3{margin:0 0 8px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:600}
+.sub{color:var(--text-muted);margin:0 0 14px}.note{color:var(--text-muted);font-size:.8rem;margin:8px 0 0}
+.how{background:var(--surface-1);border:1px solid var(--line-strong);border-radius:10px;padding:14px 18px;margin:16px 0 26px}.how b{color:var(--text-bright)}
+.letter{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:18px}
+.style{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.fam{margin-top:14px}.row{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:58px}.cap{font-size:.7rem;color:var(--text-muted);text-align:center;max-width:78px;line-height:1.2}
+.b{display:inline-flex;align-items:center;justify-content:center;font:inherit;padding:0;background:none;border:0;cursor:default;transition:border-color .15s,box-shadow .15s,color .15s}
+.A{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface-0);color:var(--accent)}
+.A.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.B{border:1px solid var(--line-strong);border-radius:50px;padding:6px 13px;font-size:.8125rem;color:var(--text)}
+.B.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.C{gap:6px;border:1px solid var(--line-strong);border-radius:50px;padding:5px 12px 5px 9px;font-size:.8125rem;color:var(--text)}.C svg{color:var(--accent)}
+.D{color:var(--accent)}.hx{display:block}
+.E{width:38px;height:38px;color:var(--text-muted);border-bottom:2px solid transparent}.E.on{color:var(--accent);border-bottom-color:var(--accent)}
+.site{margin-top:26px;background:var(--surface-1);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.site .row{gap:10px 14px}.site .cell{min-width:74px}.site svg{color:var(--accent)}
+.ic{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-0)}
+.reply{margin-top:26px;background:var(--surface-1);border:1px solid var(--accent);border-radius:12px;padding:16px 20px}
+code{background:var(--surface-2);padding:1px 6px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Button style choices</h1>
+<p class="sub">Version 1 · for the buttons that have no approved symbol yet</p>
+<div class="how"><b>How this works.</b> You asked that no new button is added until you have picked a style. These are the buttons the original design never had. Today they show as plain words (style B) and nothing else is installed. The symbols below are drawings in the original vocabulary: angular lines and one small filled diamond. The approved ones (Move, Draw, Eraser, Hide with fog, Character sheet, GM controls, Turn order, Chat) are the real ones from the app.</div>
+<div class="grid"><section class="style" id="style-A"><h2><span class="letter">A</span> Original rings</h2><p class="sub">Round gold rings with the original angular symbols, and a hover name. Exactly how the approved table looks today.</p><div class="fam"><h3>Table tools</h3><div class="row"><div class="cell"><button type="button" class="b A on" aria-label="Move"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6"/><path d="M9.5 18l2.5 2.5 2.5-2.5"/><path d="M6 9.5L3.5 12 6 14.5"/><path d="M18 9.5l2.5 2.5-2.5 2.5"/><path d="M12 10.3l1.7 1.7-1.7 1.7-1.7-1.7z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Move</span></div><div class="cell"><button type="button" class="b A " aria-label="Line"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 19L19 5"/><path d="M5 17.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/><path d="M19 3.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Line</span></div><div class="cell"><button type="button" class="b A " aria-label="Hide with fog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M2.8 11C5.4 7.2 8.4 5.4 12 5.4S18.6 7.2 21.2 11"/><path d="M12 2.2v1.4"/><path d="M6.2 3.9l.8 1.2"/><path d="M17.8 3.9l-.8 1.2"/><path d="M3.2 15.6c2-1.3 4-1.3 6 0s4 1.3 6 0 3.8-1.2 5.6-.2"/><path d="M5.6 19.4c1.8-1.1 3.6-1.1 5.4 0s3.6 1.1 5.4 0c.7-.4 1.3-.6 2-.6"/><path d="M12 8.2l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Hide with fog</span></div><div class="cell"><button type="button" class="b A " aria-label="Reveal fog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M2.5 12L12 5.5 21.5 12 12 18.5z"/><path d="M12 9.8l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Reveal fog</span></div><div class="cell"><button type="button" class="b A " aria-label="Zone"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 5h14v14H5z" stroke-dasharray="3 2.4"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Zone</span></div><div class="cell"><button type="button" class="b A " aria-label="Add token"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg></button><span class="cap">Add token</span></div></div><p class="note">Move and Hide with fog already have approved symbols (shown ringed in style A as they are in the app today).</p></div><div class="fam"><h3>Zoom</h3><div class="row"><div class="cell"><button type="button" class="b A " aria-label="Zoom in"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M11 6.5v5"/><path d="M8.5 9h5"/></svg></button><span class="cap">Zoom in</span></div><div class="cell"><button type="button" class="b A " aria-label="Zoom out"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M8.5 9h5"/></svg></button><span class="cap">Zoom out</span></div><div class="cell"><button type="button" class="b A " aria-label="Fit map"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Fit map</span></div></div></div><div class="fam"><h3>Windows</h3><div class="row"><div class="cell"><button type="button" class="b A " aria-label="New window"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5H5V6h5"/></svg></button><span class="cap">New window</span></div><div class="cell"><button type="button" class="b A " aria-label="Collapse"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M7 14l5-5 5 5"/><path d="M6 19h12"/></svg></button><span class="cap">Collapse</span></div></div><p class="note">Close stays the word "Close", as in the original design.</p></div><div class="fam"><h3>Builder steps</h3><div class="row"><div class="cell"><button type="button" class="b A " aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M14 6l-6 6 6 6"/></svg></button><span class="cap">Back</span></div><div class="cell"><button type="button" class="b A " aria-label="Next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M10 6l6 6-6 6"/></svg></button><span class="cap">Next</span></div></div></div><div class="fam"><h3>Status marks</h3><div class="row"><div class="cell"><button type="button" class="b A " aria-label="Not met"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M12 8.5v4.5"/><path d="M12 15.1l1.1 1.1-1.1 1.1-1.1-1.1z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Not met</span></div><div class="cell"><button type="button" class="b A " aria-label="Met"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M8.5 12l2.4 2.6 4.6-5"/></svg></button><span class="cap">Met</span></div><div class="cell"><button type="button" class="b A " aria-label="Mastered"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Mastered</span></div><div class="cell"><button type="button" class="b A " aria-label="Locked"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" stroke-linecap="square"><path d="M6.5 11h11v9h-11z"/><path d="M9 11V8a3 3 0 016 0v3"/><path d="M12 14.2l1.3 1.3-1.3 1.3-1.3-1.3z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Locked</span></div></div><p class="note">Today these are words.</p></div></section><section class="style" id="style-B"><h2><span class="letter">B</span> Words only</h2><p class="sub">Plain text buttons in the pill style. What the app shows today for these buttons. No symbols to learn; uses the most room.</p><div class="fam"><h3>Table tools</h3><div class="row"><div class="cell"><button type="button" class="b B on">Move</button></div><div class="cell"><button type="button" class="b B ">Line</button></div><div class="cell"><button type="button" class="b B ">Hide with fog</button></div><div class="cell"><button type="button" class="b B ">Reveal fog</button></div><div class="cell"><button type="button" class="b B ">Zone</button></div><div class="cell"><button type="button" class="b B ">Add token</button></div></div><p class="note">Move and Hide with fog already have approved symbols (shown ringed in style A as they are in the app today).</p></div><div class="fam"><h3>Zoom</h3><div class="row"><div class="cell"><button type="button" class="b B ">Zoom in</button></div><div class="cell"><button type="button" class="b B ">Zoom out</button></div><div class="cell"><button type="button" class="b B ">Fit map</button></div></div></div><div class="fam"><h3>Windows</h3><div class="row"><div class="cell"><button type="button" class="b B ">New window</button></div><div class="cell"><button type="button" class="b B ">Collapse</button></div></div><p class="note">Close stays the word "Close", as in the original design.</p></div><div class="fam"><h3>Builder steps</h3><div class="row"><div class="cell"><button type="button" class="b B ">Back</button></div><div class="cell"><button type="button" class="b B ">Next</button></div></div></div><div class="fam"><h3>Status marks</h3><div class="row"><div class="cell"><button type="button" class="b B ">Not met</button></div><div class="cell"><button type="button" class="b B ">Met</button></div><div class="cell"><button type="button" class="b B ">Mastered</button></div><div class="cell"><button type="button" class="b B ">Locked</button></div></div><p class="note">Today these are words.</p></div></section><section class="style" id="style-C"><h2><span class="letter">C</span> Symbol and word</h2><p class="sub">A small original-style symbol beside the word in a pill. Easy to read, and the word never depends on a hover.</p><div class="fam"><h3>Table tools</h3><div class="row"><div class="cell"><button type="button" class="b C on"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6"/><path d="M9.5 18l2.5 2.5 2.5-2.5"/><path d="M6 9.5L3.5 12 6 14.5"/><path d="M18 9.5l2.5 2.5-2.5 2.5"/><path d="M12 10.3l1.7 1.7-1.7 1.7-1.7-1.7z" fill="currentColor" stroke="none"/></svg><span>Move</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 19L19 5"/><path d="M5 17.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/><path d="M19 3.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/></svg><span>Line</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M2.8 11C5.4 7.2 8.4 5.4 12 5.4S18.6 7.2 21.2 11"/><path d="M12 2.2v1.4"/><path d="M6.2 3.9l.8 1.2"/><path d="M17.8 3.9l-.8 1.2"/><path d="M3.2 15.6c2-1.3 4-1.3 6 0s4 1.3 6 0 3.8-1.2 5.6-.2"/><path d="M5.6 19.4c1.8-1.1 3.6-1.1 5.4 0s3.6 1.1 5.4 0c.7-.4 1.3-.6 2-.6"/><path d="M12 8.2l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg><span>Hide with fog</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M2.5 12L12 5.5 21.5 12 12 18.5z"/><path d="M12 9.8l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg><span>Reveal fog</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 5h14v14H5z" stroke-dasharray="3 2.4"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg><span>Zone</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg><span>Add token</span></button></div></div><p class="note">Move and Hide with fog already have approved symbols (shown ringed in style A as they are in the app today).</p></div><div class="fam"><h3>Zoom</h3><div class="row"><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M11 6.5v5"/><path d="M8.5 9h5"/></svg><span>Zoom in</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M8.5 9h5"/></svg><span>Zoom out</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg><span>Fit map</span></button></div></div></div><div class="fam"><h3>Windows</h3><div class="row"><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5H5V6h5"/></svg><span>New window</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M7 14l5-5 5 5"/><path d="M6 19h12"/></svg><span>Collapse</span></button></div></div><p class="note">Close stays the word "Close", as in the original design.</p></div><div class="fam"><h3>Builder steps</h3><div class="row"><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M14 6l-6 6 6 6"/></svg><span>Back</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M10 6l6 6-6 6"/></svg><span>Next</span></button></div></div></div><div class="fam"><h3>Status marks</h3><div class="row"><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M12 8.5v4.5"/><path d="M12 15.1l1.1 1.1-1.1 1.1-1.1-1.1z" fill="currentColor" stroke="none"/></svg><span>Not met</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M8.5 12l2.4 2.6 4.6-5"/></svg><span>Met</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor" stroke="none"/></svg><span>Mastered</span></button></div><div class="cell"><button type="button" class="b C "><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="square"><path d="M6.5 11h11v9h-11z"/><path d="M9 11V8a3 3 0 016 0v3"/><path d="M12 14.2l1.3 1.3-1.3 1.3-1.3-1.3z" fill="currentColor" stroke="none"/></svg><span>Locked</span></button></div></div><p class="note">Today these are words.</p></div></section><section class="style" id="style-D"><h2><span class="letter">D</span> Hex seals</h2><p class="sub">The symbol inside a hexagon, like the staff badge shapes. A little larger and heavier; gold fill when switched on.</p><div class="fam"><h3>Table tools</h3><div class="row"><div class="cell"><button type="button" class="b D" aria-label="Move"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent-ink)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6"/><path d="M9.5 18l2.5 2.5 2.5-2.5"/><path d="M6 9.5L3.5 12 6 14.5"/><path d="M18 9.5l2.5 2.5-2.5 2.5"/><path d="M12 10.3l1.7 1.7-1.7 1.7-1.7-1.7z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Move</span></div><div class="cell"><button type="button" class="b D" aria-label="Line"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 19L19 5"/><path d="M5 17.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/><path d="M19 3.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Line</span></div><div class="cell"><button type="button" class="b D" aria-label="Hide with fog"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M2.8 11C5.4 7.2 8.4 5.4 12 5.4S18.6 7.2 21.2 11"/><path d="M12 2.2v1.4"/><path d="M6.2 3.9l.8 1.2"/><path d="M17.8 3.9l-.8 1.2"/><path d="M3.2 15.6c2-1.3 4-1.3 6 0s4 1.3 6 0 3.8-1.2 5.6-.2"/><path d="M5.6 19.4c1.8-1.1 3.6-1.1 5.4 0s3.6 1.1 5.4 0c.7-.4 1.3-.6 2-.6"/><path d="M12 8.2l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Hide with fog</span></div><div class="cell"><button type="button" class="b D" aria-label="Reveal fog"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M2.5 12L12 5.5 21.5 12 12 18.5z"/><path d="M12 9.8l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Reveal fog</span></div><div class="cell"><button type="button" class="b D" aria-label="Zone"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 5h14v14H5z" stroke-dasharray="3 2.4"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Zone</span></div><div class="cell"><button type="button" class="b D" aria-label="Add token"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg></g></svg></button><span class="cap">Add token</span></div></div><p class="note">Move and Hide with fog already have approved symbols (shown ringed in style A as they are in the app today).</p></div><div class="fam"><h3>Zoom</h3><div class="row"><div class="cell"><button type="button" class="b D" aria-label="Zoom in"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M11 6.5v5"/><path d="M8.5 9h5"/></svg></g></svg></button><span class="cap">Zoom in</span></div><div class="cell"><button type="button" class="b D" aria-label="Zoom out"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M8.5 9h5"/></svg></g></svg></button><span class="cap">Zoom out</span></div><div class="cell"><button type="button" class="b D" aria-label="Fit map"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Fit map</span></div></div></div><div class="fam"><h3>Windows</h3><div class="row"><div class="cell"><button type="button" class="b D" aria-label="New window"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5H5V6h5"/></svg></g></svg></button><span class="cap">New window</span></div><div class="cell"><button type="button" class="b D" aria-label="Collapse"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M7 14l5-5 5 5"/><path d="M6 19h12"/></svg></g></svg></button><span class="cap">Collapse</span></div></div><p class="note">Close stays the word "Close", as in the original design.</p></div><div class="fam"><h3>Builder steps</h3><div class="row"><div class="cell"><button type="button" class="b D" aria-label="Back"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M14 6l-6 6 6 6"/></svg></g></svg></button><span class="cap">Back</span></div><div class="cell"><button type="button" class="b D" aria-label="Next"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M10 6l6 6-6 6"/></svg></g></svg></button><span class="cap">Next</span></div></div></div><div class="fam"><h3>Status marks</h3><div class="row"><div class="cell"><button type="button" class="b D" aria-label="Not met"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M12 8.5v4.5"/><path d="M12 15.1l1.1 1.1-1.1 1.1-1.1-1.1z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Not met</span></div><div class="cell"><button type="button" class="b D" aria-label="Met"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M8.5 12l2.4 2.6 4.6-5"/></svg></g></svg></button><span class="cap">Met</span></div><div class="cell"><button type="button" class="b D" aria-label="Mastered"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Mastered</span></div><div class="cell"><button type="button" class="b D" aria-label="Locked"><svg class="hx" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3l18 10.5v21L24 45 6 34.5v-21z" fill="var(--surface-0)" stroke="var(--line-strong)" stroke-width="2"/><g transform="translate(12 12)" color="var(--accent)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M6.5 11h11v9h-11z"/><path d="M9 11V8a3 3 0 016 0v3"/><path d="M12 14.2l1.3 1.3-1.3 1.3-1.3-1.3z" fill="currentColor" stroke="none"/></svg></g></svg></button><span class="cap">Locked</span></div></div><p class="note">Today these are words.</p></div></section><section class="style" id="style-E"><h2><span class="letter">E</span> Quiet outlines</h2><p class="sub">Thin rounded line symbols with no frame, muted until hovered, gold underline when on. The lightest look.</p><div class="fam"><h3>Table tools</h3><div class="row"><div class="cell"><button type="button" class="b E on" aria-label="Move"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5v17"/><path d="M3.5 12h17"/><path d="M9.5 6L12 3.5 14.5 6"/><path d="M9.5 18l2.5 2.5 2.5-2.5"/><path d="M6 9.5L3.5 12 6 14.5"/><path d="M18 9.5l2.5 2.5-2.5 2.5"/><path d="M12 10.3l1.7 1.7-1.7 1.7-1.7-1.7z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Move</span></div><div class="cell"><button type="button" class="b E " aria-label="Line"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19L19 5"/><path d="M5 17.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/><path d="M19 3.4l1.6 1.6-1.6 1.6-1.6-1.6z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Line</span></div><div class="cell"><button type="button" class="b E " aria-label="Hide with fog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M2.8 11C5.4 7.2 8.4 5.4 12 5.4S18.6 7.2 21.2 11"/><path d="M12 2.2v1.4"/><path d="M6.2 3.9l.8 1.2"/><path d="M17.8 3.9l-.8 1.2"/><path d="M3.2 15.6c2-1.3 4-1.3 6 0s4 1.3 6 0 3.8-1.2 5.6-.2"/><path d="M5.6 19.4c1.8-1.1 3.6-1.1 5.4 0s3.6 1.1 5.4 0c.7-.4 1.3-.6 2-.6"/><path d="M12 8.2l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Hide with fog</span></div><div class="cell"><button type="button" class="b E " aria-label="Reveal fog"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M2.5 12L12 5.5 21.5 12 12 18.5z"/><path d="M12 9.8l2.2 2.2-2.2 2.2-2.2-2.2z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Reveal fog</span></div><div class="cell"><button type="button" class="b E " aria-label="Zone"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14v14H5z" stroke-dasharray="3 2.4"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Zone</span></div><div class="cell"><button type="button" class="b E " aria-label="Add token"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 3.5h7l5 5v7l-5 5h-7l-5-5v-7z"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></svg></button><span class="cap">Add token</span></div></div><p class="note">Move and Hide with fog already have approved symbols (shown ringed in style A as they are in the app today).</p></div><div class="fam"><h3>Zoom</h3><div class="row"><div class="cell"><button type="button" class="b E " aria-label="Zoom in"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M11 6.5v5"/><path d="M8.5 9h5"/></svg></button><span class="cap">Zoom in</span></div><div class="cell"><button type="button" class="b E " aria-label="Zoom out"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M9 4h4l3 3v4l-3 3H9l-3-3V7z"/><path d="M14.5 14.5L20 20"/><path d="M8.5 9h5"/></svg></button><span class="cap">Zoom out</span></div><div class="cell"><button type="button" class="b E " aria-label="Fit map"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/><path d="M12 10.2l1.8 1.8-1.8 1.8-1.8-1.8z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Fit map</span></div></div></div><div class="fam"><h3>Windows</h3><div class="row"><div class="cell"><button type="button" class="b E " aria-label="New window"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5H5V6h5"/></svg></button><span class="cap">New window</span></div><div class="cell"><button type="button" class="b E " aria-label="Collapse"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M7 14l5-5 5 5"/><path d="M6 19h12"/></svg></button><span class="cap">Collapse</span></div></div><p class="note">Close stays the word "Close", as in the original design.</p></div><div class="fam"><h3>Builder steps</h3><div class="row"><div class="cell"><button type="button" class="b E " aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></button><span class="cap">Back</span></div><div class="cell"><button type="button" class="b E " aria-label="Next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></button><span class="cap">Next</span></div></div></div><div class="fam"><h3>Status marks</h3><div class="row"><div class="cell"><button type="button" class="b E " aria-label="Not met"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M12 8.5v4.5"/><path d="M12 15.1l1.1 1.1-1.1 1.1-1.1-1.1z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Not met</span></div><div class="cell"><button type="button" class="b E " aria-label="Met"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z"/><path d="M8.5 12l2.4 2.6 4.6-5"/></svg></button><span class="cap">Met</span></div><div class="cell"><button type="button" class="b E " aria-label="Mastered"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Mastered</span></div><div class="cell"><button type="button" class="b E " aria-label="Locked"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 11h11v9h-11z"/><path d="M9 11V8a3 3 0 016 0v3"/><path d="M12 14.2l1.3 1.3-1.3 1.3-1.3-1.3z" fill="currentColor" stroke="none"/></svg></button><span class="cap">Locked</span></div></div><p class="note">Today these are words.</p></div></section></div>
+<section class="site"><h2>Already in the app, waiting for your yes or no</h2><p class="sub">These site icons were added before the rule. The signed-in person mark is from your original design. Tell me which to keep, and which to replace with one of the styles above.</p>
+<div class="row"><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 4.2l3.3 3.3-3.3 3.3-3.3-3.3z"/><path d="M5 20l2.4-6.2h9.2L19 20z"/></svg></span><span class="cap">person (original)</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span><span class="cap">search</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></span><span class="cap">bell</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="cap">menu</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="cap">close</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9c1.5 1 1.5 5 0 6"/></svg></span><span class="cap">sound</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M8 10l4 4 4-4"/></svg></span><span class="cap">chev</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg></span><span class="cap">home</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></span><span class="cap">games</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l3 3-3 3-3-3z"/><path d="M6 21l2-8h8l2 8z"/></svg></span><span class="cap">characters</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></span><span class="cap">rulebook</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M5 20V8l7-4 7 4v12"/><path d="M9 20v-6h6v6"/></svg></span><span class="cap">compendium</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/></svg></span><span class="cap">homebrew</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 1.6 6 5"/></svg></span><span class="cap">friends</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5M12 17v.5"/></svg></span><span class="cap">help</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span class="cap">account</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="cap">staff</span></div><div class="cell"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="square"><path d="M8 5l11 7-11 7z"/></svg></span><span class="cap">play</span></div></div></section>
+<section class="reply"><h2>How to answer</h2><p class="sub" style="margin:0">Reply with one letter for everything (<code>A</code>), or a letter per group, for example <code>Table tools A, Zoom C, Windows B, Builder E, Marks B</code>. For the site icons say <code>keep all</code>, or name the ones to replace. A change request is fine too, for example "A, but with a heavier line".</p></section>
+</div></body></html>
