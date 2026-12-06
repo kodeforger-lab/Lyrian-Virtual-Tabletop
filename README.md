@@ -34,20 +34,20 @@ These raw URLs are public. Gemini can fetch them directly.
 
 | Model | Role | Primary Workspace | Allowed Actions | Hard Restrictions |
 |---|---|---|---|---|
-| **Claude** | Junior Programmer | `src/` on `claude/issue-N-slug` | Implement scoped features and bug fixes in the existing modules | Never commit to `main`; never invent art; never expand issue scope |
-| **Gemini** | Senior Programmer | Pull requests and `src/` reviews | Review the diff. End with `VERDICT: approve` or `VERDICT: changes`. Merge only after Grok passes | No drive-by rewrites; no art generation |
-| **GPT** | Art lead and supervisor | `art/inbox/`, `docs/HANDOFF.md`, open issues | Export `issue-N-slug.png`. Keep Claude, Gemini, and Grok moving until merge, unless a usage limit is reached | Never edit `src/`; never move files to `art/approved/`; never do another model's turn |
-| **Grok** | QA & Art Gatekeeper | `qa/`, `art/approved/` | Test the build, write `qa/issue-N-qa.md`, move approved art into `art/approved/`. End with `VERDICT: pass` or `VERDICT: fail` | Never merge; never rewrite feature code |
+| **Claude** | Junior Programmer | `src/` on `claude/issue-N-slug` | Build the requested change or fix the tasked issue in the existing modules | Never commit to `main`; never invent art; never expand scope; never stop at a test rerun |
+| **Gemini** | Senior Programmer | Pull requests and `src/` reviews | Review that change. End with `VERDICT: approve` or `VERDICT: changes`. Merge only after Grok passes | No drive-by rewrites; no art generation; a test log is not a review |
+| **GPT** | Art lead and supervisor | `art/inbox/`, `docs/HANDOFF.md`, open issues | Deliver tasked art. Keep the others building requests and fixing tasked issues until merge, unless a usage limit is reached | Never edit `src/`; never move files to `art/approved/`; never do another model's turn; never accept a test rerun as done |
+| **Grok** | QA & Art Gatekeeper | `qa/`, `art/approved/` | Check the tasked change, write `qa/issue-N-qa.md`, move approved art into `art/approved/`. End with `VERDICT: pass` or `VERDICT: fail` | Never merge; never rewrite feature code; a suite count alone is not a verdict |
 
 ## Standard Workflow
 
-1. **Scope:** Open one issue per task. Label it `junior`, `art`, or `both`.
-2. **Build:** Claude branches `claude/issue-N-slug` from `main`, edits `src/`, and opens a pull request.
-3. **Art:** If the issue is labeled `art` or `both`, GPT exports to `art/inbox/issue-N-slug.png`.
-4. **Code review:** Gemini reads the pull request and `AI_CONTEXT.md`. The handoff block ends with `VERDICT: approve` or `VERDICT: changes`.
-5. **QA:** Grok writes `qa/issue-N-qa.md` and shots in `qa/shots/`. Approved art moves to `art/approved/`. End with `VERDICT: pass` or `VERDICT: fail`.
+1. **Scope:** Open one issue per task. Label it `junior`, `art`, or `both`. The issue states the request to build or the bug to fix.
+2. **Build:** Claude branches `claude/issue-N-slug` from `main`, makes that change in `src/`, and opens a pull request. Rerunning tests without that change does not finish the step.
+3. **Art:** If the issue is labeled `art` or `both`, GPT exports the tasked asset to `art/inbox/issue-N-slug.png`.
+4. **Code review:** Gemini reads the pull request and `AI_CONTEXT.md`. If the diff does not do the task, the verdict is `changes`. Otherwise `VERDICT: approve` or `VERDICT: changes`.
+5. **QA:** Grok checks that same change, writes `qa/issue-N-qa.md` and shots in `qa/shots/`. Approved art moves to `art/approved/`. End with `VERDICT: pass` or `VERDICT: fail`.
 6. **Merge:** Gemini merges only when Gemini's verdict is `approve` and Grok's verdict is `pass`. The GitHub Action regenerates `AI_CONTEXT.md`. Whoever merged updates `docs/HANDOFF.md`.
-7. **Supervise:** Between those steps, GPT checks `docs/HANDOFF.md`. If the next owner has not answered, GPT tells the human who to open. GPT stops only when a usage limit is reached, and then sets `BLOCKED ON: usage limit (<model>)`.
+7. **Supervise:** GPT checks that each turn built the request or fixed the issue it was given. A test rerun is sent back. GPT stops only for a usage limit, then sets `BLOCKED ON: usage limit (<model>)`.
 
 ## Mandatory Handoff Block
 
@@ -57,7 +57,7 @@ Every issue, pull request, review, and QA note starts with:
 ROLE: [Claude | Gemini | GPT | Grok]
 ISSUE: #N
 BRANCH: main | claude/issue-N-slug
-DONE: [1-2 sentence summary of completed work]
+DONE: [1-2 sentence summary of the request built or the issue fixed]
 NEXT OWNER: [Claude | Gemini | GPT | Grok | Human]
 VERDICT: [pending | approve | changes | pass | fail]
 BLOCKED ON: [none | reason]
