@@ -1,0 +1,286 @@
+{
+ "version": "0.13.3",
+ "url": "https://rpg.angelssword.com/game/latest/rulebook",
+ "sections": [
+  {
+   "level": 2,
+   "title": "Introduction",
+   "anchor": "introduction"
+  },
+  {
+   "level": 2,
+   "title": "General Rules:",
+   "anchor": "general-rules-"
+  },
+  {
+   "level": 2,
+   "title": "Character Creation",
+   "anchor": "character-creation"
+  },
+  {
+   "level": 2,
+   "title": "Classes, Abilities & Breakthroughs",
+   "anchor": "classes--abilities--amp--breakthroughs"
+  },
+  {
+   "level": 3,
+   "title": "Classes",
+   "anchor": "classes"
+  },
+  {
+   "level": 3,
+   "title": "Abilities",
+   "anchor": "abilities"
+  },
+  {
+   "level": 3,
+   "title": "Breakthroughs",
+   "anchor": "breakthroughs"
+  },
+  {
+   "level": 2,
+   "title": "Skills",
+   "anchor": "skills"
+  },
+  {
+   "level": 3,
+   "title": "Skill Encounters",
+   "anchor": "skill-encounters"
+  },
+  {
+   "level": 3,
+   "title": "Individual Turns",
+   "anchor": "individual-turns"
+  },
+  {
+   "level": 3,
+   "title": "Events",
+   "anchor": "events"
+  },
+  {
+   "level": 3,
+   "title": "Actions in Skill Encounters",
+   "anchor": "actions-in-skill-encounters"
+  },
+  {
+   "level": 3,
+   "title": "Explaining an example Event",
+   "anchor": "explaining-an-example-event"
+  },
+  {
+   "level": 3,
+   "title": "Skill Encounters In Combat",
+   "anchor": "skill-encounters-in-combat"
+  },
+  {
+   "level": 2,
+   "title": "Combat",
+   "anchor": "combat"
+  },
+  {
+   "level": 3,
+   "title": "Encounter Start",
+   "anchor": "encounter-start"
+  },
+  {
+   "level": 4,
+   "title": "Individual turns",
+   "anchor": "individual-turns"
+  },
+  {
+   "level": 3,
+   "title": "Attacking & Defending",
+   "anchor": "attacking--amp--defending"
+  },
+  {
+   "level": 4,
+   "title": "Resolving the attack",
+   "anchor": "resolving-the-attack"
+  },
+  {
+   "level": 4,
+   "title": "Mounted Combat",
+   "anchor": "mounted-combat"
+  },
+  {
+   "level": 3,
+   "title": "Actions in combat",
+   "anchor": "actions-in-combat"
+  },
+  {
+   "level": 3,
+   "title": "Encounter Conclusion",
+   "anchor": "encounter-conclusion"
+  },
+  {
+   "level": 4,
+   "title": "Custom Actions / Stunting",
+   "anchor": "custom-actions---stunting"
+  },
+  {
+   "level": 2,
+   "title": "Interlude",
+   "anchor": "interlude"
+  },
+  {
+   "level": 3,
+   "title": "Raising Animals",
+   "anchor": "raising-animals"
+  },
+  {
+   "level": 2,
+   "title": "Crafting & Gathering",
+   "anchor": "crafting--amp--gathering"
+  },
+  {
+   "level": 3,
+   "title": "Crafting",
+   "anchor": "crafting"
+  },
+  {
+   "level": 4,
+   "title": "When To Craft?",
+   "anchor": "when-to-craft-"
+  },
+  {
+   "level": 4,
+   "title": "Crafting Time",
+   "anchor": "crafting-time"
+  },
+  {
+   "level": 4,
+   "title": "Material",
+   "anchor": "material"
+  },
+  {
+   "level": 3,
+   "title": "Gathering",
+   "anchor": "gathering"
+  },
+  {
+   "level": 4,
+   "title": "Outcrops:",
+   "anchor": "outcrops-"
+  },
+  {
+   "level": 4,
+   "title": "Gathering:",
+   "anchor": "gathering-"
+  },
+  {
+   "level": 4,
+   "title": "Basic Gathering Actions:",
+   "anchor": "basic-gathering-actions-"
+  },
+  {
+   "level": 2,
+   "title": "Items & Equipment",
+   "anchor": "items--amp--equipment"
+  },
+  {
+   "level": 3,
+   "title": "Weapons",
+   "anchor": "weapons"
+  },
+  {
+   "level": 3,
+   "title": "Armor",
+   "anchor": "armor"
+  },
+  {
+   "level": 4,
+   "title": "Armor Modifications",
+   "anchor": "armor-modifications"
+  },
+  {
+   "level": 3,
+   "title": "Value of Modded Items",
+   "anchor": "value-of-modded-items"
+  },
+  {
+   "level": 3,
+   "title": "Poisons:",
+   "anchor": "poisons-"
+  },
+  {
+   "level": 3,
+   "title": "Artifices",
+   "anchor": "artifices"
+  },
+  {
+   "level": 4,
+   "title": "What are artifices?",
+   "anchor": "what-are-artifices-"
+  },
+  {
+   "level": 4,
+   "title": "Basic Artifice Actions",
+   "anchor": "basic-artifice-actions"
+  },
+  {
+   "level": 3,
+   "title": "Burden",
+   "anchor": "burden"
+  },
+  {
+   "level": 3,
+   "title": "Housing",
+   "anchor": "housing"
+  },
+  {
+   "level": 4,
+   "title": "Land and Property",
+   "anchor": "land-and-property"
+  },
+  {
+   "level": 4,
+   "title": "Facilities:",
+   "anchor": "facilities--nbsp-"
+  },
+  {
+   "level": 2,
+   "title": "Adventuring",
+   "anchor": "adventuring"
+  },
+  {
+   "level": 3,
+   "title": "Party Roles",
+   "anchor": "party-roles"
+  },
+  {
+   "level": 4,
+   "title": "Standard (1-4 Players)",
+   "anchor": "standard--1-4-players-"
+  },
+  {
+   "level": 4,
+   "title": "Extended (5+ Players)",
+   "anchor": "extended--5--players-"
+  },
+  {
+   "level": 2,
+   "title": "Gameplay Flow",
+   "anchor": "gameplay-flow"
+  },
+  {
+   "level": 2,
+   "title": "Enemies",
+   "anchor": "enemies"
+  },
+  {
+   "level": 3,
+   "title": "Making Enemies",
+   "anchor": "making-enemies"
+  },
+  {
+   "level": 2,
+   "title": "Astra corruption:",
+   "anchor": "astra-corruption-"
+  },
+  {
+   "level": 2,
+   "title": "Skybound Trial",
+   "anchor": "skybound-trial"
+  }
+ ]
+}

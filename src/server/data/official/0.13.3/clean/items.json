@@ -1,0 +1,2082 @@
+[
+ {
+  "id": "6a9e68822d5e42e3f51b7874",
+  "indexId": "4d09c4b4-988a-4cdb-b61c-6d14641e58f2",
+  "itemId": "adjustable-lens-refractor-gun",
+  "name": "Adjustable Lens Refractor Gun",
+  "type": "Artifice",
+  "subType": "Weapon",
+  "cost": "Original Weapon + 3000",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/51cde436-0e15-4e8f-b46e-ae07468f5667-Adjustable Refractor.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78be",
+  "indexId": "fc5c508e-74e0-47eb-861e-84949f9dfad7",
+  "itemId": "advanced-surgery-kit",
+  "name": "Advanced Surgery Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/b70cb28f-1b1d-40ac-bb26-8069adb9a75a-ea23ce35-559d-40a8-9196-2196b7b41d56-Surgery Kit.lg.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c3",
+  "indexId": "d6ec0ef8-1de0-49ba-bf0e-071ebf3cebdc",
+  "itemId": "adventurer-s-kit",
+  "name": "Adventurer's Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "100 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/43143d0e-8047-42d3-9f29-e965d019683e-Adventurer Kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ee",
+  "indexId": "6e662b76-2812-479e-9427-6d6c9e0ad256",
+  "itemId": "aerial-staff--custom-model-",
+  "name": "Aerial Staff (Custom Model)",
+  "type": "Artifice",
+  "subType": "Airship",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e7c8ebc6-fbd5-4494-9000-6641ca35b5d4-Aerial staff.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7862",
+  "indexId": "1ddafc37-5c04-4bdc-9476-f1c446d90150",
+  "itemId": "aerial-staff--sparrow-model-",
+  "name": "Aerial Staff (Sparrow Model)",
+  "type": "Artifice",
+  "subType": "Airship",
+  "cost": "3500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/bb60116f-dddf-4a91-a1ee-c0693ad6a664-AerialStaff.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a9",
+  "indexId": "b3d15bc6-33f9-4151-b097-6fda26ad1d7f",
+  "itemId": "aetherie-sensory-station",
+  "name": "Aetherie Sensory Station",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "100000",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e1de1cfd-ba02-4b23-95db-aa6478f24895-Aetherie Chair.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a4",
+  "indexId": "f023145c-8c33-4199-b9ea-33a2e661e9b3",
+  "itemId": "alchemist-s-alembic",
+  "name": "Alchemist's Alembic",
+  "type": "Equipment",
+  "subType": "Tool",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/882034c5-5b20-42cc-9671-28aa8cb05fb0-Alembic.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b0",
+  "indexId": "4ee75c29-46e9-494b-9ea4-472e07d9adad",
+  "itemId": "alchemy-materials",
+  "name": "Alchemy Materials",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/929eef5b-d387-46ff-8eda-b6979850f95d-Alchemy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7847",
+  "indexId": "0b07b21f-6b70-4bad-bb37-4ddf5e569faa",
+  "itemId": "alchemy-rig",
+  "name": "Alchemy Rig",
+  "type": "Adventuring Essentials",
+  "subType": "Storage",
+  "cost": "50 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/55fe1c6c-4ca0-477a-867f-d6c54497c1f0-Alchemy Rig.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ce",
+  "indexId": "872c1283-510c-47ce-b5be-09cb3acaf9e8",
+  "itemId": "alchemy-rig--deluxe-",
+  "name": "Alchemy Rig (Deluxe)",
+  "type": "Adventuring Essentials",
+  "subType": "Storage",
+  "cost": "300 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/6359c402-3312-4446-b396-5c78154572d4-Alchemy Rig Deluxe.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7844",
+  "indexId": "fb59ed29-741d-4ad9-9d6c-be0a7d4a02f7",
+  "itemId": "anti-air-weapon-sight",
+  "name": "Anti-Air Weapon Sight",
+  "type": "Artifice",
+  "subType": "Weapon Attachment",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/23077dff-e3a7-4cba-9be9-5b95ac114f84-Anti-Air Targeting Artifice - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7859",
+  "indexId": "4a910b7e-990c-4aa4-9a41-ec87b237e588",
+  "itemId": "antidote-shot-potion",
+  "name": "Antidote Shot Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a42a8c69-2062-4973-bf0f-989951d72b90-Antivenom.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78bf",
+  "indexId": "d62d3def-1486-44a6-bf9e-08c049d90618",
+  "itemId": "armor--clothing-",
+  "name": "Armor (Clothing)",
+  "type": "Equipment",
+  "subType": "Armor",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5845e718-3c57-4878-9805-0ddfcec75949-Clothing.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b787f",
+  "indexId": "f527de71-25df-468d-ba42-f7327bd21ef7",
+  "itemId": "armor--heavy-",
+  "name": "Armor (Heavy)",
+  "type": "Equipment",
+  "subType": "Armor",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/3bc5715e-9463-4d10-a2f1-7a2c8b023aa1-Heavy armor.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b789c",
+  "indexId": "7f711c39-5904-4075-bf34-15eda5586249",
+  "itemId": "armor--light-",
+  "name": "Armor (Light)",
+  "type": "Equipment",
+  "subType": "Armor",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a03dba4e-afb4-4b3b-98bb-7f0d60e2aa3c-Light Armor.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b789d",
+  "indexId": "81f3613b-7877-43a1-b5ea-ccc795059619",
+  "itemId": "armor--medium-",
+  "name": "Armor (Medium)",
+  "type": "Equipment",
+  "subType": "Armor",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a77edae5-119e-4a07-af2a-76be55055bab-Medium armor.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a6",
+  "indexId": "ffbffb22-fb3e-4c2a-abd2-8ebf3f506b16",
+  "itemId": "armor-plates",
+  "name": "Armor Plates",
+  "type": "Equipment",
+  "subType": "Armor",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/be3c6a07-f58d-423d-835d-0ba75d6efe12-Armor Plates.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b6",
+  "indexId": "528d233e-26f5-440b-bab9-1c42d90d390e",
+  "itemId": "armorsmithing-materials",
+  "name": "Armorsmithing Materials",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/cfbcee6f-870e-4190-a439-f81a79faf181-Armorsmithing materials.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ba",
+  "indexId": "fcbe366e-2a41-4b23-81f3-86d482be0cab",
+  "itemId": "artifice-limb",
+  "name": "Artifice Limb",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "4000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/efcfaa72-b048-44c1-97b8-9b845b584586-ProstheticLimb.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b785f",
+  "indexId": "3aa52a29-a482-4bd9-b87c-1ca9b6be4b3e",
+  "itemId": "artifice-water-purifier",
+  "name": "Artifice Water Purifier",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/98478e98-0e68-4fec-a16b-c1c8b6ada550-water purifier.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b5",
+  "indexId": "f7aac36f-f5c0-4c91-81b3-089a743d0cf7",
+  "itemId": "artificer-materials",
+  "name": "Artificer Materials",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/28d573e9-9abe-42ec-b5a0-b8168cbec225-Artifice Parts.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c8",
+  "indexId": "f28081d0-e4d7-4426-90c8-70c2f9cc3f3a",
+  "itemId": "artificer-s-kit",
+  "name": "Artificer's Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/aafa5cbf-4e23-4885-ae75-854ee5449191-Artificer Kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d6",
+  "indexId": "afa435e6-f4c5-46cc-bab9-fd1e352effde",
+  "itemId": "artificer-s-multitool",
+  "name": "Artificer's Multitool",
+  "type": "Equipment",
+  "subType": "Tool",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/461d6311-8cd0-4027-8f3d-9ab3e732b308-Multitool.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78bd",
+  "indexId": "505751b1-d5f6-4618-a0b1-ed10f4cb5f83",
+  "itemId": "astra-guidance-beacon",
+  "name": "Astra Guidance Beacon",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/6fb73f8e-ec1e-44e8-83cb-b89073bed7db-guidancedevice.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7875",
+  "indexId": "ffe896b7-2397-4197-91fb-e8c77e3a6171",
+  "itemId": "axe--one-handed-",
+  "name": "Axe (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/fcbdb65b-5054-4d9c-9114-dd7586d96884-tomahawk.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7879",
+  "indexId": "2011f096-1642-42bb-8c4e-bd04bd6a8373",
+  "itemId": "axe--two-handed-",
+  "name": "Axe (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/dec32264-781f-48ae-855c-7e7fe1d0e174-Labrys.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7872",
+  "indexId": "aaf9a4a6-8414-4db6-9b85-c0f46686f316",
+  "itemId": "axolotl-elixir",
+  "name": "Axolotl Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/2b881496-736d-4e3c-92a9-175124267e75-Axolotl potion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7865",
+  "indexId": "1b9cc0e1-b6ce-4da8-869a-33e7007731bd",
+  "itemId": "backpack",
+  "name": "Backpack",
+  "type": "Adventuring Essentials",
+  "subType": "Storage",
+  "cost": "50 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/441e6913-e767-42c4-a7e2-1861cd07ee39-Backpack - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b786a",
+  "indexId": "6288ded7-e63b-4488-baa2-aa4f62bbee6c",
+  "itemId": "bear-elixir",
+  "name": "Bear Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "400 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/2dc38b22-78ca-4bb5-9e9e-755468e4e939-Bear Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7885",
+  "indexId": "32320ffb-fcbb-4af0-b27e-aa9165ad845f",
+  "itemId": "binoculars",
+  "name": "Binoculars",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "500",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/23eb84bf-c024-4759-9138-6e3a11590a84-Binoculars.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78af",
+  "indexId": "49b4c53f-035d-45d9-b125-63a44f19c0d2",
+  "itemId": "blacksmithing-materials",
+  "name": "Blacksmithing Materials",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "Varies",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/37f3ed3c-9592-4e07-a3f2-d4aff251f713-Blacksmithing Materials.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7861",
+  "indexId": "c85996e8-5566-4c30-a19c-78c9d5d1ea5f",
+  "itemId": "blaster-weapon",
+  "name": "Blaster Weapon",
+  "type": "Artifice",
+  "subType": "Weapon Attachment",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/ce3f1a4e-450b-4065-af33-258098321b73-Blaster Weapon - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7852",
+  "indexId": "35a2a98d-3530-4c16-80e4-bb934590e093",
+  "itemId": "blood-elixir",
+  "name": "Blood Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "750 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/df3a5b45-3df6-4bdf-bfca-79d90e0657f3-Blood Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7891",
+  "indexId": "46c7e0e6-c9d5-437b-82d2-88cbb293bc4c",
+  "itemId": "bludgeoning-weapon--one-handed-",
+  "name": "Bludgeoning Weapon (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/11cb0fab-5815-4558-9b05-c1c40260eab8-Bludgeoning.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7878",
+  "indexId": "c3bec1d6-6b81-4d5e-a168-6f77abbac37b",
+  "itemId": "bludgeoning-weapon--two-handed-",
+  "name": "Bludgeoning Weapon (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0afa7d92-10e5-4383-bf29-7a67b0b16ffd-Bludgeoning Heavy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c9",
+  "indexId": "8948ccbe-f7d9-4024-9ed0-14e0f03be139",
+  "itemId": "boar",
+  "name": "Boar",
+  "type": "Mount",
+  "subType": "",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/33fc6bd1-c0e5-4f55-9c27-d359e9da1a53-Boar.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78da",
+  "indexId": "ade3ef4a-f3d1-43f4-9cd0-eada2097bcf5",
+  "itemId": "botany-bag",
+  "name": "Botany Bag",
+  "type": "Equipment",
+  "subType": "Materials",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/de375884-91c3-459e-b933-82f2b0906dec-BotanistBag.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b789a",
+  "indexId": "12b293d7-6b27-4293-aabb-2ac9e363a34d",
+  "itemId": "bow--two-handed-",
+  "name": "Bow (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e273b341-d8fb-41b2-8129-bd0acc7c130d-Bow.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7888",
+  "indexId": "3db89738-b52b-4f00-84bb-8d0f8db29510",
+  "itemId": "breaching-flask",
+  "name": "Breaching Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "400 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/9f61acc1-c4b3-445c-b11c-706372c19ae7-Breaching Flask - Copy.sm.webp"
+ },
+ {
+  "id": "6aecad2eee297894130ef299",
+  "indexId": "acfda2a7-c0fc-43e1-a850-959ed9b536a8",
+  "itemId": "breathing-mask",
+  "name": "Breathing Mask",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/40b63d75-7432-4cfc-b569-81b5d1863eb2-390ebf9b-3ffb-4c5a-993e-ef9cda9e6a57.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b788a",
+  "indexId": "4b711cb4-288b-411d-9532-0d882bfd17c0",
+  "itemId": "bull-potion",
+  "name": "Bull Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "300 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0acae8da-c05b-4f47-9ce4-b9b8117ac66c-Bull Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7860",
+  "indexId": "5823a27b-3cc4-4c5c-9268-04596fc899f7",
+  "itemId": "buster-weapon",
+  "name": "Buster Weapon",
+  "type": "Artifice",
+  "subType": "Weapon Attachment",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d93c5a88-bd4f-44a4-9cab-ab8700f0f732-BusterArtifice.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e3",
+  "indexId": "6da011d8-8b15-449f-be84-1961155b3e86",
+  "itemId": "calibretto-device",
+  "name": "Calibretto Device",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0efbe5ab-7840-4a8d-854b-27f335f4156c-calibretto.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c4",
+  "indexId": "b28a439c-18fb-4286-8913-6b0aef4f0996",
+  "itemId": "camping-kit",
+  "name": "Camping Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/b8e61a5b-8756-4610-8177-a35c2157ea45-Camping Kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f2",
+  "indexId": "1e7afb29-8420-4e1c-8b01-0fd5808fdfda",
+  "itemId": "cannon--two-handed-",
+  "name": "Cannon (Two-Handed)",
+  "type": "Artifice",
+  "subType": "Specialized Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c0d1fae2-329f-4e04-b58c-6087a0781a0c-cannon.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d1",
+  "indexId": "313e2fca-9607-48b8-9f02-92b23f41e8a0",
+  "itemId": "carpenter-materials",
+  "name": "Carpenter Materials",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/1859358e-9e33-4c34-a09e-976442236e3d-Carpenter Materials.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b3",
+  "indexId": "71869dbb-af73-4885-b523-c2ae04859cb1",
+  "itemId": "carpenter-s-chisel",
+  "name": "Carpenter's Chisel",
+  "type": "Equipment",
+  "subType": "Tool",
+  "cost": "500",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/80d2c8b1-b8d5-4ab6-a1f2-7d13fb4b0a88-CarpenterTool.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78db",
+  "indexId": "cdbcee69-2646-4ad4-983a-5790b9e84868",
+  "itemId": "cart",
+  "name": "Cart",
+  "type": "Mount",
+  "subType": "",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/548873ef-6a42-406a-ac28-365bb7a1d2ba-Cart.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78cd",
+  "indexId": "0f5301de-fd78-46a5-8a88-a3510f33bb1a",
+  "itemId": "cartographer-s-kit",
+  "name": "Cartographer's Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "300 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7aee7331-af0b-41de-8b22-8759fdd4486e-Carto kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e7",
+  "indexId": "afe737a9-40c3-4e9e-b3e1-510f81decacf",
+  "itemId": "cat-elixir",
+  "name": "Cat Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/04fecb78-f7b4-479b-ac0d-f664f588cc1d-catelixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b1",
+  "indexId": "c15ddc2a-6fbb-46cd-a167-54675ed2bb59",
+  "itemId": "chainsaw-artifice--two-handed-weapon-",
+  "name": "Chainsaw Artifice (Two-Handed Weapon)",
+  "type": "Artifice",
+  "subType": "Weapon",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e287f5b2-fa69-443f-b01c-ac8d5a0ae47d-Chainsaw_-_Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e8",
+  "indexId": "345f25e5-e86b-4956-96b9-0f41b229a249",
+  "itemId": "cleansing-potion",
+  "name": "Cleansing Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/2296160f-1551-4931-be67-04e1f0b92445-Cleansingpotion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d7",
+  "indexId": "3b8f945f-b394-4183-8003-7febba263591",
+  "itemId": "cloak",
+  "name": "Cloak",
+  "type": "Equipment",
+  "subType": "Armor",
+  "cost": "500",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/639bbb16-ef66-44e9-8916-1e5eca483212-Cloak.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b785b",
+  "indexId": "093f55b3-016c-4ac1-8c6b-e607ad0ffdb8",
+  "itemId": "corrosive-flask",
+  "name": "Corrosive Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "350 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/ee495e06-b549-466b-a379-599f931b95fd-Corrosive Flask - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7843",
+  "indexId": "b53be833-5d1f-42f5-a74e-f1a3633d4f99",
+  "itemId": "counter-magic-shackles",
+  "name": "Counter-Magic Shackles",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "4000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/cb85eb1c-d5b9-4f6e-b9e2-32581969a5ad-Magic Shackles.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b787b",
+  "indexId": "8c4147b2-3d8f-4537-bdbd-94c25b9035ef",
+  "itemId": "crossbow--one-handed-",
+  "name": "Crossbow (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/444d8e14-3c87-400b-bd4d-ef5c21d92e12-1H Crossbow - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b789b",
+  "indexId": "21e3dc36-d5bb-4d9d-9086-99b4af385422",
+  "itemId": "crossbow--two-handed-",
+  "name": "Crossbow (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/fd56d2b4-6b49-4d30-8b57-52c7e6721173-2H Crossbow - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d9",
+  "indexId": "81115d7d-0b48-49da-b977-3f98c206aca5",
+  "itemId": "culinarian-ingredients",
+  "name": "Culinarian Ingredients",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d1578460-4a08-4326-ade0-af2173f228de-FoodStall.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78aa",
+  "indexId": "1f4ec179-75de-49c8-ae28-6ccf49fe742d",
+  "itemId": "culinary-kit",
+  "name": "Culinary Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c6978afa-f1b1-45ca-9ac2-56fcf81b85fa-Culinary Kit.sm.webp"
+ },
+ {
+  "id": "6aee08ecee297894130ef29d",
+  "indexId": "4a6dfafa-ac38-4cbb-a57d-4e52d93b0c0d",
+  "itemId": "current-fins",
+  "name": "Current Fins",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/843484bb-ffd1-4b91-b9ab-19d94c6f9eb8-d140c06f-b815-4ef4-83a3-5b46c8e45ad5.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7857",
+  "indexId": "dde42c63-aa1e-41cb-af85-b4b856b5ee18",
+  "itemId": "demonblood-potion",
+  "name": "Demonblood Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/b94e306e-26ac-4f92-85ea-bb1fdae52ebc-Demonblood.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7837",
+  "indexId": "63d83dac-3e33-4cb7-90e0-478945bd75b1",
+  "itemId": "diamondize-potion",
+  "name": "Diamondize Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/9df3a424-6d57-49fd-aeed-284bd6921fc4-Diamondize Potion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b788d",
+  "indexId": "95de76c6-e334-48d7-9b81-77feaea88a38",
+  "itemId": "displacement-potion",
+  "name": "Displacement Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "300 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/bc52b6dc-1105-4d79-8a51-663ca63a7a46-Displacement Elixir - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7897",
+  "indexId": "0108be4a-5e34-475b-80c4-143fc361e399",
+  "itemId": "dueling-weapon--one-handed-",
+  "name": "Dueling Weapon (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/ddb7ab27-1ca3-465d-8c3a-dde39b7ea3ea-DuelingWeapon.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ec",
+  "indexId": "d620e2f7-6f36-45f8-b4f6-d07d2d64014f",
+  "itemId": "eagle-potion",
+  "name": "Eagle Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "250 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/bcf7d034-3b33-464f-9f8a-b06ce7e77984-Eaglepotion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f3",
+  "indexId": "af644472-a6e9-4ac9-acb1-4d94d5e28547",
+  "itemId": "elemental-grease",
+  "name": "Elemental Grease",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "301 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/4847cc87-ae9f-47bd-bf4d-d308d8c21d65-grease.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7867",
+  "indexId": "540db714-efd3-4c20-8a88-a8a88bff2943",
+  "itemId": "elemental-immunity-elixir",
+  "name": "Elemental Immunity Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/fca0aa30-7bee-4828-9102-091d669d4e68-Elemental Immunity Elixir - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b784b",
+  "indexId": "eabfcecb-f193-4661-99a6-cbe5c3bf0e4b",
+  "itemId": "elemental-mixture-flask",
+  "name": "Elemental Mixture Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c35e70ee-b75e-44ee-bd91-e9c04078b154-Elemental Mixture Flask - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7868",
+  "indexId": "7709cd6f-13cc-4be0-961f-b32325c1cfcc",
+  "itemId": "elemental-resistance-elixir",
+  "name": "Elemental Resistance Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "300 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/b10146ce-1e8d-45aa-b32b-3245d64599af-Elemental Resistance Elixir - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7827",
+  "indexId": "abcb0f83-59ae-41c5-962b-bf9e09e56b8a",
+  "itemId": "elemental-weapon-artifice",
+  "name": "Elemental Weapon Artifice",
+  "type": "Artifice",
+  "subType": "Weapon Attachment",
+  "cost": "1000",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/1ff980cd-f795-4729-ad0a-27c56090f854-Elemental Weapon Artifice - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ab",
+  "indexId": "382c94c1-521c-48f8-b235-61a03f68ca03",
+  "itemId": "equipment-patching-kit",
+  "name": "Equipment Patching Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5975058e-6fe4-41a2-ae16-4e8d0d4e9ef5-Equipment Patching Kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c1",
+  "indexId": "a3f262c5-50a0-4a9e-8f5c-29bad9bb561c",
+  "itemId": "eye-lens",
+  "name": "Eye Lens",
+  "type": "Equipment",
+  "subType": "Accessory",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/3c06a518-fb1c-48c4-a94e-62f16806a1ff-eyelens.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d5",
+  "indexId": "ddd88096-d9c8-470a-8db8-c51432b0d29a",
+  "itemId": "facilities",
+  "name": "Facilities",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/36293562-dfcc-4178-bfa4-1c745d8f7e72-Facilities.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7873",
+  "indexId": "b873b4e5-cdc4-41bf-841b-0ceb97ccf278",
+  "itemId": "falcon-elixir",
+  "name": "Falcon Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5ff67fd6-24df-443d-bdb3-2f60818537be-Falcon Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d0",
+  "indexId": "013dca97-fb5e-4cb1-942f-f663afc67595",
+  "itemId": "farming-materials",
+  "name": "Farming Materials",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e37c9156-bc8c-49fb-8f5d-825da6b9f519-Seeds.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b788b",
+  "indexId": "a2def0e4-4315-411b-82ba-33f7bd34e2b5",
+  "itemId": "fire-robe",
+  "name": "Fire Robe",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/dcae9c26-893c-4a7f-ad86-ee20323d1239-Fire Robe.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b783a",
+  "indexId": "0dce9c4c-802a-4fd3-93f5-c3e54518afc6",
+  "itemId": "flame-oil-flask",
+  "name": "Flame Oil Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "150 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/422c1f64-8521-4b5b-a535-84d33ce6d23e-flameoil.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7886",
+  "indexId": "46fd5e6f-f849-4192-b265-4bbe0a684625",
+  "itemId": "flamellon",
+  "name": "Flamellon",
+  "type": "Crafting",
+  "subType": "Materials",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5460c772-f7d6-42c8-a3b0-28a1aa988323-Flamellons - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b785a",
+  "indexId": "47c7d47f-46d8-4730-8b4c-8379b3b18a09",
+  "itemId": "flashbang-flask",
+  "name": "Flashbang Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "250 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/3f93b106-98d8-4c97-b4bb-6cf760b1ac9e-FlashBang - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78eb",
+  "indexId": "4cabacdc-58d8-46b5-8f26-a273196b79d9",
+  "itemId": "food-bag",
+  "name": "Food Bag",
+  "type": "Equipment",
+  "subType": "Materials",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/b6d3d00b-8983-4bb0-b19d-7c6d172ba181-culinarybag.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b7",
+  "indexId": "85c62f87-97f4-4260-a75a-68532b935e82",
+  "itemId": "frying-pan",
+  "name": "Frying Pan",
+  "type": "Equipment",
+  "subType": "Tool",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c6570d36-d6c3-4b4b-a6ad-9621c2ab398b-FryingPan.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7846",
+  "indexId": "33e51323-27a3-42b8-bb0b-eee49cb99e20",
+  "itemId": "fuel-cartridge-pack",
+  "name": "Fuel Cartridge Pack",
+  "type": "Adventuring Essentials",
+  "subType": "Storage",
+  "cost": "50 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5e3d1798-997d-4c94-8ba6-636eabbb1168-Fuel Shell Pack - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e0",
+  "indexId": "123891c0-12d9-45ea-b822-20a3ba1077b3",
+  "itemId": "gauntlets--one-handed-",
+  "name": "Gauntlets (One-handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/11ee54e8-fdf7-44d8-bfa2-bf6971e54882-Claw.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7853",
+  "indexId": "0de549d3-0293-4d56-9b6d-760e7ea48bb8",
+  "itemId": "ghost-elixir",
+  "name": "Ghost Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/69d6e6b8-0f92-445c-91ef-d2b0aa517bba-Ghost Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7849",
+  "indexId": "939abdcd-4d4c-4515-b4fb-db8cec0f7372",
+  "itemId": "ghostblade",
+  "name": "Ghostblade",
+  "type": "Divine Arms",
+  "subType": "Main",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/344b17fd-91b9-4d86-99e6-f5f57a42d3e6-Ghost Blade - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ae",
+  "indexId": "0ca2755c-f50e-43a1-a750-1469165c2b99",
+  "itemId": "giant-dragonfly",
+  "name": "Giant Dragonfly",
+  "type": "Mount",
+  "subType": "",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/63f995db-fd85-46f7-8358-0b7b1eef7e61-Dragonfly.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d2",
+  "indexId": "9cc6206c-af3d-4487-992c-a6660e24e731",
+  "itemId": "giant-scissors--two-handed-",
+  "name": "Giant Scissors (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "1250",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/4b41cf4a-d06f-487a-80e8-e9cdf4711318-Combat_Scissors_-_Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b8",
+  "indexId": "78e4c4cd-3355-452c-83bb-d92dc9947353",
+  "itemId": "gourmet-cooking-stock",
+  "name": "Gourmet Cooking Stock",
+  "type": "Crafting",
+  "subType": "",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/378630ba-e922-4647-bb3a-ae1520fced66-Stock.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7838",
+  "indexId": "e1113dfd-9291-4e56-b1c5-e9cdac1f1c86",
+  "itemId": "grapeshot-flask",
+  "name": "Grapeshot Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "100 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/bae2cdb2-9ad4-43fc-abd8-91e8d4c07199-grape.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7828",
+  "indexId": "d2fb19ca-ebec-462c-a0b6-0045ce78988e",
+  "itemId": "grappling-hook-artifice",
+  "name": "Grappling Hook Artifice",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e8a811ca-ea0a-4ca4-8b25-5eb5689973cb-Grappling Hook.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7858",
+  "indexId": "b436ec50-9b85-42b8-b30e-cb7b75788eb0",
+  "itemId": "greater-healing-potion",
+  "name": "Greater Healing Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "600 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/4c017de6-03a1-4b32-ac2c-c5f587695317-GREATpotion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ea",
+  "indexId": "006f6364-4fcd-40a7-8578-bc6af30b5346",
+  "itemId": "greater-shielding-potion",
+  "name": "Greater Shielding Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/39d6c590-5d3e-47f6-82f1-bc2cfafd1eeb-greatershielding.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f0",
+  "indexId": "db128a17-7750-4ca3-b667-21388c8fd3f2",
+  "itemId": "greater-speed-potion",
+  "name": "Greater Speed Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "750 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/35417396-e9d4-410a-8d9d-cde12213c391-Greaterspeedpotion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e4",
+  "indexId": "a3a7981a-0f8e-444f-b115-320732247f92",
+  "itemId": "growth-potion",
+  "name": "Growth Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "1100 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a923d4f9-bb8e-4f56-a08e-f54b01edd75f-growthpotion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7829",
+  "indexId": "de5f3317-b709-46c3-a8e4-2b1cb6631486",
+  "itemId": "healing-potion",
+  "name": "Healing Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "150 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c68bd1bd-2a4b-41be-8c89-512b411ab229-HealingPotion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7894",
+  "indexId": "124f8451-00ce-47d0-9525-14ad89937335",
+  "itemId": "heavy-blade--two-handed-",
+  "name": "Heavy Blade (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/600ef8f5-6f57-4955-846b-5630b4781a8b-Greatsword.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d3",
+  "indexId": "cf60530b-7a10-474b-ae2d-53470e144dfc",
+  "itemId": "hori",
+  "name": "Hori",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "500",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/63a98437-c117-411b-9ab3-4ed702eaff54-Hori.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ac",
+  "indexId": "06a4d7ca-438f-4087-a435-23139263f6b2",
+  "itemId": "horse",
+  "name": "Horse",
+  "type": "Mount",
+  "subType": "",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/ced12472-1b2c-49ae-a7c9-20d3dbfbf2a2-Horse.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f1",
+  "indexId": "71ab4691-ea3b-47c7-8feb-7740235fe369",
+  "itemId": "horse-elixir",
+  "name": "Horse Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "600 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/40511dda-d7ef-43eb-afdf-aff15e06585a-horseelixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7866",
+  "indexId": "819b3752-cb48-45ab-ba91-025793f80b85",
+  "itemId": "ice-flask",
+  "name": "Ice Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "450 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/4cd100c9-038d-4f0d-a8f1-b1abd5ddc43f-Frost Flask - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7869",
+  "indexId": "d54d8018-2857-4d30-a03b-276de2444354",
+  "itemId": "immunity-elixir",
+  "name": "Immunity Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7d3eefd6-95df-4e6e-acd8-9d93fc1550ea-Immunity Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e5",
+  "indexId": "7f066097-f623-4dd2-9862-0695be1393ba",
+  "itemId": "inky-oil-flask",
+  "name": "Inky Oil Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f5b6920f-3e67-4a0d-9298-ad66d69e9632-Inky Oil Flask.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e1",
+  "indexId": "98ffa348-953a-45fb-b58a-cff6761b33f0",
+  "itemId": "isona-poison",
+  "name": "Isona Poison",
+  "type": "Alchemy",
+  "subType": "Poison",
+  "cost": "700 clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/396373d1-2f4f-4e2a-a2e7-9127f771281d-e4e29b7a-73ba-4bcc-8953-217ddfe12515.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7876",
+  "indexId": "a27dc0da-505c-405c-9c8f-3860a0720dd5",
+  "itemId": "katana--one-handed-",
+  "name": "Katana (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/328771c9-a9bb-49da-9087-842202f35144-Katana.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7896",
+  "indexId": "433cf8f6-bc9e-4a0b-8982-657583e12333",
+  "itemId": "katana--two-handed-",
+  "name": "Katana (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a50e8d50-d0c1-400f-bd5d-c3105148067b-Katana Heavy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c2",
+  "indexId": "990b9b05-587b-4484-8369-36cffb129306",
+  "itemId": "lance--one-handed-",
+  "name": "Lance (One-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "750 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f74a0972-3750-4d61-b019-3e0fb1d26307-Lance.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7889",
+  "indexId": "18de94e9-cece-411c-91c8-985ee6d7ada1",
+  "itemId": "lesser-diamondize-potion",
+  "name": "Lesser Diamondize Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/4a661fae-d4a3-4a70-a1bd-627174fe36c6-Lesser Diamondize Potion - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7890",
+  "indexId": "2de0a326-12bd-4f69-a0f6-6973e6731391",
+  "itemId": "light-sword--one-handed-",
+  "name": "Light Sword (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/83608a0e-8fd7-49b9-9f89-5720fd439107-Light Sword - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7870",
+  "indexId": "dec6d214-3e93-49d2-8037-38df2a31fdf2",
+  "itemId": "lightning-rod",
+  "name": "Lightning Rod",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/595f57cb-43d6-41ce-82cd-95db4378aa9f-Lightning Rod Artifice - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b788e",
+  "indexId": "6de8c22d-5caf-4c0d-8f8b-66766d0fc0ef",
+  "itemId": "lizard-elixir",
+  "name": "Lizard Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/8fa2be8a-c340-48db-a9b8-292df615c757-Lizard elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b782e",
+  "indexId": "4dd11713-59fc-44ad-b979-035293844d84",
+  "itemId": "locking-seal",
+  "name": "Locking Seal",
+  "type": "Talisman",
+  "subType": "",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/2a528aaa-bbfe-41d3-bd87-709f98f33c1d-Locking Seal.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7833",
+  "indexId": "5f7dde56-e7dc-46be-891d-14f7e5848085",
+  "itemId": "long-distance-communications-array",
+  "name": "Long Distance Communications Array",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "200000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/dac15861-81db-4406-8d7a-6f286fc5a7d5-Long Range Com Backpack - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7877",
+  "indexId": "b312f3c1-bb03-4a0c-9a4f-3d157c77dfde",
+  "itemId": "longsword--one-handed-two-handed-",
+  "name": "Longsword (One-Handed/Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "750 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/fa395ea5-a4df-4bb1-a94f-d7c9586b6b4b-Longsword.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78dc",
+  "indexId": "b1273ead-930c-416d-890f-b265ff2aeb8d",
+  "itemId": "mage-s-blood",
+  "name": "Mage's Blood",
+  "type": "Alchemy",
+  "subType": "Poison",
+  "cost": "600 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/99eb9f22-5720-4c9e-89b4-fe297b601a7f-Magesblood.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7854",
+  "indexId": "f0b156db-41df-429d-8bb0-7b906ad46a43",
+  "itemId": "mana-vision-goggles",
+  "name": "Mana Vision Goggles",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7c6a07db-8956-4e5f-a88c-72a04e201dc4-Mana Vision Goggles - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7887",
+  "indexId": "dc2da1bf-c95b-4b3f-bce7-bcc99d3b9140",
+  "itemId": "marlone-jelly-poison",
+  "name": "Marlone Jelly Poison",
+  "type": "Alchemy",
+  "subType": "Poison",
+  "cost": "400",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7f6721f0-36e0-4354-933f-a4790c53618d-Marlone_Jelly_Poison.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c6",
+  "indexId": "f66a3b1a-65c9-4042-be41-0bbda5672b24",
+  "itemId": "medical-kit",
+  "name": "Medical Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/2efa5b58-2e3c-4c9b-8cba-0dc7efac4881-assets2Ftask_01jqtq611bej7a0hnmv4ny0g262Fimg_0.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7840",
+  "indexId": "2482c629-46a0-4c14-bc04-e245eee81278",
+  "itemId": "medium-shell",
+  "name": "Medium Shell",
+  "type": "Artifice",
+  "subType": "Fuel",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/739d1d3b-497d-4d91-b364-c782f6deb458-Medium Magic Shells - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7836",
+  "indexId": "5f7e7127-caa1-4505-975c-4df83e6a944c",
+  "itemId": "memory-bubble",
+  "name": "Memory Bubble",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2000/4000/10000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0b9a9326-d32c-4283-bd5f-901dc044bd25-Memory Bubble - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7864",
+  "indexId": "39ff6f72-859e-49a0-8c7f-31ef203cda5c",
+  "itemId": "military-ration",
+  "name": "Military Ration",
+  "type": "Adventuring Essentials",
+  "subType": "Basic",
+  "cost": "40 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d2b01e41-92d6-442c-a2fb-aeda5e17b60d-Military Ration.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b788c",
+  "indexId": "3ab71729-749e-45f7-95b3-4e09481baa97",
+  "itemId": "mimic-potion",
+  "name": "Mimic Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f8fc5b9d-6e31-4da1-b2c3-3784470cbe35-Mimic elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b9",
+  "indexId": "37570633-f924-4f0a-90ce-8abd5f0b4da5",
+  "itemId": "mining-bag",
+  "name": "Mining Bag",
+  "type": "Equipment",
+  "subType": "Materials",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/88c37301-524b-42a7-a1c7-eb527d2103e1-MiningBag.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c5",
+  "indexId": "083c27a5-1835-4ab6-8d45-4c4dd3aa4d26",
+  "itemId": "minor-item",
+  "name": "Minor Item",
+  "type": "Adventuring Essentials",
+  "subType": "Basic",
+  "cost": "25 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7890c2ba-31a1-4f02-b889-d87d2d1d2860-Minor items.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78bb",
+  "indexId": "6695f91f-de95-4838-a1bf-d0ddf70da2bb",
+  "itemId": "mule",
+  "name": "Mule",
+  "type": "Mount",
+  "subType": "",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/b9788f9f-ff7e-4b93-93f6-8f3153d2c304-Mule.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b787c",
+  "indexId": "5e2e8840-0a28-4738-8bbb-552cae4f2329",
+  "itemId": "musket--two-handed-",
+  "name": "Musket (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a9e4b9ce-e206-4663-be56-67e9df3ae2b3-Musket - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b784a",
+  "indexId": "95a4ef58-640d-4946-a4ff-e679d2e4adad",
+  "itemId": "netting-flask",
+  "name": "Netting Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "1200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/216e0d09-9667-4f9c-b37c-2ba920a7bc00-nettingflask.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7842",
+  "indexId": "6a03d6bb-851e-42a6-a3b6-6a1785e812f3",
+  "itemId": "night-vision-goggles",
+  "name": "Night Vision Goggles",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/50885604-732e-4787-8a07-f9aa2c0282d3-NVG - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b783e",
+  "indexId": "c7da6f10-8216-4cbe-bc3e-b2362b791432",
+  "itemId": "northi-lantern",
+  "name": "Northi Lantern",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d99437a1-1b3f-413c-b4bc-76c7d3e0508d-Lantern.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7871",
+  "indexId": "f197834c-88d4-416f-94db-09de0426e127",
+  "itemId": "parrot-elixir",
+  "name": "Parrot Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f0bd41b7-25df-4ea9-825d-dd773959080a-Parrot Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ca",
+  "indexId": "fd2e1506-f737-470e-9edb-974658c57d05",
+  "itemId": "pegasus",
+  "name": "Pegasus",
+  "type": "Mount",
+  "subType": "",
+  "cost": "5000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/cbe5480c-614d-41b0-8c76-c22faa9dcbd9-Pegasus.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b782b",
+  "indexId": "a72e9249-5277-4bb7-a614-0135d03d17b1",
+  "itemId": "personal-camouflage-field",
+  "name": "Personal Camouflage Field",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/be2abd69-18b1-4fcb-a7ee-9e66aa1849d9-Personal Camo Field - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7845",
+  "indexId": "099302fe-11b1-45b1-bbcd-81b99a16282c",
+  "itemId": "photon-shield",
+  "name": "Photon Shield",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d606df4c-2557-4707-94e7-90578e3ab348-Photon Shield.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b4",
+  "indexId": "35109b82-d22c-46b4-a274-1a04ac7ff39a",
+  "itemId": "pickaxe--one-handed-",
+  "name": "Pickaxe (One-Handed)",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "750 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/fe2d6e5f-408f-4b46-9294-42aa0ff584e6-Pickaxe.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78b2",
+  "indexId": "6860f245-bd28-451e-a590-7c5ae54a713a",
+  "itemId": "pickaxe--two-handed-",
+  "name": "Pickaxe (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "1250 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/05fc85a6-12de-4e13-a050-a80c81d92c9c-Pickaxe.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a0",
+  "indexId": "0cd78c26-4b44-49cd-8254-fc424f977e66",
+  "itemId": "pistol--one-handed-",
+  "name": "Pistol (One-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/8e821d02-ffea-41e1-bbe0-6945f26fd00d-Pistol.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7883",
+  "indexId": "fda68ca3-87b8-4412-ab18-783767581b7f",
+  "itemId": "polaris-pair",
+  "name": "Polaris Pair",
+  "type": "Astra Relic",
+  "subType": "Weapon",
+  "cost": "-",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/1176d177-875a-4b0b-8a3c-b0a92da5b66d-Polaris Pair.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7892",
+  "indexId": "cfbf3adf-86fa-4dc7-8428-31a81af2ca73",
+  "itemId": "polearm--one-handed-",
+  "name": "Polearm (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/3e7b6a51-981e-429a-a69a-3fe90c6fd868-Trident.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7895",
+  "indexId": "0d72f46e-059e-471b-b38b-a87312611e36",
+  "itemId": "polearm--two-handed-",
+  "name": "Polearm (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e196554c-1835-4a4b-842e-3c3138b819ac-Halberd.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7831",
+  "indexId": "108e74c6-a755-4a81-be82-8ee064838036",
+  "itemId": "portable-vacuum",
+  "name": "Portable Vacuum",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f8f3cd92-345e-4af7-adce-4dbd8f255a3a-Portable Vacuum - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b782d",
+  "indexId": "95b68d88-12df-457a-91f2-4161bbc9b6fd",
+  "itemId": "portable-wall",
+  "name": "Portable Wall",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d592cbe4-9b76-4f1d-ba0a-f97778457483-Wall Flask - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b784e",
+  "indexId": "3163b1ff-3bd9-4e76-9369-da115308caa3",
+  "itemId": "power-gauntlets",
+  "name": "Power Gauntlets",
+  "type": "Artifice",
+  "subType": "Weapon",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/6d5b74a3-fb3a-40c8-abe0-3e22959ccea3-Power gauntlets.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7832",
+  "indexId": "fec9937f-3687-41d4-af44-baa45335d1b0",
+  "itemId": "private-communications-device",
+  "name": "Private Communications Device",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/53a6ebae-511d-4407-a7ba-a99bdfb0c05c-Personal Communications Device - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7841",
+  "indexId": "d1397200-c000-4a43-ba82-580a74b0066a",
+  "itemId": "projected-recorder-orb",
+  "name": "Projected Recorder Orb",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f7e3538d-461b-4507-bb4f-232dcb55e44b-Projected Recorder Orb - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b785d",
+  "indexId": "29c09558-4085-4c94-8664-29b1feb3fa4a",
+  "itemId": "rabbit-elixir",
+  "name": "Rabbit Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/3a0affa9-1d70-48c6-9e6f-b86c024d3a33-Rabbit Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b783c",
+  "indexId": "57aae81f-4ed3-4e80-8f4a-055043599e28",
+  "itemId": "reaper-elixir",
+  "name": "Reaper Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5f97774e-226d-4272-b024-d38f2a881063-Reaper Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b788f",
+  "indexId": "5503f1bc-fc68-404f-b60f-28b6d894c920",
+  "itemId": "refractor-gun",
+  "name": "Refractor Gun",
+  "type": "Artifice",
+  "subType": "Weapon",
+  "cost": "Original Weapon + 1000",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d6519dd3-0e6c-4e61-a8cc-9d4616f222fd-Refractor Gun.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78cc",
+  "indexId": "75b5eb7b-e1e3-4593-b4c9-29706f2323c7",
+  "itemId": "research-kit",
+  "name": "Research Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "100 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/bbdc3717-735f-49ac-aa4f-e61270ff72a0-Research Kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7830",
+  "indexId": "ed68eeff-570a-4d65-8091-81cbcd6cda46",
+  "itemId": "return-stone",
+  "name": "Return Stone",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/08ed63dd-3b78-4264-ba60-bbe0c7f3636a-Return Stone - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a3",
+  "indexId": "9e2914c4-405f-46ef-bb87-ad55cd621f60",
+  "itemId": "saboteur-thread-daggers--one-handed-",
+  "name": "Saboteur Thread Daggers (One-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/cf6daf5b-f886-4e71-ac9b-ef3853de14a6-Thread Dagger - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78cf",
+  "indexId": "feb966ee-a184-4202-b2d6-f49c7bb44da5",
+  "itemId": "scythe--two-handed-",
+  "name": "Scythe (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "1250 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/8f11ba94-2942-4281-a517-5dbc9cbbac68-Scythe.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7899",
+  "indexId": "d74285e3-dff7-42d1-bdda-a74ed94defe8",
+  "itemId": "set-of-missiles--one-handed-",
+  "name": "Set of Missiles (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a11a85c1-ec7e-4527-b039-fd26db636f93-MIssiles.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b783b",
+  "indexId": "5faada91-0ed4-446c-bf2d-91f70358dcca",
+  "itemId": "shark-elixir",
+  "name": "Shark Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "150 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/79c3ef98-7ebb-43d5-ae55-aab454c5f086-Shark Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f4",
+  "indexId": "c06f5150-f0ac-4d97-8697-122a6cdade14",
+  "itemId": "shell-converter",
+  "name": "Shell Converter",
+  "type": "Artifice",
+  "subType": "Basic",
+  "cost": "500c",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/dfa3a60e-6913-404d-bf8e-7c78f8706e16-shellconverter.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a8",
+  "indexId": "89f64eab-82d6-40ca-8224-221e794c96fd",
+  "itemId": "shepherd-s-sling--one-handed-",
+  "name": "Shepherd's Sling (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/8c5af70f-e6f7-4467-be10-f2dadbf5b125-Sling.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7880",
+  "indexId": "a4d00295-ac41-4600-9441-ea026254405b",
+  "itemId": "shield",
+  "name": "Shield",
+  "type": "Equipment",
+  "subType": "",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/23ddca95-a52b-44cb-9858-e591c745ab82-ShieldSmall.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b789e",
+  "indexId": "9337bd80-4218-4b90-a835-c4063dbc1f74",
+  "itemId": "shield--great-",
+  "name": "Shield (Great)",
+  "type": "Equipment",
+  "subType": "",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/269f06e0-ff3a-49d9-8cc2-70291f37cb21-Greatshield.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b786c",
+  "indexId": "0f7662cf-5b02-4e09-b94e-9f766a0230f7",
+  "itemId": "shielding-potion",
+  "name": "Shielding Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/5322483f-0aa6-4fc2-926e-240904695905-Shielding Potion - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b782c",
+  "indexId": "8c2f9a05-9049-42a6-9a47-f363d6b58fe5",
+  "itemId": "shock-stick",
+  "name": "Shock Stick",
+  "type": "Artifice",
+  "subType": "Weapon",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c0b9de11-4f7a-4718-a052-f0ac9f684ed2-Shockstick.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b784d",
+  "indexId": "17af386b-2963-4476-9358-3626acbd2ad4",
+  "itemId": "short-range-communications-device",
+  "name": "Short Range Communications Device",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/2a0f00f0-a4bf-474e-b9c2-847c1a412a8b-Short range communicators.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7882",
+  "indexId": "1f1f88a7-ae59-4645-980b-fa2edd9c6a67",
+  "itemId": "shotgun--one-handed-",
+  "name": "Shotgun (One-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "750 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/da2df538-5e90-432f-b34e-da162352c5b1-1h shotgun.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a2",
+  "indexId": "a2a58f9c-17f9-4b99-8db5-00ef4a4c0909",
+  "itemId": "shotgun--two-handed-",
+  "name": "Shotgun (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c7c0d869-4e77-4101-899a-896b9cefaa65-2h shotgun.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d4",
+  "indexId": "3b1de1d5-6294-442b-8d9d-690fc1085240",
+  "itemId": "sickle",
+  "name": "Sickle",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/695d5c9e-8826-4539-baf6-b132b5fe9511-Sickle.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7855",
+  "indexId": "a5bd1402-4e17-4fa1-b03b-bfecbbd1dea9",
+  "itemId": "silencer",
+  "name": "Silencer",
+  "type": "Artifice",
+  "subType": "Weapon Attachment",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/106d7083-9584-43ba-bafd-43dc659c9800-silencer.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b783f",
+  "indexId": "03ab914f-af09-4abc-8734-8d50a9150e38",
+  "itemId": "small-shell",
+  "name": "Small Shell",
+  "type": "Artifice",
+  "subType": "Fuel",
+  "cost": "50 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/89933538-71ba-4880-b0f3-31b82c0ed6b1-Small Shell - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7893",
+  "indexId": "bb0d22e4-f8b1-436e-8382-8a3b426c438a",
+  "itemId": "small-weapons--one-handed-",
+  "name": "Small Weapons (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/55913132-2e6a-4e79-bb71-aaada5cc0670-Dagger.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a5",
+  "indexId": "7c0bcbd7-e694-437e-9e99-ca5b0eb66902",
+  "itemId": "smith-s-hammer--one-handed-",
+  "name": "Smith's Hammer (One-handed)",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/179ac1fb-fa3d-4fe0-979d-04e259e456e2-Blacksmithhammer.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78d8",
+  "indexId": "31493445-f743-45d9-9969-fa83169d9ac6",
+  "itemId": "smith-s-hammer--two-handed-",
+  "name": "Smith's Hammer (Two-handed)",
+  "type": "Equipment",
+  "subType": "Artisan Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/118dbcb4-cb33-437d-903d-74166e5af2dd-2H Smithing Hammer - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b785c",
+  "indexId": "d7c9de38-e7b8-4b56-aec5-bb3da98c2f1b",
+  "itemId": "smoke-flask",
+  "name": "Smoke Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "250 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/1b524d02-d1a9-4e2d-8fe6-4536077fcc17-Smoke Flask - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a1",
+  "indexId": "34a6f863-8adf-4423-833c-84348e431ab1",
+  "itemId": "sniper-rifle--two-handed-",
+  "name": "Sniper Rifle (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a185c47d-5d30-4e90-a604-dab827d67cb4-Sniper - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b786e",
+  "indexId": "ee10eb26-e9c3-44cb-ade1-fbebfca0bafd",
+  "itemId": "snow-cloak",
+  "name": "Snow Cloak",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0755b53a-4fce-4539-9a37-57af75e6febc-Snow Cloak.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7835",
+  "indexId": "109dd848-b2b1-4a17-9d09-8cb491021010",
+  "itemId": "soul-lamp",
+  "name": "Soul Lamp",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/4199535a-222d-41f2-a8be-0f383b1ff608-Soul Lamp - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b783d",
+  "indexId": "232d9dca-581b-40de-aa5e-67adce008aec",
+  "itemId": "souleater-elixir",
+  "name": "Souleater Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "600 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e2ca12f0-95da-4e0b-b9fc-7c9ba03083b9-Potions_and_Elixirs_Clean.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b784f",
+  "indexId": "c02bc0af-3d1a-4c56-b860-9bec353d1554",
+  "itemId": "space-time-anchor",
+  "name": "Space Time Anchor",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "4000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/011a8568-3841-4a33-9b4f-7c7d05bfcb19-spacetimeanchor.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b786b",
+  "indexId": "49706d1f-f6b0-4a59-9107-63337b93e4ea",
+  "itemId": "speed-potion",
+  "name": "Speed Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/e3732199-3a45-4033-b6bd-0df183030b67-Speed potion.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b782a",
+  "indexId": "53377525-c870-4118-bfb0-a3dfa7503360",
+  "itemId": "spider-shoes",
+  "name": "Spider Shoes",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/91629a75-0f21-4418-b018-0ee99681070f-spidershoes.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7881",
+  "indexId": "4407a664-4bf7-4db4-9cb5-99dd03044d0b",
+  "itemId": "staff--one-handed-",
+  "name": "Staff (One-Handed)",
+  "type": "Equipment",
+  "subType": "Channeling Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/ff7ae86a-6dbd-4f92-a288-511cb2fb6cdb-Light Staff.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b789f",
+  "indexId": "24e2c0a5-0df7-41e0-8dea-77c05004a5f8",
+  "itemId": "staff--two-handed-",
+  "name": "Staff (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Channeling Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/339c050a-207d-415c-88e3-a398e5f6dfc2-2H Staff - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7839",
+  "indexId": "05ed3dc9-5e95-477b-8113-f2742a930e67",
+  "itemId": "sticky-glue-flask",
+  "name": "Sticky Glue Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "350 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/cf6494cc-02b0-429b-8469-59c078b98ab8-Stickyglue.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78de",
+  "indexId": "e06e2416-b877-4305-8484-34227d94e42f",
+  "itemId": "stone-serpent-s-kiss",
+  "name": "Stone Serpent's Kiss",
+  "type": "Alchemy",
+  "subType": "Poison",
+  "cost": "1000c",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/88999951-ae4e-4468-99b8-851e76a85c80-Stone Serpent_s Kiss - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7856",
+  "indexId": "42b83880-b052-4614-aee9-1d156f629c95",
+  "itemId": "stun-gun",
+  "name": "Stun Gun",
+  "type": "Artifice",
+  "subType": "Weapon",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7e6c6868-bb6f-4cad-aacf-2359524e7a4f-Stun gun.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7851",
+  "indexId": "c8be2cd8-f4f3-4659-a46a-157285fba4c1",
+  "itemId": "suppression-potion",
+  "name": "Suppression Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "600 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/029aa5c2-41a7-43c3-9cd6-c0d0c41f237e-Suppression Potion - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c7",
+  "indexId": "67ccd9ce-243d-4fc0-bd2e-7661a371c676",
+  "itemId": "surgery-kit",
+  "name": "Surgery Kit",
+  "type": "Adventuring Essentials",
+  "subType": "Kit",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0c8dd298-adab-48a1-b34b-d02188de0acf-Surgery Kit.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7898",
+  "indexId": "169e50c9-8046-449a-9d47-2e81ac9321fb",
+  "itemId": "thrown--one-handed-",
+  "name": "Thrown (One-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/eaa2f51f-1a7b-4c2f-b04d-c23aa435f8f6-Throwing Light.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b787a",
+  "indexId": "0547651c-7ea4-4a97-97bd-f6176097dbbe",
+  "itemId": "thrown--two-handed-",
+  "name": "Thrown (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a77e6168-e0ec-44ac-8523-17cb49398ec7-Throwing Weapon.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7848",
+  "indexId": "e0c3242d-80cc-45ca-8094-46986f490f84",
+  "itemId": "timeworn-katana",
+  "name": "Timeworn Katana",
+  "type": "Astra Relic",
+  "subType": "Main",
+  "cost": "-",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/983ffe06-556f-437c-98bd-960447b9a896-Timeworn Katana - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7863",
+  "indexId": "ad916d59-3761-421e-83d8-d060764e7141",
+  "itemId": "torch",
+  "name": "Torch",
+  "type": "Adventuring Essentials",
+  "subType": "Basic",
+  "cost": "10 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/9581f77f-ea56-44b0-863b-06c6bb2cb6c1-Torch - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b782f",
+  "indexId": "4ce38fa9-fa89-421a-b8b5-fef653ea1caf",
+  "itemId": "transforming-weapon",
+  "name": "Transforming Weapon",
+  "type": "Artifice",
+  "subType": "Weapon Attachment",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/661e046e-8abe-4290-8242-b348c8c9be6c-Transforming Weapon - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b785e",
+  "indexId": "2279554e-b0ef-49a1-99f4-17d006866aa5",
+  "itemId": "tunnel-elixir",
+  "name": "Tunnel Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a937c7c9-d3b3-425b-810a-86924588e3df-Tunnel Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e6",
+  "indexId": "9fa6b434-750a-4790-be42-18eb051a4b3b",
+  "itemId": "turtle-elixir",
+  "name": "Turtle Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "200 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0950a925-6a02-4dc2-9a52-32d81a2946b5-turtleelixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78dd",
+  "indexId": "fb1fcc90-c33d-4545-8faf-1197555e0340",
+  "itemId": "twinblade--two-handed-",
+  "name": "Twinblade (Two-handed)",
+  "type": "Equipment",
+  "subType": "Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/fdbdb033-e0b7-48e0-9e06-b57a218bace7-Twinblade.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78c0",
+  "indexId": "dcd2568c-6acd-4467-90f2-a6a31ad90637",
+  "itemId": "universal-armor-mods",
+  "name": "Universal Armor Mods",
+  "type": "Crafting",
+  "subType": "Mods",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/09191e2a-0570-4783-81b4-6f41b87b07f0-Armor Mods - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ed",
+  "indexId": "23ef57eb-5d7c-4571-85e2-3385e9659460",
+  "itemId": "universal-artifice-mods",
+  "name": "Universal Artifice Mods",
+  "type": "Crafting",
+  "subType": "Mods",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/aa42e1fc-499f-4daf-a5b3-af5c09f06159-artifice mods.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7884",
+  "indexId": "a944f982-5ae4-427b-bc92-f1910a3e4def",
+  "itemId": "universal-crafting-mods",
+  "name": "Universal Crafting Mods",
+  "type": "Crafting",
+  "subType": "Mods",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/0adf065e-2d7b-44b0-a9fb-b7bc9df1fe60-Crafting Mods - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b784c",
+  "indexId": "416fd731-dbd8-4bc7-b05e-6bec78785e42",
+  "itemId": "universal-translator",
+  "name": "Universal Translator",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "1500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/f256f136-f1f4-4e50-922e-dbb04b7122b7-universal translator.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78df",
+  "indexId": "f026291b-83e6-4d2d-b668-621012c7bd4b",
+  "itemId": "universal-weapon-mods",
+  "name": "Universal Weapon Mods",
+  "type": "Crafting",
+  "subType": "Mods",
+  "cost": "",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/9d9667d9-0d61-47ce-b6f7-38d0cea9b1bb-Weapon Mods - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b787d",
+  "indexId": "4d3d3225-3f62-40f1-81b7-fb4a3705e620",
+  "itemId": "wand--one-handed-",
+  "name": "Wand (One-Handed)",
+  "type": "Equipment",
+  "subType": "Channeling Weapon",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/d647135a-94bd-411b-a0ea-c447d7a678e5-1H Wand - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b787e",
+  "indexId": "9c9ce117-7bbe-4770-a1b7-fff59865b5ed",
+  "itemId": "wand--two-handed-",
+  "name": "Wand (Two-Handed)",
+  "type": "Equipment",
+  "subType": "Channeling Weapon",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/ba6ead49-4d9b-42d1-95ea-881bb78d34e8-2H Wand - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e9",
+  "indexId": "48482fd0-8414-4468-b666-b3f69dfef798",
+  "itemId": "water-balloon",
+  "name": "Water Balloon",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "100 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/41da1570-ccbb-4895-bb96-869d989c0a8e-water balloon.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78bc",
+  "indexId": "710cdd84-4236-407d-9a76-0c4745a0265b",
+  "itemId": "weak-spider-poison",
+  "name": "Weak Spider Poison",
+  "type": "Alchemy",
+  "subType": "Poison",
+  "cost": "150 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/87324631-bbb4-43a5-87f9-a835e3711394-SpiderVenom.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78e2",
+  "indexId": "82fa269a-b13e-49b8-a563-506503c35cf7",
+  "itemId": "weak-wyvern-poison",
+  "name": "Weak Wyvern Poison",
+  "type": "Alchemy",
+  "subType": "Poison",
+  "cost": "150 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c5fceb2a-133a-4fb2-994f-2ac89b09c042-poison.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7850",
+  "indexId": "768406a0-f8bc-4c1b-8160-9fa84b3b2efd",
+  "itemId": "web-flask",
+  "name": "Web Flask",
+  "type": "Alchemy",
+  "subType": "Flask",
+  "cost": "500 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/cb9fdca4-5ca3-4949-98e7-b488e0b7f66c-Web Flask.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78a7",
+  "indexId": "d4eb7bec-6b57-4ec6-b503-1987bec693e9",
+  "itemId": "whip--one-handed-",
+  "name": "Whip (One-Handed)",
+  "type": "Equipment",
+  "subType": "Specialized Weapon",
+  "cost": "750 clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/90b59149-a75b-461f-b181-4715abfbe733-Whip.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b786f",
+  "indexId": "72b13a53-67a3-447b-9b0a-3cf9db08a2c9",
+  "itemId": "wind-bubble",
+  "name": "Wind Bubble",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/c4070abf-fdea-4d9a-a48b-8b212c9bf388-Wind Bubble - Copy.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7834",
+  "indexId": "8e908071-6efe-44f5-a5ec-2833d29519ee",
+  "itemId": "winged-backpack",
+  "name": "Winged Backpack",
+  "type": "Artifice",
+  "subType": "Assist",
+  "cost": "2000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/a87f5fdf-4e5a-415c-93ec-d2560e7a9b92-Winged Backpack.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ad",
+  "indexId": "ffc2d88a-c595-4d48-b534-0555d643fde8",
+  "itemId": "wolf",
+  "name": "Wolf",
+  "type": "Mount",
+  "subType": "",
+  "cost": "3000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/7ca25a69-05a6-4525-b082-b873cfe82aa6-Wolf.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b786d",
+  "indexId": "a28c931e-084c-4c1e-8fb5-2d8897bd8459",
+  "itemId": "wolverine-elixir",
+  "name": "Wolverine Elixir",
+  "type": "Alchemy",
+  "subType": "Elixir",
+  "cost": "1250 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/256895d1-c7da-4a91-82b7-0e3d350a5c1f-Wolverine Elixir.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78cb",
+  "indexId": "f853fd4c-8f2b-4b64-bcec-2abac9b4b5cd",
+  "itemId": "wyvern",
+  "name": "Wyvern",
+  "type": "Mount",
+  "subType": "",
+  "cost": "10000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/1ac136d9-583c-4009-a85b-e4b1d286bee0-Wyvern.sm.webp"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ef",
+  "indexId": "8effa04d-313f-4928-a263-9cb366483543",
+  "itemId": "xl-healing-potion",
+  "name": "XL Healing Potion",
+  "type": "Alchemy",
+  "subType": "Potion",
+  "cost": "1000 Clim",
+  "imageSmUrl": "https://cdn.angelssword.com/ttrpg/assets/3ab6626c-da4b-477e-8e3c-9fa1ff5ff414-xlhealingpotion.sm.webp"
+ }
+]

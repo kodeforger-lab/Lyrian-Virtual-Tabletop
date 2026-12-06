@@ -1,8 +1,8 @@
 # Made while the app runs or is tested; never part of the source.
-data/
-node_modules/
-tests/e2e/out/
+/data/
+/node_modules/
+/tests/e2e/out/
 __pycache__/
 .pytest_cache/
 # Official art is fetched by the person running the app; it is not kept in the repository.
-public/art/official/
+/public/art/official/

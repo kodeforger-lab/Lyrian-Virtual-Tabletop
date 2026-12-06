@@ -1,0 +1,201 @@
+Adjustable Lens Refractor Gun|Weapon|3000|63
+Advanced Surgery Kit|Kit|1500|
+Adventurer's Kit|Kit|100|
+Aerial Staff (Custom Model)|Airship|Free|11
+Aerial Staff (Sparrow Model)|Airship|3500|16
+Aetherie Sensory Station|Basic|100000|11
+Alchemist's Alembic|Tool|500|9
+Alchemy Materials|Materials|Varies|
+Alchemy Rig|Storage|50|
+Alchemy Rig (Deluxe)|Storage|300|
+Anti-Air Weapon Sight|Weapon Attachment|2000|47
+Antidote Shot Potion|Potion|1000|
+Armor (Clothing)|Armor|500|65
+Armor (Heavy)|Armor|2000|67
+Armor (Light)|Armor|500|68
+Armor (Medium)|Armor|1000|65
+Armor Plates|Armor|500|61
+Armorsmithing Materials|Materials|Varies|
+Artifice Limb|Assist|4000|18
+Artifice Water Purifier|Basic|500|13
+Artificer Materials|Materials|Varies|
+Artificer's Kit|Kit|500|
+Artificer's Multitool|Tool|500|9
+Astra Guidance Beacon|Basic|1000|13
+Axe (One-Handed)|Weapon|500|60
+Axe (Two-Handed)|Weapon|1000|60
+Axolotl Elixir|Elixir|500|
+Backpack|Storage|50|
+Bear Elixir|Elixir|400|
+Binoculars|Basic|500|15
+Blacksmithing Materials|Materials|Varies|
+Blaster Weapon|Weapon Attachment|1000|47
+Blood Elixir|Elixir|750|
+Bludgeoning Weapon (One-Handed)|Weapon|500|59
+Bludgeoning Weapon (Two-Handed)|Weapon|1000|59
+Boar|Mount|1500|
+Botany Bag|Materials|500|1
+Bow (Two-Handed)|Weapon|1000|59
+Breaching Flask|Flask|400|
+Breathing Mask|Assist|2000|11
+Bull Potion|Potion|300|
+Buster Weapon|Weapon Attachment|3000|48
+Calibretto Device|Basic|1000|15
+Camping Kit|Kit|500|
+Cannon (Two-Handed)|Specialized Weapon|1000|71
+Carpenter Materials|Materials|Varies|
+Carpenter's Chisel|Tool|500|9
+Cart|Mount|500|
+Cartographer's Kit|Kit|300|
+Cat Elixir|Elixir|200|
+Chainsaw Artifice (Two-Handed Weapon)|Weapon|3000|66
+Cleansing Potion|Potion|500|
+Cloak|Armor|500|52
+Corrosive Flask|Flask|350|
+Counter-Magic Shackles|Basic|4000|13
+Crossbow (One-Handed)|Weapon|500|58
+Crossbow (Two-Handed)|Weapon|1000|58
+Culinarian Ingredients|Materials|Varies|
+Culinary Kit|Kit|500|
+Current Fins|Assist|1000|13
+Demonblood Potion|Potion|500|
+Diamondize Potion|Potion|3000|
+Displacement Potion|Potion|300|
+Dueling Weapon (One-Handed)|Weapon|500|60
+Eagle Potion|Potion|250|
+Elemental Grease|Flask|301|
+Elemental Immunity Elixir|Elixir|1000|
+Elemental Mixture Flask|Flask|200|
+Elemental Resistance Elixir|Elixir|300|
+Elemental Weapon Artifice|Weapon Attachment|1000|49
+Equipment Patching Kit|Kit|500|
+Eye Lens|Accessory|500|50
+Facilities|Materials|Varies|
+Falcon Elixir|Elixir|1000|
+Farming Materials|Materials|Varies|
+Fire Robe|Assist|3000|14
+Flame Oil Flask|Flask|150|
+Flamellon|Materials|Varies|
+Flashbang Flask|Flask|250|
+Food Bag|Materials|500|1
+Frying Pan|Tool|500|9
+Fuel Cartridge Pack|Storage|50|
+Gauntlets (One-handed)|Weapon|500|63
+Ghost Elixir|Elixir|500|
+Giant Dragonfly|Mount|1500|
+Giant Scissors (Two-Handed)|Artisan Weapon|1250|59
+Gourmet Cooking Stock|Crafting|500|5
+Grapeshot Flask|Flask|100|
+Grappling Hook Artifice|Assist|2000|18
+Greater Healing Potion|Potion|600|
+Greater Shielding Potion|Potion|1000|
+Greater Speed Potion|Potion|750|
+Growth Potion|Potion|1100|
+Healing Potion|Potion|150|
+Heavy Blade (Two-Handed)|Weapon|1000|61
+Hori|Artisan Weapon|500|62
+Horse|Mount|2000|
+Horse Elixir|Elixir|600|
+Ice Flask|Flask|450|
+Immunity Elixir|Elixir|1000|
+Inky Oil Flask|Flask|500|
+Isona Poison|Poison|700|
+Katana (One-Handed)|Weapon|500|61
+Katana (Two-Handed)|Weapon|1000|61
+Lance (One-Handed)|Specialized Weapon|750|59
+Lesser Diamondize Potion|Potion|1500|
+Light Sword (One-Handed)|Weapon|500|62
+Lightning Rod|Assist|3000|15
+Lizard Elixir|Elixir|1000|
+Locking Seal|Talisman|500|
+Long Distance Communications Array|Assist|200000|11
+Longsword (One-Handed/Two-Handed)|Weapon|750|62
+Mage's Blood|Poison|600|
+Mana Vision Goggles|Assist|3000|14
+Marlone Jelly Poison|Poison|400|
+Medical Kit|Kit|500|
+Medium Shell|Fuel|200|11
+Memory Bubble|Assist|2000|13
+Military Ration|Basic|40|
+Mimic Potion|Potion|200|
+Mining Bag|Materials|500|1
+Minor Item|Basic|25|
+Mule|Mount|1000|
+Musket (Two-Handed)|Weapon|1000|58
+Netting Flask|Flask|1200|
+Night Vision Goggles|Assist|2000|15
+Northi Lantern|Basic|500|15
+Parrot Elixir|Elixir|500|
+Pegasus|Mount|5000|
+Personal Camouflage Field|Assist|3000|15
+Photon Shield|Assist|3000|15
+Pickaxe (One-Handed)|Artisan Weapon|750|60
+Pickaxe (Two-Handed)|Artisan Weapon|1250|60
+Pistol (One-Handed)|Specialized Weapon|1000|59
+Polearm (One-Handed)|Weapon|500|62
+Polearm (Two-Handed)|Weapon|1000|62
+Portable Vacuum|Assist|2500|15
+Portable Wall|Flask|1000|
+Power Gauntlets|Weapon|1500|67
+Private Communications Device|Assist|1500|14
+Projected Recorder Orb|Basic|1000|11
+Rabbit Elixir|Elixir|200|
+Reaper Elixir|Elixir|200|
+Refractor Gun|Weapon|1000|63
+Research Kit|Kit|100|
+Return Stone|Basic|500|15
+Saboteur Thread Daggers (One-Handed)|Specialized Weapon|1000|62
+Scythe (Two-Handed)|Artisan Weapon|1250|60
+Set of Missiles (One-Handed)|Weapon|500|57
+Shark Elixir|Elixir|150|
+Shell Converter|Basic|500|14
+Shepherd's Sling (One-Handed)|Weapon|200|57
+Shield|Equipment|500|4
+Shield (Great)|Equipment|1000|4
+Shielding Potion|Potion|200|
+Shock Stick|Weapon|1500|65
+Short Range Communications Device|Assist|1000|13
+Shotgun (One-Handed)|Specialized Weapon|750|60
+Shotgun (Two-Handed)|Specialized Weapon|1500|61
+Sickle|Artisan Weapon|500|60
+Silencer|Weapon Attachment|1500|43
+Small Shell|Fuel|50|11
+Small Weapons (One-Handed)|Weapon|500|63
+Smith's Hammer (One-handed)|Artisan Weapon|500|64
+Smith's Hammer (Two-handed)|Artisan Weapon|1000|64
+Smoke Flask|Flask|250|
+Sniper Rifle (Two-Handed)|Specialized Weapon|2000|60
+Snow Cloak|Assist|3000|14
+Soul Lamp|Assist|1500|14
+Souleater Elixir|Elixir|600|
+Space Time Anchor|Assist|4000|15
+Speed Potion|Potion|200|
+Spider Shoes|Assist|2000|16
+Staff (One-Handed)|Channeling Weapon|500|58
+Staff (Two-Handed)|Channeling Weapon|1000|58
+Sticky Glue Flask|Flask|350|
+Stone Serpent's Kiss|Poison|1000|
+Stun Gun|Weapon|2000|65
+Suppression Potion|Potion|600|
+Surgery Kit|Kit|500|
+Thrown (One-Handed)|Weapon|500|59
+Thrown (Two-Handed)|Weapon|1000|59
+Torch|Basic|10|
+Transforming Weapon|Weapon Attachment|1000|46
+Tunnel Elixir|Elixir|200|
+Turtle Elixir|Elixir|200|
+Twinblade (Two-handed)|Weapon|1000|57
+Universal Translator|Assist|1500|13
+Wand (One-Handed)|Channeling Weapon|500|59
+Wand (Two-Handed)|Channeling Weapon|1000|60
+Water Balloon|Flask|100|
+Weak Spider Poison|Poison|150|
+Weak Wyvern Poison|Poison|150|
+Web Flask|Flask|500|
+Whip (One-Handed)|Specialized Weapon|750|58
+Wind Bubble|Assist|1000|14
+Winged Backpack|Assist|2000|13
+Wolf|Mount|3000|
+Wolverine Elixir|Elixir|1250|
+Wyvern|Mount|10000|
+XL Healing Potion|Potion|1000|

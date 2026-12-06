@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "source": "Ranges used by official abilities in data pack 0.13.3 (true_abilities.json), normalised",
+ "ranges": [
+  "Self",
+  "Touch",
+  "5ft",
+  "10ft",
+  "15ft",
+  "20ft",
+  "25ft",
+  "30ft",
+  "40ft",
+  "45ft",
+  "50ft",
+  "60ft",
+  "80ft",
+  "90ft",
+  "120ft",
+  "160ft",
+  "200ft",
+  "240ft",
+  "360ft",
+  "720ft",
+  "Sight",
+  "Melee Weapon Range",
+  "Ranged Weapon Range",
+  "Weapon Range",
+  "Special",
+  "Unlimited"
+ ]
+}
