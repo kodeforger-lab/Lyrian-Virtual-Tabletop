@@ -1,0 +1,738 @@
+[
+ {
+  "id": "6a9e68822d5e42e3f51b7941",
+  "indexId": "eac777b0-b114-4559-8ac2-0225e7bd2416",
+  "keywordId": "active",
+  "name": "Active",
+  "description": "<p>You cannot use the Prepare action on this ability.</p>",
+  "descriptionText": "You cannot use the Prepare action on this ability."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7910",
+  "indexId": "4d9857ec-4df6-4ba4-9268-31c45092aa21",
+  "keywordId": "aid",
+  "name": "Aid",
+  "description": "<p>Abilities with the Aid keyword can only be used on allies, unless the ability specifically states you can use it on yourself.</p>",
+  "descriptionText": "Abilities with the Aid keyword can only be used on allies, unless the ability specifically states you can use it on yourself."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f6",
+  "indexId": "00a85b38-a930-4260-bde5-b1d2a0c5a1f2",
+  "keywordId": "artillery",
+  "name": "Artillery",
+  "description": "<p>The attack can target non-hidden units behind cover (even full cover) and any cover is calculated from above the target rather than from your position to the target.</p>",
+  "descriptionText": "The attack can target non-hidden units behind cover (even full cover) and any cover is calculated from above the target rather than from your position to the target."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7948",
+  "indexId": "07432b3c-1945-4698-be43-758981fd5a49",
+  "keywordId": "augment",
+  "name": "Augment",
+  "description": "<p>An attack that has been modified by an Augment effect cannot be modified again and given another Augment effect.</p>",
+  "descriptionText": "An attack that has been modified by an Augment effect cannot be modified again and given another Augment effect."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b791c",
+  "indexId": "17337955-a183-457b-bb2b-9194d3cd8231",
+  "keywordId": "blanketing",
+  "name": "Blanketing",
+  "description": "<p>When you make an attack against multiple targets with this ability, roll one accuracy and damage check that applies against all targets.</p>",
+  "descriptionText": "When you make an attack against multiple targets with this ability, roll one accuracy and damage check that applies against all targets."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b793d",
+  "indexId": "5c7a0fd6-6356-4570-b8cb-5aa6799fb0ab",
+  "keywordId": "bleeding",
+  "name": "Bleeding",
+  "description": "<p>You take 1d6 true damage at the start of your turn.</p>",
+  "descriptionText": "You take 1d6 true damage at the start of your turn."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f5",
+  "indexId": "1d9bb50b-1e8d-4fb4-890c-cb7a8041667e",
+  "keywordId": "blinded",
+  "name": "Blinded",
+  "description": "<p>Blinded characters suffer a -X penalty to their accuracy rolls where X is the blinded value. If they are Blinded for 3 or higher, they cannot make any ranged attacks without first locating a target through another means than sight. If they are blinded for 5 or higher, they also cannot gain Sure Hit on their attacks.</p>",
+  "descriptionText": "Blinded characters suffer a -X penalty to their accuracy rolls where X is the blinded value. If they are Blinded for 3 or higher, they cannot make any ranged attacks without first locating a target through another means than sight. If they are blinded for 5 or higher, they also cannot gain Sure Hit on their attacks."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7929",
+  "indexId": "d488b696-b5f6-4644-adb5-fc83766547cd",
+  "keywordId": "block-crush",
+  "name": "Block Crush",
+  "description": "<p>Block Crush attacks ignore any additional Guard gained from the Block action.</p>",
+  "descriptionText": "Block Crush attacks ignore any additional Guard gained from the Block action."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7938",
+  "indexId": "d023900c-ae49-4e0f-9d70-ef7402eaebcf",
+  "keywordId": "broken",
+  "name": "Broken",
+  "description": "<p>Only applies to equipment. Armor and shields that are broken provide no benefit or negatives. Weapons that are broken can only be used as an improvised weapon.</p>",
+  "descriptionText": "Only applies to equipment. Armor and shields that are broken provide no benefit or negatives. Weapons that are broken can only be used as an improvised weapon."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7924",
+  "indexId": "a1145a79-b6f8-4e1c-8242-46bc19db0fb8",
+  "keywordId": "burning",
+  "name": "Burning",
+  "description": "<p>A Burning character takes X damage at the end of their turn. They may spend 1 AP to remove this effect.</p>",
+  "descriptionText": "A Burning character takes X damage at the end of their turn. They may spend 1 AP to remove this effect."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7950",
+  "indexId": "f4984d72-97b8-49e3-863e-74ee6a4fc38f",
+  "keywordId": "calcification",
+  "name": "Calcification",
+  "description": "<p>Your agility is lowered by 1.</p>",
+  "descriptionText": "Your agility is lowered by 1."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f7",
+  "indexId": "2fa2f790-dc31-454e-b773-053fcb5ae4e5",
+  "keywordId": "challenge",
+  "name": "Challenge",
+  "description": "<p>If a challenged character does not include the challenger as a target when making an attack, they provoke a melee attack of opportunity from the challenger.</p><p>This does not trigger if the challenged target makes an attack of opportunity or if the challenger is not a target due effects such as charm.</p>",
+  "descriptionText": "If a challenged character does not include the challenger as a target when making an attack, they provoke a melee attack of opportunity from the challenger.\nThis does not trigger if the challenged target makes an attack of opportunity or if the challenger is not a target due effects such as charm."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7916",
+  "indexId": "ce1b49be-edb8-4bdc-ad57-9f840b1f708c",
+  "keywordId": "charm",
+  "name": "Charm",
+  "description": "<p>You may not willingly target the charmer with attacks unless you have no other valid targets (excluding allies) for the attack. Your AoE abilities that target allies also include the charmer, and your AoE attacks or abilities that exclude allies also exclude the charmer.</p>",
+  "descriptionText": "You may not willingly target the charmer with attacks unless you have no other valid targets (excluding allies) for the attack. Your AoE abilities that target allies also include the charmer, and your AoE attacks or abilities that exclude allies also exclude the charmer."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7944",
+  "indexId": "4442e9d7-2f08-4318-9358-893f7f785227",
+  "keywordId": "circuit",
+  "name": "Circuit",
+  "description": "<p>The first time each combat you use an ability with this keyword, the mana cost is reduced by 1. Afterwards, this mana cost reduction is removed from all abilities with this keyword.</p>",
+  "descriptionText": "The first time each combat you use an ability with this keyword, the mana cost is reduced by 1. Afterwards, this mana cost reduction is removed from all abilities with this keyword."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7925",
+  "indexId": "6cffc4e1-6836-4399-b258-21b0add51ae0",
+  "keywordId": "combo",
+  "name": "Combo",
+  "description": "<p>Combo abilities gain a bonus when used directly after another ability. Combo abilities remain valid until you spend AP on a different ability or action.</p>",
+  "descriptionText": "Combo abilities gain a bonus when used directly after another ability. Combo abilities remain valid until you spend AP on a different ability or action."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f8",
+  "indexId": "ec7daaed-57a5-4b75-aecd-9879c96fd131",
+  "keywordId": "concentration",
+  "name": "Concentration",
+  "description": "<p>A character can only have 1 Concentration effect active at the same time. They may drop a Concentration effect during their turn for 0 AP. When a character gets Downed, they lose Concentration.</p>",
+  "descriptionText": "A character can only have 1 Concentration effect active at the same time. They may drop a Concentration effect during their turn for 0 AP. When a character gets Downed, they lose Concentration."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7945",
+  "indexId": "0e468cf9-5779-460c-b72a-0d52e53979dc",
+  "keywordId": "crushing",
+  "name": "Crushing",
+  "description": "<p>On an unblocked hit, this attack deals a minimum damage equal to your Power.</p>",
+  "descriptionText": "On an unblocked hit, this attack deals a minimum damage equal to your Power."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7926",
+  "indexId": "f29356fb-274d-4365-ba2b-0aea6a18a2db",
+  "keywordId": "daze",
+  "name": "Daze",
+  "description": "<p>You immediately lose 1 AP. If you do not have any AP, you instead regen 1 less AP at the start of your next turn. A dazed target becomes immune to Daze until the end of their next turn.</p>",
+  "descriptionText": "You immediately lose 1 AP. If you do not have any AP, you instead regen 1 less AP at the start of your next turn. A dazed target becomes immune to Daze until the end of their next turn."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78f9",
+  "indexId": "5de332e1-9e01-4ca7-b9ef-1e69cf4d0c79",
+  "keywordId": "disarm",
+  "name": "Disarm",
+  "description": "<p>When disarmed, you cannot make weapon attacks with the weapon you were wielding when you got disarmed. You must draw the weapon again to use it when the Disarm ends. Unarmed attacks are unaffected by Disarm.</p>",
+  "descriptionText": "When disarmed, you cannot make weapon attacks with the weapon you were wielding when you got disarmed. You must draw the weapon again to use it when the Disarm ends. Unarmed attacks are unaffected by Disarm."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7922",
+  "indexId": "4ae1988f-63e7-4abb-8d59-f994618207f4",
+  "keywordId": "divine",
+  "name": "Divine",
+  "description": "<p>If you took the Divine's Chosen breakthrough, this ability's damage type becomes your chosen divine's damage type instead of Holy.</p>",
+  "descriptionText": "If you took the Divine's Chosen breakthrough, this ability's damage type becomes your chosen divine's damage type instead of Holy."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b793e",
+  "indexId": "79e00490-6478-44bb-abc9-d9118eac6d96",
+  "keywordId": "domain",
+  "name": "Domain",
+  "description": "<p>A domain area spell. Only one domain area may be active at a location at a time.</p>",
+  "descriptionText": "A domain area spell. Only one domain area may be active at a location at a time."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b794e",
+  "indexId": "22c9dcf4-e234-44bf-8c45-92279f6ce991",
+  "keywordId": "dual-wield",
+  "name": "Dual Wield",
+  "description": "<p>This ability counts as your dual wield attack for the turn. You cannot use this ability if you have already made a dual wield attack this turn. After using it, you cannot make another dual wield attack this turn.</p>",
+  "descriptionText": "This ability counts as your dual wield attack for the turn. You cannot use this ability if you have already made a dual wield attack this turn. After using it, you cannot make another dual wield attack this turn."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7913",
+  "indexId": "7bb8b8b9-fb07-467f-a68a-3bce52282ddd",
+  "keywordId": "enchantment",
+  "name": "Enchantment",
+  "description": "<p>An enchantment is placed on a weapon. A weapon can only have 1 enchantment at the same time. If an enchantment is placed on a channeling weapon, it transfer the enchantment properties to any spells cast while holding it.</p>",
+  "descriptionText": "An enchantment is placed on a weapon. A weapon can only have 1 enchantment at the same time. If an enchantment is placed on a channeling weapon, it transfer the enchantment properties to any spells cast while holding it."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b793b",
+  "indexId": "5da14c6e-8d2a-44b5-84fa-2b685167d302",
+  "keywordId": "esoteric-art",
+  "name": "Esoteric Art",
+  "description": "<p>You can only use 1 ability with this keyword or with the Secret Art keyword per encounter.&nbsp;</p>",
+  "descriptionText": "You can only use 1 ability with this keyword or with the Secret Art keyword per encounter."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7915",
+  "indexId": "8e376297-5f7b-4a60-83fe-e273135ac448",
+  "keywordId": "expose",
+  "name": "Expose",
+  "description": "<p>The target's crit threshold is reduced by the expose value (base 1, reducing normal crit threshold from 20→19). Stacks with katana's reduced crit threshold and other abilities which lower the crit threshold of the user.</p><p>Expose is removed once the target is critically hit (regardless of if they defend or not)</p>",
+  "descriptionText": "The target's crit threshold is reduced by the expose value (base 1, reducing normal crit threshold from 20→19). Stacks with katana's reduced crit threshold and other abilities which lower the crit threshold of the user.\nExpose is removed once the target is critically hit (regardless of if they defend or not)"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7927",
+  "indexId": "20a8fe36-099e-4b67-820a-2d5110263145",
+  "keywordId": "fire",
+  "name": "Fire",
+  "description": "<p>Spells and attacks that deal Fire damage may ignite flammable, unattended objects.</p>",
+  "descriptionText": "Spells and attacks that deal Fire damage may ignite flammable, unattended objects."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7928",
+  "indexId": "e6dc65e1-dfcd-4b88-ab9b-f52ed11089e5",
+  "keywordId": "flashback",
+  "name": "Flashback",
+  "description": "<p>Flashbacks are abilities that refer to an earlier time in the campaign. They reflect prior planning that the character has made to affect the current situation.</p>",
+  "descriptionText": "Flashbacks are abilities that refer to an earlier time in the campaign. They reflect prior planning that the character has made to affect the current situation."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78fa",
+  "indexId": "c5ef3c1c-7cfc-4715-9843-7c9568f23baf",
+  "keywordId": "full-pierce",
+  "name": "Full Pierce",
+  "description": "<p>Full pierce attacks cannot be reduced by guard.</p>",
+  "descriptionText": "Full pierce attacks cannot be reduced by guard."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78fb",
+  "indexId": "25efada6-1d4e-4206-aab9-ac350a353102",
+  "keywordId": "half-pierce",
+  "name": "Half Pierce",
+  "description": "<p>Half Pierce attacks ignore Guard, unless the target takes the Block action or Dodge action.</p>",
+  "descriptionText": "Half Pierce attacks ignore Guard, unless the target takes the Block action or Dodge action."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7920",
+  "indexId": "e1e7059e-8541-43b3-ac10-17ff84fecf32",
+  "keywordId": "half-rapid",
+  "name": "Half Rapid",
+  "description": "<p>This ability may be used once on each creature every round.</p>",
+  "descriptionText": "This ability may be used once on each creature every round."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7949",
+  "indexId": "1e8bb4b3-d32f-4ea8-abe3-ed067dc52319",
+  "keywordId": "hellfire",
+  "name": "Hellfire",
+  "description": "<p>Hellfire functions like Burning (You take X damage at the end of your turn), but it can no longer be removed the normal way if not removed before the end of the target’s next turn. It can still be dispelled through the use of abilities.</p><p>Hellfire can be applied to enemies immune to Burning, but it can still be removed like normal even after a turn has passed. Hellfire is automatically removed at the end of the encounter.</p>",
+  "descriptionText": "Hellfire functions like Burning (You take X damage at the end of your turn), but it can no longer be removed the normal way if not removed before the end of the target’s next turn. It can still be dispelled through the use of abilities.\nHellfire can be applied to enemies immune to Burning, but it can still be removed like normal even after a turn has passed. Hellfire is automatically removed at the end of the encounter."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b793f",
+  "indexId": "6d176f9b-ace1-4689-acc4-344c411d31b9",
+  "keywordId": "hiding",
+  "name": "Hiding",
+  "description": "<p>While in Hiding, enemies cannot see or target you and even if they are aware of your presence, they cannot pinpoint your exact location. You lose Hiding if you move, attack or use any other ability that does not have the Stealth keyword unless that movement or attack says otherwise.</p>",
+  "descriptionText": "While in Hiding, enemies cannot see or target you and even if they are aware of your presence, they cannot pinpoint your exact location. You lose Hiding if you move, attack or use any other ability that does not have the Stealth keyword unless that movement or attack says otherwise."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b793c",
+  "indexId": "2cb7e815-0e3a-4c9d-8b54-5fe40754529c",
+  "keywordId": "illumination",
+  "name": "Illumination",
+  "description": "<p>The next attack against you gets an X bonus to the accuracy roll (Consumed even on a miss).</p>",
+  "descriptionText": "The next attack against you gets an X bonus to the accuracy roll (Consumed even on a miss)."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78fc",
+  "indexId": "202dc4ee-51c2-4dff-a8d1-c8de3cd0ffbf",
+  "keywordId": "immovable",
+  "name": "Immovable",
+  "description": "<p>While not flying, effects from other creatures that knock you prone or force you to move such as knockbacks are ineffective.</p>",
+  "descriptionText": "While not flying, effects from other creatures that knock you prone or force you to move such as knockbacks are ineffective."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b792a",
+  "indexId": "fa291071-2630-4dfa-9626-5dc912591713",
+  "keywordId": "instant",
+  "name": "Instant",
+  "description": "<p>Can be used while another action is resolving to temporarily interrupt it. The Instant ability resolves immediately and before any interrupted ability can resolve. The current action is cancelled and refunded if the target becomes invalid.</p>",
+  "descriptionText": "Can be used while another action is resolving to temporarily interrupt it. The Instant ability resolves immediately and before any interrupted ability can resolve. The current action is cancelled and refunded if the target becomes invalid."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7923",
+  "indexId": "9a5a43c0-f329-4f2a-8d8c-ad10d9e20fd9",
+  "keywordId": "isolated",
+  "name": "Isolated",
+  "description": "<p>If you have no allies within 10ft of you and at least 2 enemies (or 1 boss type enemy) within 10ft of you, you are considered Isolated.</p>",
+  "descriptionText": "If you have no allies within 10ft of you and at least 2 enemies (or 1 boss type enemy) within 10ft of you, you are considered Isolated."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b792b",
+  "indexId": "550c60b9-d89f-4de8-96f5-097ed6ad7bf8",
+  "keywordId": "killing-blow",
+  "name": "Killing Blow",
+  "description": "<p>Killing Blow effects trigger when reducing the HP of enemy to 0 or lower.</p><p>You cannot benefit from the same Killing Blow effect against the same target more than once.</p>",
+  "descriptionText": "Killing Blow effects trigger when reducing the HP of enemy to 0 or lower.\nYou cannot benefit from the same Killing Blow effect against the same target more than once."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b792c",
+  "indexId": "67075aad-dec3-4c83-9802-92bbf7dd4331",
+  "keywordId": "lock-on",
+  "name": "Lock On",
+  "description": "<p>Lock On attacks ignore the bonus from dodge.</p>",
+  "descriptionText": "Lock On attacks ignore the bonus from dodge."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7946",
+  "indexId": "68fa5644-5bdb-4e8b-bf2d-be96ef80c535",
+  "keywordId": "lockstep",
+  "name": "Lockstep",
+  "description": "<p>This attack always matches the target's base evasion (including bonuses etc, but they may still dodge it like normal).</p>",
+  "descriptionText": "This attack always matches the target's base evasion (including bonuses etc, but they may still dodge it like normal)."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b794d",
+  "indexId": "f1efcd8b-ffb4-471e-bd13-5f94f59fab91",
+  "keywordId": "mandate",
+  "name": "Mandate",
+  "description": "<p>You must target the inflicter of this debuff with your next single-target attack. If you don’t, you have defied the mandate. The Challenge effect is suppressed while Mandate is on you.</p>",
+  "descriptionText": "You must target the inflicter of this debuff with your next single-target attack. If you don’t, you have defied the mandate. The Challenge effect is suppressed while Mandate is on you."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78fd",
+  "indexId": "afa3db7b-1d98-4bff-b5e9-50bef9420cc1",
+  "keywordId": "miracle",
+  "name": "Miracle",
+  "description": "<p>A character may only cast 1 Miracle per encounter.</p>",
+  "descriptionText": "A character may only cast 1 Miracle per encounter."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b792d",
+  "indexId": "e10bc7b8-fbbd-452b-be2f-8b38d533311d",
+  "keywordId": "mystic-eye",
+  "name": "Mystic Eye",
+  "description": "<p>This ability is made with a Mystic Eye.</p>",
+  "descriptionText": "This ability is made with a Mystic Eye."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78fe",
+  "indexId": "fe2396d3-ee76-4ed6-bb40-a7ad4d8efa41",
+  "keywordId": "ninjutsu",
+  "name": "Ninjutsu",
+  "description": "<p>This ability requires two free hands. You may wield Small weapon, Saboteur threaded dagger, One-handed thrown and Sets of Missiles weapons and still count as having your hand free.</p>",
+  "descriptionText": "This ability requires two free hands. You may wield Small weapon, Saboteur threaded dagger, One-handed thrown and Sets of Missiles weapons and still count as having your hand free."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7940",
+  "indexId": "90f1f5a8-c03a-4f8d-a620-8af7b02b17a1",
+  "keywordId": "offstep",
+  "name": "Offstep",
+  "description": "<p>Attacks against you always meet your base evasion (Including bonuses etc, but you may still dodge them like normal).</p>",
+  "descriptionText": "Attacks against you always meet your base evasion (Including bonuses etc, but you may still dodge them like normal)."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7943",
+  "indexId": "0793f88a-b87f-45b0-b7e7-1642ecf82c2a",
+  "keywordId": "opener",
+  "name": "Opener",
+  "description": "<p>This ability can only be used as the first action in a turn. (Paying upkeep does not count as an action)</p>",
+  "descriptionText": "This ability can only be used as the first action in a turn. (Paying upkeep does not count as an action)"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b794a",
+  "indexId": "d3fcdaa5-032e-4e1e-af16-950271b14151",
+  "keywordId": "opportunistic",
+  "name": "Opportunistic",
+  "description": "<p>You may use this ability instead of making a regular of attack of opportunity. This ability is counted as making an attack of opportunity and you don't get your regular one if you use it.</p>",
+  "descriptionText": "You may use this ability instead of making a regular of attack of opportunity. This ability is counted as making an attack of opportunity and you don't get your regular one if you use it."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b78ff",
+  "indexId": "3ff4d097-9577-49b6-800d-9f1f6983da69",
+  "keywordId": "overcharge",
+  "name": "Overcharge",
+  "description": "<p>You may spend additional AP and/or Mana to increase the power of the ability.</p>",
+  "descriptionText": "You may spend additional AP and/or Mana to increase the power of the ability."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7939",
+  "indexId": "a541b2de-0829-4cc4-9dbd-c2059e08f7e7",
+  "keywordId": "pass",
+  "name": "Pass",
+  "description": "<p>You can move through enemy units for this movement.</p>",
+  "descriptionText": "You can move through enemy units for this movement."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b791e",
+  "indexId": "28e456c9-3b37-4704-a48f-636d67ec7163",
+  "keywordId": "persist",
+  "name": "Persist",
+  "description": "<p>This effect costs +X mana to dispel. If the creature dispelling it does not use mana, it takes +X AP (or +X RP) instead.</p><p>Does not apply when they use the natural way of removing it, if possible (For example by spending 1 AP to remove a Burn).</p>",
+  "descriptionText": "This effect costs +X mana to dispel. If the creature dispelling it does not use mana, it takes +X AP (or +X RP) instead.\nDoes not apply when they use the natural way of removing it, if possible (For example by spending 1 AP to remove a Burn)."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b794f",
+  "indexId": "3d1753c3-7dbe-4a23-bc96-22cd276565df",
+  "keywordId": "petrify",
+  "name": "Petrify",
+  "description": "<p>You gain +10 guard, but all attacks against you automatically hit and you cannot take any actions. You may be used as cover and any attack missing due to cover bonus you give hits you instead. Petrify cannot be removed by normal effects that remove debuffs, only by things that explicitly state it removes Petrify.</p>",
+  "descriptionText": "You gain +10 guard, but all attacks against you automatically hit and you cannot take any actions. You may be used as cover and any attack missing due to cover bonus you give hits you instead. Petrify cannot be removed by normal effects that remove debuffs, only by things that explicitly state it removes Petrify."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7942",
+  "indexId": "2ba73803-2365-41e3-9e97-be1bdc1d65ff",
+  "keywordId": "pinpoint",
+  "name": "Pinpoint",
+  "description": "<p>You ignore points of the target's guard equal to your Focus. Cannot reduce guard below 0.</p>",
+  "descriptionText": "You ignore points of the target's guard equal to your Focus. Cannot reduce guard below 0."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b790e",
+  "indexId": "37f7a6ae-322a-49c6-a034-4b90eb85053d",
+  "keywordId": "presence-concealment",
+  "name": "Presence Concealment",
+  "description": "<p>You hide your mana output and aura, making it harder to detect you by magical means—Causing your spirit core to be considered 0 for the purposes of detection and aura abilities. &nbsp;In addition you gain a +5 bonus to stealth.</p>",
+  "descriptionText": "You hide your mana output and aura, making it harder to detect you by magical means—Causing your spirit core to be considered 0 for the purposes of detection and aura abilities. In addition you gain a +5 bonus to stealth."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b792e",
+  "indexId": "ff3590e1-4c9a-4b26-a4c7-3bcb2195b436",
+  "keywordId": "prone",
+  "name": "Prone",
+  "description": "<p>An ability with this keyword can be used while Prone with no penalty. All attacks without the Prone keyword cost +1 AP and RP while prone.</p>",
+  "descriptionText": "An ability with this keyword can be used while Prone with no penalty. All attacks without the Prone keyword cost +1 AP and RP while prone."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7900",
+  "indexId": "ca168d73-441f-496b-b1a8-0af1762e27f7",
+  "keywordId": "quick",
+  "name": "Quick",
+  "description": "<p>The first time after using an ability with Quick, other abilities with Quick used in same turn cost +1 AP.</p>",
+  "descriptionText": "The first time after using an ability with Quick, other abilities with Quick used in same turn cost +1 AP."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7914",
+  "indexId": "dd923002-136f-4830-9344-42cbbb52cef1",
+  "keywordId": "rage",
+  "name": "Rage",
+  "description": "<p>This ability can be used while in Rage Stance.</p>",
+  "descriptionText": "This ability can be used while in Rage Stance."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7901",
+  "indexId": "6e4c2928-ddae-48f7-9f79-c929e9abfbc4",
+  "keywordId": "rapid",
+  "name": "Rapid",
+  "description": "<p>This ability can be used more than once per turn.</p>",
+  "descriptionText": "This ability can be used more than once per turn."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7921",
+  "indexId": "f90f0ce0-18d7-4af7-82b3-1fbf110cb26a",
+  "keywordId": "regrowth",
+  "name": "Regrowth",
+  "description": "<p>You heal for 3+Focus (of the one who applied it) at the start of your turn.</p>",
+  "descriptionText": "You heal for 3+Focus (of the one who applied it) at the start of your turn."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b792f",
+  "indexId": "1fd87cd9-f9db-4fae-8ddd-2c2f3a1284b4",
+  "keywordId": "root",
+  "name": "Root",
+  "description": "<p>You cannot move and your evasion when taking the Dodge reaction is changed to 13 + Agility (rounded down)</p>",
+  "descriptionText": "You cannot move and your evasion when taking the Dodge reaction is changed to 13 + Agility (rounded down)"
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b791d",
+  "indexId": "0e6c5ba2-7f7e-40b4-aaae-3cebf2e04b2d",
+  "keywordId": "safe",
+  "name": "Safe",
+  "description": "<p>This spell and/or attack does not provoke attacks of opportunity as result of being a spell or ranged attack.</p>",
+  "descriptionText": "This spell and/or attack does not provoke attacks of opportunity as result of being a spell or ranged attack."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b794c",
+  "indexId": "ef176906-aa9d-48ce-94e1-0f94ba555856",
+  "keywordId": "salvo",
+  "name": "Salvo",
+  "description": "<p>All attacks in a Salvo attack are rolled at the same time. An enemy reacting to 1 of the attacks with a basic Dodge or Block may use that same reaction against the other attacks in the salvo at no additional cost. Any effects tied to these reactions (such as healing on block) only applies once, and salvo attacks only provoke 1 attack of opportunity.</p>",
+  "descriptionText": "All attacks in a Salvo attack are rolled at the same time. An enemy reacting to 1 of the attacks with a basic Dodge or Block may use that same reaction against the other attacks in the salvo at no additional cost. Any effects tied to these reactions (such as healing on block) only applies once, and salvo attacks only provoke 1 attack of opportunity."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b791f",
+  "indexId": "3a552029-2889-464b-b037-38ac98580b65",
+  "keywordId": "sanctify",
+  "name": "Sanctify",
+  "description": "<p>Attacks against you that hit heal an enemy attacker by 3+the applier's focus. After this triggers, the stacks of this debuff are reduced by 1.</p><p>An attacker at full HP may choose not to trigger the effect.</p>",
+  "descriptionText": "Attacks against you that hit heal an enemy attacker by 3+the applier's focus. After this triggers, the stacks of this debuff are reduced by 1.\nAn attacker at full HP may choose not to trigger the effect."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b791b",
+  "indexId": "52ecee25-6b45-4e64-9cf2-7c516b771f08",
+  "keywordId": "scatter",
+  "name": "Scatter",
+  "description": "<p>When you make an attack against multiple targets with this ability, roll a separate accuracy and damage check against each target.</p>",
+  "descriptionText": "When you make an attack against multiple targets with this ability, roll a separate accuracy and damage check against each target."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7902",
+  "indexId": "adfc9176-039b-4f2f-828e-cd14573451aa",
+  "keywordId": "secret-art",
+  "name": "Secret Art",
+  "description": "<p>You can only use 1 ability with this keyword or with the Esoteric Art keyword per encounter.&nbsp;</p>",
+  "descriptionText": "You can only use 1 ability with this keyword or with the Esoteric Art keyword per encounter."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7903",
+  "indexId": "0db22031-edae-49eb-8a2b-01680c7fe3dc",
+  "keywordId": "setup",
+  "name": "Setup",
+  "description": "<p>Setup attacks can be completed by spending AP in the following turn. While charging the attack, no other AP actions can be taken and attacks against you gain the Trick Attack keyword. You may cancel a setup attack instead of finishing it and don't need to spend the remaining AP. Setup attacks cannot activate before the start of your next turn and you cannot use the Prepare action on Setup abilities. You may cancel a setup attack at any time by spending 0 RP. You must spend at least 1 AP to begin charging a setup attack.</p>",
+  "descriptionText": "Setup attacks can be completed by spending AP in the following turn. While charging the attack, no other AP actions can be taken and attacks against you gain the Trick Attack keyword. You may cancel a setup attack instead of finishing it and don't need to spend the remaining AP. Setup attacks cannot activate before the start of your next turn and you cannot use the Prepare action on Setup abilities. You may cancel a setup attack at any time by spending 0 RP. You must spend at least 1 AP to begin charging a setup attack."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7930",
+  "indexId": "0bcb8fe9-7215-4793-8199-db2672365d0b",
+  "keywordId": "shaken",
+  "name": "Shaken",
+  "description": "<p>The target's maximum AP is reduced by 1.</p>",
+  "descriptionText": "The target's maximum AP is reduced by 1."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7931",
+  "indexId": "918abd51-5b78-4af7-8e72-474cdf443429",
+  "keywordId": "shieldbreaker",
+  "name": "Shieldbreaker",
+  "description": "<p>This attack deals double damage to the HP of Shields and Temporary HP. Any carryover damage is not doubled.</p>",
+  "descriptionText": "This attack deals double damage to the HP of Shields and Temporary HP. Any carryover damage is not doubled."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b790d",
+  "indexId": "a34dacc0-1b1c-4813-9bde-6af795344267",
+  "keywordId": "sickened",
+  "name": "Sickened",
+  "description": "<p>When making a roll that uses Focus, Power, Agility or Toughness, they are treated as 1 lower.</p>",
+  "descriptionText": "When making a roll that uses Focus, Power, Agility or Toughness, they are treated as 1 lower."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7904",
+  "indexId": "cbe95f38-cc4d-4a67-8c13-0cf7774ee434",
+  "keywordId": "sidestep",
+  "name": "Sidestep",
+  "description": "<p>Your movement does not provoke attacks of opportunities.</p>",
+  "descriptionText": "Your movement does not provoke attacks of opportunities."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7905",
+  "indexId": "009c28db-9ead-4a10-8b0f-58552e3e327c",
+  "keywordId": "slow",
+  "name": "Slow",
+  "description": "<p>Your movement speed is halved.</p>",
+  "descriptionText": "Your movement speed is halved."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7911",
+  "indexId": "60962ad3-ab10-41e4-95bd-f668ee6b4167",
+  "keywordId": "soaked",
+  "name": "Soaked",
+  "description": "<p>A soaked target takes X additional damage when taking Lighting damage.</p>",
+  "descriptionText": "A soaked target takes X additional damage when taking Lighting damage."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7906",
+  "indexId": "d136875f-9ba2-4d44-9d53-d6d61dd1b291",
+  "keywordId": "song",
+  "name": "Song",
+  "description": "<p>A character can only have 1 Song active at the same time.</p>",
+  "descriptionText": "A character can only have 1 Song active at the same time."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7932",
+  "indexId": "1d4c9d83-92f9-4c8f-97a0-03364af0d89d",
+  "keywordId": "sound",
+  "name": "Sound",
+  "description": "<p>This ability's effect is based around sound. Those who can't hear it are unaffected.</p>",
+  "descriptionText": "This ability's effect is based around sound. Those who can't hear it are unaffected."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7912",
+  "indexId": "4c06100e-0210-4287-a782-0fce51327591",
+  "keywordId": "spell",
+  "name": "Spell",
+  "description": "<p>This ability is considered a spell. Unless stated otherwise, it will provoke attacks of opportunity.</p>",
+  "descriptionText": "This ability is considered a spell. Unless stated otherwise, it will provoke attacks of opportunity."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7918",
+  "indexId": "ddc35d94-ab34-4134-9f4c-9f756d314802",
+  "keywordId": "stacking",
+  "name": "Stacking",
+  "description": "<p>Abilities with this keyword give stacks of something. You can only gain stacks of 1 thing with this keyword a the same time. Upon gaining a stack of a different kind, your original stacks are lost.</p>",
+  "descriptionText": "Abilities with this keyword give stacks of something. You can only gain stacks of 1 thing with this keyword a the same time. Upon gaining a stack of a different kind, your original stacks are lost."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b791a",
+  "indexId": "c6c37243-7354-489c-bc7c-d8a254d38109",
+  "keywordId": "stagger",
+  "name": "Stagger",
+  "description": "<p>A character inflicted with Stagger has their evasion reduced by X, where X is the Stagger value.</p>",
+  "descriptionText": "A character inflicted with Stagger has their evasion reduced by X, where X is the Stagger value."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7933",
+  "indexId": "4f1b555a-cf53-42a9-9b43-818c43115fe9",
+  "keywordId": "stance",
+  "name": "Stance",
+  "description": "<p>Only 1 Stance ability can be active at the same time.</p>",
+  "descriptionText": "Only 1 Stance ability can be active at the same time."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7934",
+  "indexId": "ee475527-8a40-43ba-87aa-d45f6655d785",
+  "keywordId": "static",
+  "name": "Static",
+  "description": "<p>At the end of your next turn, you deal X lightning damage to all allies within 5ft of you.</p>",
+  "descriptionText": "At the end of your next turn, you deal X lightning damage to all allies within 5ft of you."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7919",
+  "indexId": "13a42b5c-ea37-4d56-bc5c-6c2909a3d0ca",
+  "keywordId": "stealth",
+  "name": "Stealth",
+  "description": "<p>This ability does not pull you out of Hiding. You must still be in low cover or concealment after using this ability to remain in Hiding.</p>",
+  "descriptionText": "This ability does not pull you out of Hiding. You must still be in low cover or concealment after using this ability to remain in Hiding."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b794b",
+  "indexId": "43ec950b-b2a6-417c-bf4a-5457f855405f",
+  "keywordId": "strafe",
+  "name": "Strafe",
+  "description": "<p>You must have moved at least the Strafe distance towards the target before making an attack with this keyword.</p>",
+  "descriptionText": "You must have moved at least the Strafe distance towards the target before making an attack with this keyword."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7907",
+  "indexId": "44993b6e-f93f-4121-9980-b607f4dc4d81",
+  "keywordId": "stun",
+  "name": "Stun",
+  "description": "<p>Your AP, AP recovery and RP is set to 0 when afflicted by this. When it ends, you regain any unused RP lost from this effect.</p>",
+  "descriptionText": "Your AP, AP recovery and RP is set to 0 when afflicted by this. When it ends, you regain any unused RP lost from this effect."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7908",
+  "indexId": "490f3e8f-98b8-47ab-a41f-aefa26bc8fd8",
+  "keywordId": "summon",
+  "name": "Summon",
+  "description": "<p>This ability counts towards your maximum summon limit. You can only have 2 summons active at the same time.</p><p>A summon does not count as a valid target for abilities that require a ‘willing’ ally.</p>",
+  "descriptionText": "This ability counts towards your maximum summon limit. You can only have 2 summons active at the same time.\nA summon does not count as a valid target for abilities that require a ‘willing’ ally."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b793a",
+  "indexId": "ad06fb6c-a6a8-4cdc-b62c-9162f8442cc0",
+  "keywordId": "sunder",
+  "name": "Sunder",
+  "description": "<p>A character inflicted with Sunder has their guard reduced by X, where X is the Sunder value.</p>",
+  "descriptionText": "A character inflicted with Sunder has their guard reduced by X, where X is the Sunder value."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7935",
+  "indexId": "5232e3cf-4b87-48b7-a53f-d522d1a4036b",
+  "keywordId": "sure-hit",
+  "name": "Sure Hit",
+  "description": "<p>Sure hit attacks always hit and do not require an accuracy roll, but they automatically miss against targets with full cover.</p>",
+  "descriptionText": "Sure hit attacks always hit and do not require an accuracy roll, but they automatically miss against targets with full cover."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7937",
+  "indexId": "a9056be5-02dd-471b-a01c-a23bf213d242",
+  "keywordId": "teleport",
+  "name": "Teleport",
+  "description": "<p>You teleport instead of moving normally. Teleportation does not provoke Attacks of Opportunity and ignores most forms of roots and grapples. You need to see where you teleport to, but can otherwise ignore difficult terrain and solid objects in the way. Unless stated otherwise, you only move yourself and your belongings when teleporting, not other creatures you might be touching.</p>",
+  "descriptionText": "You teleport instead of moving normally. Teleportation does not provoke Attacks of Opportunity and ignores most forms of roots and grapples. You need to see where you teleport to, but can otherwise ignore difficult terrain and solid objects in the way. Unless stated otherwise, you only move yourself and your belongings when teleporting, not other creatures you might be touching."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7947",
+  "indexId": "9b904e8f-b318-41d0-a151-61171ae874eb",
+  "keywordId": "toxic",
+  "name": "Toxic",
+  "description": "<p>A character suffering from Toxic takes 1d6 Full Pierce Poison damage at the start of their turn.</p>",
+  "descriptionText": "A character suffering from Toxic takes 1d6 Full Pierce Poison damage at the start of their turn."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b790f",
+  "indexId": "040f0d4c-cb8c-481c-94c9-7cdeb3032bdc",
+  "keywordId": "transformation",
+  "name": "Transformation",
+  "description": "<p>You can only have one transformation effect active at one time.</p>",
+  "descriptionText": "You can only have one transformation effect active at one time."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7909",
+  "indexId": "f0712a24-568b-43f9-a3bb-832bb66af172",
+  "keywordId": "trick-attack",
+  "name": "Trick Attack",
+  "description": "<p>The target of the attack must spend double RP to react to a Trick Attack.</p>",
+  "descriptionText": "The target of the attack must spend double RP to react to a Trick Attack."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7917",
+  "indexId": "c8e4fdb6-7948-43a6-9ec3-a764096599f2",
+  "keywordId": "type",
+  "name": "Type",
+  "description": "<p>You can only be 1 ‘type’ at the same time.&nbsp;</p>",
+  "descriptionText": "You can only be 1 ‘type’ at the same time."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b790a",
+  "indexId": "d0e8aacb-546b-4123-ba4c-9331ae27cf31",
+  "keywordId": "unarmed-strike",
+  "name": "Unarmed Strike",
+  "description": "<p>This ability must be made with an unarmed attack.</p>",
+  "descriptionText": "This ability must be made with an unarmed attack."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b7936",
+  "indexId": "fd712af4-2392-4bd9-b51c-25296f06f1b2",
+  "keywordId": "unbalanced",
+  "name": "Unbalanced",
+  "description": "<p>Your next attack that costs AP (even 0 AP) costs 1 extra AP.</p>",
+  "descriptionText": "Your next attack that costs AP (even 0 AP) costs 1 extra AP."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b790b",
+  "indexId": "c17863ed-20ca-4cbc-8456-40c3dd824fd8",
+  "keywordId": "upkeep",
+  "name": "Upkeep",
+  "description": "<p>You may choose to pay the cost at the beginning of your turn. If you don't, the effect is terminated.</p><p>While downed, you cannot pay upkeep.</p>",
+  "descriptionText": "You may choose to pay the cost at the beginning of your turn. If you don't, the effect is terminated.\nWhile downed, you cannot pay upkeep."
+ },
+ {
+  "id": "6a9e68822d5e42e3f51b790c",
+  "indexId": "d70a6b0e-dce7-4a4d-8852-6e50d0cd8787",
+  "keywordId": "weakened",
+  "name": "Weakened",
+  "description": "<p>Your maximum AP goes down to 2 and maximum RP goes down to 1. When it ends, you regain any unused RP lost from this effect.</p>",
+  "descriptionText": "Your maximum AP goes down to 2 and maximum RP goes down to 1. When it ends, you regain any unused RP lost from this effect."
+ }
+]

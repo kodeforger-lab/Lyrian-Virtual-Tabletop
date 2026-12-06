@@ -1,0 +1,448 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "category": "Containers",
+   "kind": "container",
+   "about": "Hold loot. The opener sees the contents and chooses to take or show the party.",
+   "types": [
+    {
+     "name": "Chest",
+     "defaults": "Openable \u00b7 lockable"
+    },
+    {
+     "name": "Crate",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Barrel",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Sack or satchel",
+     "defaults": ""
+    },
+    {
+     "name": "Strongbox",
+     "defaults": "Lockable"
+    },
+    {
+     "name": "Weapon rack",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Bookshelf",
+     "defaults": "Blocks movement \u00b7 sight"
+    },
+    {
+     "name": "Coffin or grave",
+     "defaults": "Openable"
+    },
+    {
+     "name": "Remains",
+     "defaults": "Lootable body"
+    }
+   ]
+  },
+  {
+   "category": "Doors and gates",
+   "kind": "scenery",
+   "about": "Open and close. Closed, they block movement and sight.",
+   "types": [
+    {
+     "name": "Wooden door",
+     "defaults": "Openable \u00b7 lockable"
+    },
+    {
+     "name": "Iron door",
+     "defaults": "Openable \u00b7 lockable"
+    },
+    {
+     "name": "Gate",
+     "defaults": "Openable"
+    },
+    {
+     "name": "Portcullis",
+     "defaults": "GM or lever opens"
+    },
+    {
+     "name": "Secret door",
+     "defaults": "Starts hidden"
+    },
+    {
+     "name": "Trapdoor",
+     "defaults": "Openable"
+    }
+   ]
+  },
+  {
+   "category": "Structures",
+   "kind": "scenery",
+   "about": "Walls and building pieces. Most block movement.",
+   "types": [
+    {
+     "name": "Wall section",
+     "defaults": "Blocks movement \u00b7 sight"
+    },
+    {
+     "name": "Pillar",
+     "defaults": "Blocks movement \u00b7 sight"
+    },
+    {
+     "name": "Stairs",
+     "defaults": ""
+    },
+    {
+     "name": "Ladder",
+     "defaults": ""
+    },
+    {
+     "name": "Bridge",
+     "defaults": ""
+    },
+    {
+     "name": "Window",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Fence",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Tent",
+     "defaults": "Blocks sight"
+    },
+    {
+     "name": "Statue",
+     "defaults": "Blocks movement"
+    }
+   ]
+  },
+  {
+   "category": "Furniture",
+   "kind": "scenery",
+   "about": "Room dressing. Players can click to read about it.",
+   "types": [
+    {
+     "name": "Table",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Chair or bench",
+     "defaults": ""
+    },
+    {
+     "name": "Bed",
+     "defaults": ""
+    },
+    {
+     "name": "Desk",
+     "defaults": ""
+    },
+    {
+     "name": "Counter or bar",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Throne",
+     "defaults": ""
+    }
+   ]
+  },
+  {
+   "category": "Nature and terrain",
+   "kind": "scenery",
+   "about": "Outdoor pieces. Some give cover or slow movement.",
+   "types": [
+    {
+     "name": "Tree",
+     "defaults": "Blocks movement \u00b7 sight"
+    },
+    {
+     "name": "Bush",
+     "defaults": "Cover"
+    },
+    {
+     "name": "Boulder",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Fallen log",
+     "defaults": "Cover"
+    },
+    {
+     "name": "Mud or shallow water",
+     "defaults": "Slows movement"
+    },
+    {
+     "name": "Crystal formation",
+     "defaults": "Gives light"
+    },
+    {
+     "name": "Mushroom ring",
+     "defaults": ""
+    },
+    {
+     "name": "Vines",
+     "defaults": "Slows movement"
+    }
+   ]
+  },
+  {
+   "category": "Light sources",
+   "kind": "scenery",
+   "about": "Give off light with a radius the GM can change.",
+   "types": [
+    {
+     "name": "Torch sconce",
+     "defaults": "Light 20ft"
+    },
+    {
+     "name": "Campfire",
+     "defaults": "Light 30ft"
+    },
+    {
+     "name": "Brazier",
+     "defaults": "Light 20ft"
+    },
+    {
+     "name": "Lantern",
+     "defaults": "Light 15ft"
+    },
+    {
+     "name": "Chandelier",
+     "defaults": "Light 40ft"
+    },
+    {
+     "name": "Leyline lamp",
+     "defaults": "Light 30ft \u00b7 artifice"
+    }
+   ]
+  },
+  {
+   "category": "Hazards and traps",
+   "kind": "hazard",
+   "about": "Go off when a token moves onto them or a player uses them. Roll through the ability editor.",
+   "types": [
+    {
+     "name": "Pressure plate",
+     "defaults": "Hidden \u00b7 on step"
+    },
+    {
+     "name": "Spike pit",
+     "defaults": "Hidden \u00b7 on step"
+    },
+    {
+     "name": "Bear trap",
+     "defaults": "Hidden \u00b7 on step"
+    },
+    {
+     "name": "Arcane glyph",
+     "defaults": "Hidden \u00b7 on step"
+    },
+    {
+     "name": "Poison vent",
+     "defaults": "On step"
+    },
+    {
+     "name": "Fire jet",
+     "defaults": "On use or lever"
+    },
+    {
+     "name": "Falling rocks",
+     "defaults": "GM triggers"
+    },
+    {
+     "name": "Collapsing floor",
+     "defaults": "Hidden \u00b7 on step"
+    },
+    {
+     "name": "Astra rift",
+     "defaults": "Draws Fiends"
+    }
+   ]
+  },
+  {
+   "category": "Mechanisms",
+   "kind": "hazard",
+   "about": "Switches that set something else off: a door, a trap, a lift.",
+   "types": [
+    {
+     "name": "Lever",
+     "defaults": "On use"
+    },
+    {
+     "name": "Winch",
+     "defaults": "On use"
+    },
+    {
+     "name": "Button or switch",
+     "defaults": "On use"
+    },
+    {
+     "name": "Artifice console",
+     "defaults": "On use \u00b7 check"
+    }
+   ]
+  },
+  {
+   "category": "Shrines and arcane",
+   "kind": "scenery",
+   "about": "Places of faith and magic. Can roll a blessing or effect on use.",
+   "types": [
+    {
+     "name": "Altar",
+     "defaults": ""
+    },
+    {
+     "name": "Shrine of Kari",
+     "defaults": "On use"
+    },
+    {
+     "name": "Ritual circle",
+     "defaults": ""
+    },
+    {
+     "name": "Waystone",
+     "defaults": "On use"
+    },
+    {
+     "name": "Scrying pool",
+     "defaults": "On use"
+    },
+    {
+     "name": "Obelisk",
+     "defaults": "Blocks movement"
+    }
+   ]
+  },
+  {
+   "category": "Artifice and machinery",
+   "kind": "hazard",
+   "about": "Built machines. Some are hazards, some are just big.",
+   "types": [
+    {
+     "name": "Artifice turret",
+     "defaults": "Rolls on its turn"
+    },
+    {
+     "name": "Cannon",
+     "defaults": "On use"
+    },
+    {
+     "name": "Golem husk",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Fuel tank",
+     "defaults": "Can explode"
+    },
+    {
+     "name": "Airship part",
+     "defaults": "Blocks movement"
+    }
+   ]
+  },
+  {
+   "category": "Gathering and crafting",
+   "kind": "container",
+   "about": "Work spots. Need a skill check or a gathering class to get the materials inside.",
+   "types": [
+    {
+     "name": "Ore vein",
+     "defaults": "Miner or check"
+    },
+    {
+     "name": "Herb patch",
+     "defaults": "Forager or check"
+    },
+    {
+     "name": "Fishing spot",
+     "defaults": "Check"
+    },
+    {
+     "name": "Lumber stand",
+     "defaults": "Check"
+    },
+    {
+     "name": "Forge and anvil",
+     "defaults": "Crafting station"
+    },
+    {
+     "name": "Alchemy table",
+     "defaults": "Crafting station"
+    }
+   ]
+  },
+  {
+   "category": "Vehicles",
+   "kind": "scenery",
+   "about": "Large pieces players can stand on or beside.",
+   "types": [
+    {
+     "name": "Cart",
+     "defaults": "Blocks movement"
+    },
+    {
+     "name": "Wagon",
+     "defaults": "Blocks movement \u00b7 lootable"
+    },
+    {
+     "name": "Rowboat",
+     "defaults": ""
+    },
+    {
+     "name": "Airship deck",
+     "defaults": "Large"
+    },
+    {
+     "name": "Hitching post",
+     "defaults": ""
+    }
+   ]
+  },
+  {
+   "category": "Clutter and story",
+   "kind": "scenery",
+   "about": "Small details that tell the party something.",
+   "types": [
+    {
+     "name": "Rug",
+     "defaults": ""
+    },
+    {
+     "name": "Banner or flag",
+     "defaults": ""
+    },
+    {
+     "name": "Painting",
+     "defaults": ""
+    },
+    {
+     "name": "Bones",
+     "defaults": ""
+    },
+    {
+     "name": "Debris",
+     "defaults": "Slows movement"
+    },
+    {
+     "name": "Footprints or tracks",
+     "defaults": "Starts hidden"
+    },
+    {
+     "name": "Notice board",
+     "defaults": "Readable"
+    },
+    {
+     "name": "Signpost",
+     "defaults": "Readable"
+    },
+    {
+     "name": "Old campsite",
+     "defaults": ""
+    }
+   ]
+  }
+ ]
+}

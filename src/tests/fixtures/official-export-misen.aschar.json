@@ -1,0 +1,435 @@
+{
+ "format": "angelssword-character",
+ "version": 1,
+ "exportedAt": "2026-11-22T23:11:53.315Z",
+ "app": "clio-characterbuilder",
+ "character": {
+  "name": "Misen Tengu VI",
+  "gameMode": "mirane",
+  "completedStep": 10,
+  "race": {
+   "primaryRaceId": "demon",
+   "primaryRaceName": "Demon",
+   "attributes": "You gain +1 in Power and +1 in Reason.",
+   "proficiencies": "You can speak, read, write Common and Sorthen.  You also gain proficiency in one common weapon or +5 skill points in a skill relating to your demon clan.",
+   "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/7a2206e1-b5dc-433d-bc13-ee552982d128-Demon_Portrait_New_raw.sm.webp",
+   "ancestryId": null,
+   "ancestryName": null,
+   "ancestryDescription": null,
+   "ancestryTrait": null,
+   "ancestryImageUrl": null,
+   "elementalMastery": null,
+   "demonHouseId": "vi",
+   "demonHouseName": "Vi",
+   "demonHouseAbilityId": "first-response",
+   "demonHouseAbilityName": "First Response",
+   "raceAbility1Id": "75120cd3-9056-429b-b614-5ee38f7c8d1c",
+   "raceAbility2Id": "34774ae5-c638-4229-8966-72c279bc7c3a",
+   "raceAbility1Name": "Divine Release",
+   "raceAbility2Name": "Demonblood Regeneration",
+   "isHybrid": false,
+   "noHumanBonus": false,
+   "mixedHouse": true,
+   "skills": "You gain +5 skill points in either Common Knowledge, Magic, Religion, History, Flight, Artifice.",
+   "mixedHouseIds": [
+    "vi",
+    "d"
+   ],
+   "mixedHouseNames": [
+    "Vi",
+    "D'"
+   ],
+   "mixedHouseAbilityIds": [
+    "first-response",
+    "mana-burst"
+   ],
+   "mixedHouseAbilityNames": [
+    "First Response",
+    "Mana Burst"
+   ],
+   "mixedHouseBreakthroughId": "mixed-house--demon-",
+   "mixedHouseBtCost": 100
+  },
+  "raceBonuses": {
+   "mainStat": "power",
+   "mainVal": 1,
+   "subStat": "reason",
+   "subVal": 1
+  },
+  "mainStats": {
+   "power": 5,
+   "focus": 4,
+   "agility": 4,
+   "toughness": 3
+  },
+  "subStats": {
+   "fitness": 2,
+   "cunning": 1,
+   "reason": 6,
+   "awareness": 4,
+   "presence": 3
+  },
+  "effectiveMainStats": {
+   "power": 6,
+   "focus": 4,
+   "agility": 4,
+   "toughness": 3
+  },
+  "effectiveSubStats": {
+   "fitness": 2,
+   "cunning": 1,
+   "reason": 7,
+   "awareness": 4,
+   "presence": 3
+  },
+  "derivedStats": {
+   "hp": 50,
+   "mana": 12,
+   "rp": 6,
+   "evasion": 11,
+   "potency": 15,
+   "guard": 3,
+   "initiative": 4,
+   "savebonus": 3,
+   "ap": 4,
+   "speed": 20
+  },
+  "breakthroughs": [
+   {
+    "breakthroughId": "mixed-house--demon-",
+    "name": "Mixed House (Demon)",
+    "cost": 100,
+    "requirements": "Must be a Demon.",
+    "description": "You choose another house to gain the benefit of.",
+    "abilityId": null,
+    "fromCreation": true
+   },
+   {
+    "breakthroughId": "elemental-affinity::ice",
+    "name": "Elemental Affinity: Ice",
+    "cost": 150,
+    "requirements": "-",
+    "description": "You gain Elemental Mastery in an element of your choice.You may pick this breakthrough more than once, choosing a different element each time.",
+    "abilityId": null,
+    "fromCreation": true,
+    "choice": "ice"
+   },
+   {
+    "breakthroughId": "divine-s-chosen::Heira",
+    "name": "Divine's Chosen: Heira",
+    "cost": 0,
+    "requirements": "-",
+    "description": "You select one of the divines from the below list to worship. Once chosen, you can only change this decision with GM approval after a significant enough change.Any abilities with the Divine keyword deal your chosen divine's damage instead of their listed type. Kari: (Type Holy) goddess of Light, the most prominent deity in the setting, almost all religious people follow Kari and it's the only serious religion with any support outside of Kirara. Heira: (Type Astra) goddess of Evil, mostly followed by cultists. Pandora: (Type Arcane) goddess of Magic (Arcane). There are a few broken-down shrines to her, not widely followed, but a few followers. Makai: (Type Water) goddess of the Ocean. Mostly followed in Houkaina and Kirara, moreso in Houkaina. Main temple is in Houkaina (in Northi), followed by Merfolk. Ayuzi Kirara: (Type Fire) goddess of Artisans. The most popular Divine in Kirara. Eisen: (Type Physical) god of War. Mostly followed by goblins and orcs in Eisenstadt. Mostly seen as ceremonial and \"old ways,\" not taken as seriously in Eisenstadt. Athena: (Type Lightning) goddess of Wind and Lightning. Mostly followed by citizens of the area around Marlone Bay. A goddess with a quiet disposition. Mostly the \"old ways,\" a sailor might make a gesture to Athena before setting out while not fully being a follower. Clio: (Type Arcane) goddess of Storytelling. Not officially followed anywhere, or even known about. Clio draws power from all of the stories forged through life, both true and fictional. Yggdrasil: (Type Earth) the world itself. Mostly followed by Fae in Easter. \"Nature,\" \"Terra itself\" are Yggdrasil. \"The will of the world/nature.\" Not actually a \"sentient\" force, but a force that creates balance and opposes destruction of natural order. Yggdrasil's strength is that it has four \"superpaladins\" (thaumaturges) that are bound to the world and cannot be permanently killed. The thaumaturges do not work together, and may not even be aware of each other, and may not even be aware of their mission.",
+    "abilityId": null,
+    "fromCreation": true,
+    "choice": "Heira"
+   },
+   {
+    "breakthroughId": "weapon-training::Dueling Weapons",
+    "name": "Weapon Training: Dueling Weapons",
+    "cost": 25,
+    "requirements": "-",
+    "description": "You gain proficiency with a weapon group. You may not select Speciality Weapons with this.This breakthrough can be selected multiple times. You must select a different weapon group each time you select it.",
+    "abilityId": null,
+    "fromCreation": true,
+    "choice": "Dueling Weapons"
+   },
+   {
+    "breakthroughId": "skill-training::Medicine::0",
+    "name": "Skill Training: Medicine",
+    "cost": 25,
+    "requirements": "-",
+    "description": "You gain a single skill point or two expertise points to spend on a skill. Crafting skills cannot be selected with this training.You may select this breakthrough multiple times. Its effects can stack.",
+    "abilityId": null,
+    "fromCreation": true,
+    "choice": "Medicine"
+   }
+  ],
+  "classes": [
+   {
+    "classId": "medic",
+    "name": "Medic",
+    "tier": "1",
+    "levels": 3,
+    "mastered": false,
+    "requirements": "None",
+    "skills": "You gain +5 skill points to spend in Athletics, Linguistics, History, Medicine or Common Knowledge. You can exchange any skill point for 2 expertise points, but must spend them in these skills.",
+    "keyAbilityId": "7735a9e1-c61f-434e-b58f-640e06c612e3",
+    "keyAbilityAssociatedId": "0e2cca4a-edc5-4f1a-a64b-6508cf7df15c",
+    "ability1Id": "f2845a16-aef1-4fc9-a622-ed41a73c532d",
+    "ability2Id": "77c9d29d-6571-4ead-b97e-966ac936ae3f",
+    "ability3Id": "87f735cb-e923-4fa2-b537-6d27534fdccf",
+    "ultimateAbilityId": "ce7fb72a-4048-4383-8453-c76ce8ee7bb6",
+    "freeGrant": true,
+    "freeGrantLevel": 1,
+    "keyAbilitySkills": "You gain proficiency in small weapons, set of missiles and light armor. You gain +5 skill points to spend in Medicine. You can exchange any skill point for 2 expertise points, but must spend them in this skill. You gain the benefits of First Response."
+   },
+   {
+    "classId": "cryomancer",
+    "name": "Cryomancer",
+    "tier": "2",
+    "levels": 6,
+    "mastered": false,
+    "requirements": "Any class mastered or Frost mastery.",
+    "skills": "You gain +5 skill points in Medicine, Magic, Religion, History, Flight, Artifice or Common Knowledge. You can exchange any skill point for 2 expertise points, but must spend them in these skills.",
+    "keyAbilityId": "c2b109d7-b577-4c21-b242-84cc2ae41727",
+    "ability1Id": "450d6ed3-31f9-43b9-b4a3-9cbd8f53fbbf",
+    "ability2Id": "b7053349-e63c-4d66-8060-86e1675c2de3",
+    "ability3Id": "fd0076d9-476d-4fa2-9785-8402fc931ef9",
+    "ultimateAbilityId": "498bcdea-9290-4288-8082-b4e52cf7daa1",
+    "unlockExpCost": 200
+   },
+   {
+    "classId": "culinarian",
+    "name": "Culinarian",
+    "tier": "1",
+    "levels": 1,
+    "mastered": false,
+    "requirements": "None",
+    "skills": "You gain +5 skill points in Culinary. You also gain 5 skill points to spend in Art, Medicine, Perception or Common Knowledge. You can exchange any skill point for 2 expertise points, but must spend them in these skills.",
+    "keyAbilityId": "bfa1fc7a-0bdd-4276-ac97-f0a0192c8323",
+    "keyAbilityAssociatedId": "5a52c2a4-58f8-48ee-adf4-22e244d74d48",
+    "ability1Id": "5c6316c9-a5dd-42e2-bf2b-8e6ada47f8be",
+    "ability2Id": "d8e9ecdd-562d-4fc6-9a44-93d07b106705",
+    "ability3Id": "1cdfb522-fbed-4b7b-8418-096a6cd9f70d",
+    "ultimateAbilityId": "29ef010a-50b6-4ebb-a062-5ea624283fd0",
+    "unlockExpCost": 100,
+    "profPicks": [
+     "Small Weapons",
+     "Cooking Tool (as Light Bludgeoning)"
+    ]
+   }
+  ],
+  "skills": {
+   "Artifice": {
+    "points": 1,
+    "expertise": []
+   },
+   "Common Knowledge": {
+    "points": 2,
+    "expertise": []
+   },
+   "History": {
+    "points": 5,
+    "expertise": []
+   },
+   "Linguistics": {
+    "points": 3,
+    "expertise": []
+   },
+   "Magic": {
+    "points": 10,
+    "expertise": []
+   },
+   "Medicine": {
+    "points": 10,
+    "expertise": []
+   }
+  },
+  "equipment": [
+   {
+    "itemId": "dueling-weapon--one-handed-",
+    "name": "Dueling Weapon (One-Handed)",
+    "baseName": "Dueling Weapon (One-Handed)",
+    "mods": [],
+    "cost": 500,
+    "burden": "1"
+   },
+   {
+    "itemId": "armor--clothing-",
+    "name": "Armor (Clothing)",
+    "baseName": "Armor (Clothing)",
+    "mods": [],
+    "cost": 500,
+    "burden": "0"
+   },
+   {
+    "itemId": "medical-kit",
+    "name": "Medical Kit",
+    "baseName": "Medical Kit",
+    "mods": [],
+    "cost": 500,
+    "burden": "2"
+   },
+   {
+    "itemId": "healing-potion",
+    "name": "Healing Potion",
+    "baseName": "Healing Potion",
+    "mods": [],
+    "cost": 150,
+    "qty": 4,
+    "burden": "1"
+   },
+   {
+    "itemId": "frying-pan",
+    "name": "Frying Pan",
+    "baseName": "Frying Pan",
+    "mods": [],
+    "cost": 500,
+    "burden": "1"
+   },
+   {
+    "itemId": "alchemy-rig",
+    "name": "Alchemy Rig",
+    "baseName": "Alchemy Rig",
+    "mods": [],
+    "cost": 50,
+    "burden": "1"
+   }
+  ],
+  "resources": {
+   "breakthroughExp": 300,
+   "classExp": 1000,
+   "interludePoints": 3,
+   "skillPoints": 10,
+   "clim": 1650,
+   "humanBonusBtSpent": 0
+  },
+  "raceProfPick": "Light Swords",
+  "maxBurden": 10,
+  "_autoBurden": 0,
+  "interludeActions": [
+   "job"
+  ],
+  "statSources": {
+   "reason": [
+    {
+     "source": "Heart",
+     "label": "Cryomancer",
+     "amount": 1
+    }
+   ]
+  },
+  "_clsConfirmed": false,
+  "skillGrants": [],
+  "portraitData": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+  "gender": "Male",
+  "completedAt": "2026-11-18T07:23:40.551Z",
+  "soulCore": 1000,
+  "totalExp": 1000,
+  "vaultId": "char_1794986620554_orqhg4",
+  "inventory": [
+   {
+    "id": "dueling-weapon--one-handed-",
+    "name": "Dueling Weapon (One-Handed)",
+    "cost": 500,
+    "mods": [],
+    "itemId": "dueling-weapon--one-handed-",
+    "description": "",
+    "custom": false,
+    "burden": 1,
+    "qty": 1,
+    "equipped": true,
+    "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/ddb7ab27-1ca3-465d-8c3a-dde39b7ea3ea-DuelingWeapon.sm.webp"
+   },
+   {
+    "id": "armor--clothing-",
+    "name": "Armor (Clothing)",
+    "cost": 500,
+    "mods": [],
+    "itemId": "armor--clothing-",
+    "description": "",
+    "custom": false,
+    "burden": 0,
+    "qty": 1,
+    "equipped": true,
+    "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/5845e718-3c57-4878-9805-0ddfcec75949-Clothing.sm.webp"
+   },
+   {
+    "id": "medical-kit",
+    "name": "Medical Kit",
+    "cost": 500,
+    "mods": [],
+    "itemId": "medical-kit",
+    "description": "",
+    "custom": false,
+    "burden": 2,
+    "qty": 1,
+    "equipped": true,
+    "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/2efa5b58-2e3c-4c9b-8cba-0dc7efac4881-assets2Ftask_01jqtq611bej7a0hnmv4ny0g262Fimg_0.sm.webp"
+   },
+   {
+    "id": "healing-potion",
+    "name": "Healing Potion",
+    "cost": 150,
+    "mods": [],
+    "itemId": "healing-potion",
+    "description": "",
+    "custom": false,
+    "burden": "1",
+    "qty": 2
+   },
+   {
+    "id": "frying-pan",
+    "name": "Frying Pan",
+    "cost": 500,
+    "mods": [],
+    "itemId": "frying-pan",
+    "description": "",
+    "custom": false,
+    "burden": "1",
+    "qty": 1
+   },
+   {
+    "id": "alchemy-rig",
+    "name": "Alchemy Rig",
+    "cost": 50,
+    "mods": [],
+    "itemId": "alchemy-rig",
+    "description": "",
+    "custom": false,
+    "burden": 1,
+    "qty": 1,
+    "equipped": true,
+    "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/55fe1c6c-4ca0-477a-867f-d6c54497c1f0-Alchemy Rig.sm.webp"
+   },
+   {
+    "id": "9a6abc31-5a5a-4d54-aa17-619745bc73c2",
+    "name": "Healing Potion",
+    "baseName": "Healing Potion",
+    "cost": 150,
+    "mods": [],
+    "itemId": "healing-potion",
+    "description": "",
+    "custom": false,
+    "burden": 1,
+    "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/c68bd1bd-2a4b-41be-8c89-512b411ab229-HealingPotion.sm.webp",
+    "qty": 1,
+    "equipped": true
+   },
+   {
+    "id": "ab9c68a4-e75c-4e3b-b544-f89ef5cac72a",
+    "name": "Healing Potion",
+    "baseName": "Healing Potion",
+    "cost": 150,
+    "mods": [],
+    "itemId": "healing-potion",
+    "description": "",
+    "custom": false,
+    "burden": 1,
+    "imageUrl": "https://cdn.angelssword.com/ttrpg/assets/c68bd1bd-2a4b-41be-8c89-512b411ab229-HealingPotion.sm.webp",
+    "qty": 1,
+    "equipped": true
+   }
+  ],
+  "clim": 1650,
+  "bags": {},
+  "proficiencies": {
+   "weapons": [],
+   "armor": [],
+   "languages": [
+    "Common",
+    "Sorthen"
+   ]
+  },
+  "currentHp": 50,
+  "currentMana": 12,
+  "currentRp": 6,
+  "shieldHp": 0,
+  "drawnWeapons": {
+   "main": "dueling-weapon--one-handed-",
+   "off": null
+  },
+  "battleLayout": {}
+ }
+}

@@ -1,0 +1,594 @@
+{
+ "version": "0.13.3",
+ "url": "https://rpg.angelssword.com/game/latest/monsters/",
+ "monsters": [
+  {
+   "name": "Acolyte",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Alchemic Golem",
+   "rank": "Boss",
+   "type": "Construct",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Alpha Wolf",
+   "rank": "Heroic",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Amanita Mushroom",
+   "rank": "Grunt",
+   "type": "Plant",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Animal Summoner",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Apprentice",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Archer",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Armored Spider",
+   "rank": "Grunt",
+   "type": "Insect",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Assassin",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Astral Spider",
+   "rank": "Grunt",
+   "type": "Insect",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Astral Tiger",
+   "rank": "Heroic",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Astran Magpie",
+   "rank": "Grunt",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Bandersnatch",
+   "rank": "Boss",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Bear",
+   "rank": "Grunt",
+   "type": "Beast",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Black Knight",
+   "rank": "Boss",
+   "type": "Fiend",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Boar",
+   "rank": "Grunt",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Broodmother",
+   "rank": "Boss",
+   "type": "Insect",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Brute",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Burrowing Spider",
+   "rank": "Grunt",
+   "type": "Insect",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Cheetah",
+   "rank": "",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Crystal Behemoth",
+   "rank": "Boss",
+   "type": "Fiend",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Deathcap Mushroom",
+   "rank": "Heroic",
+   "type": "Plant",
+   "summon": false,
+   "danger": "D"
+  },
+  {
+   "name": "Defender",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Devouring Swarm",
+   "rank": "Grunt",
+   "type": "Insect",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Drake Wyrmling (Fire)",
+   "rank": "Grunt",
+   "type": "Dragon",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Drake",
+   "rank": "Heroic",
+   "type": "Dragon",
+   "summon": false,
+   "danger": "D"
+  },
+  {
+   "name": "Dreameater",
+   "rank": "Heroic",
+   "type": "Fiend",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Dredge Ooze",
+   "rank": "Grunt",
+   "type": "Aberration",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Earth Slime",
+   "rank": "Grunt",
+   "type": "Slime",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Efreet",
+   "rank": "Heroic",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Faewolf",
+   "rank": "Heroic",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Fire Slime",
+   "rank": "Grunt",
+   "type": "Slime",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Fortuna",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": true,
+   "danger": "E"
+  },
+  {
+   "name": "Frost Maiden",
+   "rank": "Heroic",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "D"
+  },
+  {
+   "name": "Gargoyle",
+   "rank": "Heroic",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Ghost",
+   "rank": "Heroic",
+   "type": "Undead",
+   "summon": false,
+   "danger": "F+"
+  },
+  {
+   "name": "Ghoul",
+   "rank": "Grunt",
+   "type": "Undead",
+   "summon": false,
+   "danger": "F+"
+  },
+  {
+   "name": "Giant Astra Crab",
+   "rank": "Heroic",
+   "type": "Boss",
+   "summon": false,
+   "danger": "C"
+  },
+  {
+   "name": "Giant Mantis",
+   "rank": "Heroic",
+   "type": "Insect",
+   "summon": false,
+   "danger": "F+"
+  },
+  {
+   "name": "Giant Prismatic Slime",
+   "rank": "Heroic",
+   "type": "Fiend",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Giant Spider",
+   "rank": "Grunt",
+   "type": "Insect",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Gravity Fiend",
+   "rank": "Boss",
+   "type": "Fiend",
+   "summon": false,
+   "danger": "EX"
+  },
+  {
+   "name": "Greater Astran Magpie",
+   "rank": "Heroic",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Greater Manticore",
+   "rank": "Boss",
+   "type": "Beast",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Gryphon",
+   "rank": "Heroic",
+   "type": "Beast",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Heliamphora",
+   "rank": "Boss",
+   "type": "Plant",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Hobgoblin Boar Rider",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Hobgoblin Fighter",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Hobgoblin Tactician",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Hydra",
+   "rank": "Boss",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Ice Queen",
+   "rank": "Boss",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Inkblight",
+   "rank": "Grunt",
+   "type": "Fiend",
+   "summon": false,
+   "danger": "D"
+  },
+  {
+   "name": "Ixilune",
+   "rank": "Heroic",
+   "type": "Insect",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Jack of Hearts",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": true,
+   "danger": "F"
+  },
+  {
+   "name": "Landshark",
+   "rank": "Grunt",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Mage",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Mana Slime",
+   "rank": "Grunt",
+   "type": "Slime",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Manticore",
+   "rank": "Heroic",
+   "type": "Beast",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Minotaur",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Ogre",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "D"
+  },
+  {
+   "name": "Pipoltr",
+   "rank": "Heroic",
+   "type": "Insect",
+   "summon": true,
+   "danger": "E"
+  },
+  {
+   "name": "Priest",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Raiju",
+   "rank": "Grunt",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "F (B)"
+  },
+  {
+   "name": "Rhinoceros Beetle",
+   "rank": "Grunt",
+   "type": "Insect",
+   "summon": true,
+   "danger": "F"
+  },
+  {
+   "name": "Rime Vermin",
+   "rank": "Grunt",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Rogue",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Skeletal Champion",
+   "rank": "Heroic",
+   "type": "Undead",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Skeletal Monstrosity",
+   "rank": "Boss",
+   "type": "Undead",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Skeleton",
+   "rank": "Grunt",
+   "type": "Undead",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Slime",
+   "rank": "Grunt",
+   "type": "Slime",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Sniper",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Tactician",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Tank",
+   "rank": "Grunt",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Troll",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Unstable Efreet",
+   "rank": "Grunt",
+   "type": "Elemental",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Warrior",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "E"
+  },
+  {
+   "name": "Water Slime",
+   "rank": "Grunt",
+   "type": "Slime",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Westrian Heavy Paladin",
+   "rank": "Heroic",
+   "type": "Humanoid",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Wight",
+   "rank": "Grunt",
+   "type": "Undead",
+   "summon": false,
+   "danger": "F+"
+  },
+  {
+   "name": "Wind Slime",
+   "rank": "Grunt",
+   "type": "Slime",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Wolf",
+   "rank": "Grunt",
+   "type": "Beast",
+   "summon": false,
+   "danger": "F"
+  },
+  {
+   "name": "Wraith",
+   "rank": "Heroic",
+   "type": "Undead",
+   "summon": false,
+   "danger": "D+"
+  },
+  {
+   "name": "Wyrm (Fire)",
+   "rank": "Boss",
+   "type": "Dragon",
+   "summon": false,
+   "danger": "C"
+  },
+  {
+   "name": "Zombies",
+   "rank": "Grunt",
+   "type": "Undead",
+   "summon": false,
+   "danger": "E"
+  }
+ ]
+}

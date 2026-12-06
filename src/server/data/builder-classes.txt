@@ -1,0 +1,188 @@
+Acolyte|1|3|Healer/Support|Divine's Chosen breakthrough or be human.
+Adventurer|1|1|Utility/Striker|
+Alchemist|1|2|Artisan/Healer|
+Armorsmith|1|2|Artisan/Defender|
+Artificer|1|2|Artisan/Utility|
+Blacksmith|1|2|Artisan/Support|
+Carpenter|1|2|Artisan/Striker|
+Cavalier|1|2|Utility|
+Culinarian|1|2|Artisan/Controller|
+Cultivator|1|2|Utility|
+Farmer|1|2|Artisan/Controller|
+Fighter|1|2|Striker/Defender|
+Forager|1|2|Gatherer/Utility|
+Idol|1|1|Support/Healer|
+Mage|1|2|Utility/Controller|
+Maid|1|1|Support/Utility|
+Manifestor|1|2|Striker/Specialist|
+Martial Artist|1|1|Striker|
+Medic|1|2|Healer|
+Merchant|1|1|Utility|
+Mime|1|3|Utility|
+Miner|1|2|Gatherer/Striker|
+Pierrot|1|2|Controller/Support|
+Ranger|1|1|Striker/Utility|
+Rogue|1|3|Striker|
+Sorcerer|1|2|Striker|
+Transmuter|1|2|Artisan/Utility|
+Vampire|1|3|Specialist|Must have the Curse of Vampirism breakthrough.
+Abjurer|2|3|Defender|Arcane Barrier learned, must possess at least 1 spell that deals damage.
+Aerial Mage|2|4|Specialist|Mage, Artificer or Aeromancer mastered.
+Aeromancer|2|3|Striker/Controller|Any class mastered or Wind mastered.
+Aetherie|2|2|Utility/Support|Any class mastered.
+Agrarian|2|2|Artisan/Controller|Farmer mastered
+Alchemeister|2|2|Artisan/Healer|Alchemist mastered.
+Alkahest|2|2|Artisan/Utility|Transmuter mastered
+Angelblooded|2|1|Utility|Must have the Angelblooded breakthrough.
+Animal Summoner|2|3|Specialist|Any class mastered.
+Anti-Mage|2|2|Support|Any class mastered.
+Arcanist|2|2|Striker|Mage or Sorcerer mastered.
+Archer|2|2|Striker|Ranger mastered.
+Armiger|2|3|Utility|Any class mastered.
+Aurora Blade Style|2|2|Controller/Striker|Any class mastered. Proficiency in at least one of light swords, longsword, katana or dueling weapon.
+Bajiquan Style|2|2|Striker|Cultivator or Martial Artist mastered.
+Bard|2|3|Support|Idol mastered. Alternatively, have at least 5 skill points in the Art (Singing) expertise, Art (Idol) expertise or at least 5 points in an Art expertise of an instrument.
+Battle Mage|2|2|Striker|Have at least 1 spell, Be proficient in at least 1 melee weapon.
+Battlemaster|2|2|Striker|Adventurer or Fighter mastered.
+Berserker|2|2|Striker|Any class mastered.
+Biochemist|2|3|Specialist|Alchemist mastered or Transmuter mastered.
+Black Oath Style|2|3|Striker|Cultivator or Martial Artist mastered.
+Bloodbinder|2|4|Healer|At least 1 class mastered.
+Bodyguard|2|2|Defender|Fighter, Maid or Armorsmith mastered.
+Botanist|2|2|Gatherer/Utility|Forager mastered
+Brawler|2|2|Striker|Martial Artist mastered.
+Cannoneer|2|2|Striker|Any class mastered.
+Chronofighter|2|4|Striker|Any class mastered, proficient in any melee weapon.
+Chronomancer|2|2|Support/Controller|Mage or Sorcerer mastered.
+Cryomancer|2|2|Controller|Any class mastered or Frost mastery.
+Curse Knight|2|2|Striker|Any class mastered.
+Cutthroat|2|2|Striker|Culinarian or Rogue mastered.
+Dark Priest|2|3|Healer/Support|Acolyte, Mage, Sorcerer or Eremancer mastered.
+Earthcleaving Style|2|2|Striker|Any class mastered. Proficiency in any two-handed melee weapon.
+Electromancer|2|2|Striker/Controller|Any class mastered or have Lightning element mastered.
+Elementalist|2|2|Striker/Controller|Mage or Sorcerer mastered.
+Enforcer|2|2|Defender|Ranger mastered.
+Eremancer|2|3|Striker|Any class mastered or Dark Mastery.
+Evil Eye|2|2|Controller/Striker|Any class mastered. Must have at least 1 mystic eye slot open.
+Excavator|2|2|Gatherer/Striker|Miner mastered
+Executor|2|2|Striker|Any mastered class + Any points in Acolyte.
+Fae Knight|2|3|Striker|Fae only. Any class mastered.
+Faerie Light Eyes|2|3|Controller|Must have the “Mystic Eyes of Faerie Light” breakthrough. Must have at least 1 mystic eye slot open.
+Fateweaver|2|3|Healer/Support|Acolyte, Mage or Medic mastered.
+Fencer|2|2|Striker/Defender|Any class mastered.
+Five Harmonies Style|2|3|Healer/Striker|Cultivator or Martial Artist mastered.
+Flame Sentinel|2|2|Support/Controller|Mage mastered or Fire mastery.
+Flash Star Blade Style|2|3|Striker|Any class mastered. Proficiency in one of light swords, longsword, katana or dueling weapon.
+Flowing Wind Style|2|3|Striker/Utility|Forager, Fighter, Rogue, Martial Artist, Cultivator or Adventurer mastered.
+Forgemaster|2|2|Artisan/Support|Blacksmith mastered.
+Fusilier|2|2|Striker/Controller|Ranger mastered.
+Geomancer|2|3|Controller|Any class mastered or Earth mastered.
+Grandmaster|2|4|Striker|Any class mastered.
+Granite Warden|2|2|Support/Defender|Mage mastered or Earth mastered.
+Great Knight|2|3|Defender/Support|Cavalier mastered.
+Guardian|2|2|Defender|Fighter or Armorsmith mastered.
+Gun Paladin|2|3|Support/Striker|Human. Ranger mastered.
+Gunslinger|2|2|Striker|Any class mastered.
+Harrier|2|2|Controller|Ranger mastered.
+Highlander|2|2|Striker|Adventurer, Fighter, Farmer, Blacksmith or Miner mastered.
+Hussar|2|2|Striker|Cavalier mastered.
+Hydromancer|2|3|Specialist|Any class mastered or Water mastered.
+Iai Style|2|2|Striker|Any class mastered. Proficient with Katana.
+Jewel Idol|2|2|Support|Idol mastered.
+Lancer|2|2|Striker|Cavalier, Adventurer or Fighter mastered, Proficient in polearms or lances.
+Mage Knight|2|2|Healer/Support|Cavalier mastered.
+Magitechnician|2|2|Artisan/Utility|Artificer mastered.
+Marksman|2|2|Striker|Ranger mastered.
+Master Armorer|2|2|Artisan/Defender|Armorsmith mastered.
+Mist Veil Elegy|2|3|Controller/Striker|Idol or Bard mastered or 10 points in Art (Flute) expertise and any class mastered.
+Mogul|2|2|Utility|Merchant mastered.
+Monk|2|2|Striker|Cultivator or Martial Artist mastered.
+Mycomancer|2|2|Healer/Striker|Mage mastered or Earth Mastery
+Naturalist|2|2|Healer|Medic, Acolyte, Sorcerer, Mage, Ranger, Farmer, Forager or Mycomancer mastered.
+Necromancer|2|3|Specialist/Striker|Any class mastered.
+Ninja|2|3|Striker|Rogue mastered.
+Nomad|2|2|Striker/Support|Cavalier mastered.
+Onmyoji|2|3|Specialist|Any class mastered.
+Oracle|2|2|Support|Any class mastered.
+Peltast|2|2|Striker|Any class mastered. Proficiency in throwing weapons.
+Phosphomancer|2|2|Striker/Support|Any class mastered or Holy mastery.
+Priest|2|1|Healer/Support|Acolyte mastered.
+Pyromancer|2|2|Striker|Any class mastered or Fire mastery.
+Saboteur|2|2|Controller/Utility|Rogue mastered.
+Sage|2|3|Utility|Mage, Sorcerer or Mage Knight mastered.
+Sanctioner|2|3|Healer/Striker|Medic, Acolyte, Mage, Mage Knight or Sorcerer mastered.
+Scout|2|2|Utility/Striker|Rogue or Ranger mastered
+Searing Lotus Style|2|2|Defender/Striker|Any class mastered.
+Seven Sorrows Sword Style|2|3|Striker|Any class mastered. Proficiency in at least one of Katanas, Scythes, Heavy Blades or Small weapons.
+Shadow Thief|2|3|Utility/Support|Rogue mastered or Dark mastery.
+Shield Paladin|2|2|Defender/Support|Human, proficient with shields and medium or heavy armor.
+Shieldwarden|2|3|Healer|Acolyte, Mage or Mage Knight mastered.
+Shinigami Eyes|2|2|Striker|Any class mastered, must have the Touched by Death breakthrough. Must have at least 1 mystic eye slot open.
+Sky Knight|2|2|Striker/Utility|Cavalier mastered.
+Sky Talon Style|2|2|Striker/Controller|Cultivator or Martial Artist mastered.
+Spellblade|2|2|Striker|Have at least 1 spell, Have one element mastered, Be proficient in 1 weapon.
+Starcaller|2|2|Striker/Controller|Mage or Sorcerer mastered.
+Still Stone Style|2|2|Defender/Striker|Cultivator or Martial Artist mastered.
+Summoner|2|3|Specialist|Any class mastered.
+Swashbuckler|2|3|Controller|Fighter, Rogue, Ranger, Cultivator, Adventurer, Maid or Forager mastered. Proficient in Light Swords.
+Sword Paladin|2|2|Striker|Human.
+Tactician|2|3|Support|Any class mastered, 5 skill points in the history skill.
+Tavern Brawler|2|3|Striker/Controller|Any class mastered.
+Thief|2|2|Utility|Be a rabbitfolk or have Rogue mastered and possess the Decipher Magic ability.
+Timberwright|2|2|Artisan/Striker|Carpenter mastered.
+Time Thief|2|3|Utility|Rogue mastered.
+Trapper|2|3|Controller/Utility|Ranger mastered
+Vampire Lord|2|3|Specialist/Striker|Vampire mastered.
+Venomancer|2|2|Controller|Alchemist, Culinarian, Cultivator, Farmer, Forager, Maid, Pierrot, Rogue, Ranger, Medic or Mycomancer mastered.
+Venomblade|2|2|Striker/Controller|Alchemist, Culinarian, Cultivator, Farmer, Forager, Maid, Pierrot, Rogue, Ranger, Medic or Mycomancer mastered.
+Warding Mage|2|3|Utility|Mage mastered.
+Wave Palm Style|2|2|Striker|Cultivator or Martial Artist mastered. Must have at least 1 mystic eye slot open.
+Windbringer|2|2|Support|Mage mastered or Wind mastered.
+Zephyr Warder|2|2|Support|Mage mastered or Wind mastered.
+Aeromaster|3|3|Striker/Controller|Aeromancer mastered.
+Aetherologist|3|4|Striker|Sorcerer or Mage mastered plus any tier 2 mastered.
+Amanita|3|2|Healer/Striker|Mycomancer mastered.
+Archsage|3|3|Utility|Sage mastered.
+Assassin|3|3|Striker|Rogue or Culinarian mastered, any tier 2 class mastered.
+Colossus|3|2|Striker/Controller|Any tier 2 class mastered. Adventurer or Fighter mastered.
+Daionmyoji|3|3|Specialist|Onmyoji mastered.
+Deadeye|3|2|Striker|Marksman, Gunslinger, Scout, Harrier, Fusilier or Archer mastered.
+Death Knight|3|2|Defender/Striker|Armorsmith or Fighter mastered and any tier 2 class mastered.
+Dragoon|3|3|Striker|Lancer mastered. 10 Points in the Athletics (Jumping) expertise skill or be a Jiangshi.
+Duelist|3|3|Striker/Defender|Fencer mastered.
+Electromaster|3|2|Striker/Controller|Electromancer mastered.
+Exalted Blade|3|2|Striker|Sword Paladin mastered.
+Exalted Shield|3|2|Defender/Support|Shield Paladin mastered.
+Fae Knight: Willow Style|3|4|Striker/Defender|Fae Knight mastered.
+Geomaster|3|2|Controller/Striker|Geomancer mastered.
+Gravitect|3|3|Controller|Mage mastered and one tier 2 class mastered.
+Graviturge|3|2|Striker|Mage or Sorcerer mastered and one tier 2 class mastered.
+Great Berserker|3|2|Striker|Berserker mastered.
+Gunfu|3|2|Striker|Cultivator or Martial Artist mastered. Gunslinger mastered.
+High Priest|3|1|Healer|Priest mastered.
+Hoarfrost|3|2|Controller|Cryomancer mastered.
+Jonin|3|3|Striker/Support|Ninja mastered
+Knight-Paramount|3|2|Defender|Great Knight mastered.
+Mystic Eyes of Destruction|3|2|Striker|Evil Eye mastered or Oni plus any tier 2 mastered.At least 1 mystic eye slot open.
+Mystic Eyes of Domination|3|2|Controller|Evil Eye mastered or Demon plus any tier 2 mastered.At least 1 mystic eye slot open.
+Mystic Eyes of Petrification|3|2|Controller|Evil Eye mastered or Lamiafolk plus any tier 2 mastered.At least 1 mystic eye slot open.
+Necromaster|3|3|Specialist|Necromancer mastered.
+Phantom Thief|3|2|Utility|Thief mastered and mage mastered.
+Protector|3|2|Defender|Guardian mastered.
+Pyromaster|3|3|Striker|Pyromancer mastered.
+Reaver|3|2|Striker|Highlander mastered.
+Shadowbringer|3|2|Support/Utility|Shadow Thief mastered
+Shield Saint|3|3|Defender|Bodyguard mastered.
+Sniper|3|3|Striker|Marksman or Scout mastered.
+Spearmaster|3|2|Striker/Controller|Lancer mastered.
+Spell Blademaster|3|2|Striker|Spellblade mastered.
+Still Stone Testament|3|3|Defender|Still Stone Style mastered.
+Strategist|3|3|Support|Tactician mastered
+Sword Saint|3|2|Striker|Iaido style mastered.
+Temporal Trickster|3|4|Utility/Controller|Time Thief mastered.
+Transcendent Lightning Style|3|2|Striker|Cultivator or Martial Artist mastered, any tier 2 mastered.
+Trickster|3|3|Support/Utility|Two classes mastered, of which 1 must be a tier 2 class.
+True Shinigami Eyes|3|2|Striker/Utility|Shinigami Eyes mastered.
+Veilguard|3|3|Healer|Shieldwarden mastered.
+Wildheart|3|3|Specialist|Animal summoner mastered.
+Zen Warrior|3|2|Striker/Defender|Monk mastered.

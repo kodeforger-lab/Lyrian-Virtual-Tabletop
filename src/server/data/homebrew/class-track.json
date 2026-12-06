@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "source": "Every one of the 188 classes in derived/class_progression.json (0.13.3) follows this track",
+ "track": [
+  {
+   "level": 1,
+   "kind": "key ability"
+  },
+  {
+   "level": 2,
+   "kind": "ability"
+  },
+  {
+   "level": 3,
+   "kind": "skills"
+  },
+  {
+   "level": 4,
+   "kind": "ability"
+  },
+  {
+   "level": 5,
+   "kind": "heart"
+  },
+  {
+   "level": 6,
+   "kind": "ability"
+  },
+  {
+   "level": 7,
+   "kind": "soul"
+  },
+  {
+   "level": 8,
+   "kind": "ultimate"
+  }
+ ]
+}

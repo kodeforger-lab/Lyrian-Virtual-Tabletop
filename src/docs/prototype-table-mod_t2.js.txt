@@ -1,0 +1,77 @@
+// ===== mod_t2: responsive shell, automatic window placement, hint placement =====
+(function(){
+const mq=n=>window.matchMedia('(max-width:'+n+'px)').matches;
+const AUTO={};            // key -> {x,y} cached automatic placement
+const KEYS={sheetWin:'sheet',gmWin:'gmwin',orderWin:'order'};
+function setHH(){const h=document.querySelector('.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
+function closeMenu(){const t=document.querySelector('.top');t.classList.remove('menu-open');const b=$('#menuBtn');if(b)b.setAttribute('aria-expanded','false')}
+$('#menuBtn').addEventListener('click',e=>{e.stopPropagation();const t=document.querySelector('.top'),o=!t.classList.contains('menu-open');t.classList.toggle('menu-open',o);$('#menuBtn').setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',e=>{if(!e.target.closest('.tools')&&!e.target.closest('#menuBtn'))closeMenu();else if(e.target.closest('.tools button, .tools a'))setTimeout(closeMenu,0)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+const hit=(a,b)=>a.x<b.x+b.w-1&&a.x+a.w>b.x+1&&a.y<b.y+b.h-1&&a.y+a.h>b.y+1;
+function isPhone(){return mq(820)||window.matchMedia('(max-height:520px)').matches}
+function blocked(W,H){const r=[];const host=$('#winHost');const dock=host&&host.querySelector('.win.docked');if(dock&&dock.offsetWidth){const d=dock.getBoundingClientRect(),m=$('#mapwrap').getBoundingClientRect();r.push({x:d.left-m.left,y:0,w:d.width,h:H})}
+  const pn=document.querySelector('#panelHost .panel');if(pn)r.push({x:0,y:0,w:pn.offsetWidth,h:H});
+  const m=$('#mapwrap').getBoundingClientRect();document.querySelectorAll('.phead,.turn,#toolOpt,.sessbox').forEach(e=>{const b=e.getBoundingClientRect();if(b.width>0&&b.height>0&&getComputedStyle(e).display!=='none')r.push({x:b.left-m.left-6,y:b.top-m.top-6,w:b.width+12,h:b.height+12,soft:1})});return r}
+function placeWins(){
+  const host=$('#winHost');if(!host)return;const mb=$('#mapwrap').getBoundingClientRect();const W=mb.width,H=mb.height;
+  const wins=[...host.querySelectorAll('.win')];
+  for(const k in AUTO){if(!host.querySelector('#'+Object.keys(KEYS).find(i=>KEYS[i]===k)))delete AUTO[k]}
+  if(isPhone()){wins.forEach(w=>{w.style.maxHeight='';w.style.left='';w.style.top=''});return}
+  const fixed=blocked(W,H);const placed=[...fixed];
+  const dock=host.querySelector('.win.docked');
+  // left/right free bounds
+  let lo=8,hi=W-8;fixed.forEach(f=>{if(f.soft)return;if(f.x<W/2)lo=Math.max(lo,f.x+f.w+8);else hi=Math.min(hi,f.x-8)});
+  const floating=wins.filter(w=>!w.classList.contains('docked'));
+  // pinned (user moved) windows first so auto ones avoid them
+  const pinned=floating.filter(w=>S[KEYS[w.id]]&&S[KEYS[w.id]].moved),auto=floating.filter(w=>!pinned.includes(w));
+  const topY=Math.max(56,0);
+  pinned.forEach(w=>{const k=KEYS[w.id],st=S[k];let x=Math.min(W-80,Math.max(0,st.x)),y=Math.min(H-60,Math.max(0,st.y));w.style.left=x+'px';w.style.top=y+'px';w.style.maxHeight=Math.max(120,H-y-8)+'px';placed.push({x,y,w:w.offsetWidth,h:w.offsetHeight})});
+  // auto windows: widest/tallest first, scan right to left then top to bottom
+  auto.sort((a,b)=>(b.offsetHeight-a.offsetHeight));
+  for(const w of auto){const k=KEYS[w.id];const ww=w.offsetWidth;w.style.maxHeight=Math.max(160,H-topY-8)+'px';const hh=w.offsetHeight;
+    let c=AUTO[k];
+    if(c){const r={x:c.x,y:c.y,w:ww,h:hh};const ok=r.x>=lo-1&&r.x+r.w<=hi+1&&r.y+r.h<=H-4&&!placed.some(p=>hit(r,p));if(!ok)c=null}
+    if(!c){
+      const minH=Math.min(hh,240);
+      for(let x=hi-ww;x>=lo&&!c;x-=24){for(let y=topY;H-8-y>=minH;y+=24){const r={x,y,w:ww,h:Math.min(hh,H-8-y)};if(!placed.some(p=>hit(r,p))){c={x,y};break}}}
+      if(!c){const n=Object.keys(AUTO).length;c={x:Math.max(lo,Math.min(hi-ww,hi-ww-24*n)),y:topY+24*n}}
+      AUTO[k]=c}
+    w.style.left=c.x+'px';w.style.top=c.y+'px';w.style.maxHeight=Math.max(140,H-c.y-8)+'px';placed.push({x:c.x,y:c.y,w:ww,h:Math.min(hh,H-c.y-8)})}
+  // docked window: never taller than the map
+  if(dock)dock.style.maxHeight=H+'px'}
+function placeHint(){
+  const h=$('#hint');if(!h)return;const mb=$('#mapwrap').getBoundingClientRect(),W=mb.width;
+  if(!h.textContent.trim()||(isPhone()&&(S.split||(document.querySelector('#toolOpt')&&document.querySelector('#toolOpt').offsetWidth>0)))){h.style.visibility='hidden';return}
+  const occ=[];document.querySelectorAll('#winHost .win,#panelHost .panel,#zonePrompt>*,#layer>*').forEach(e=>{const r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>mb.bottom-64&&r.top<mb.bottom)occ.push([Math.max(0,r.left-mb.left),Math.min(W,r.right-mb.left)])});
+  occ.sort((a,b)=>a[0]-b[0]);let free=[],cur=8;for(const[a,b]of occ){if(a>cur+4)free.push([cur,a-8]);cur=Math.max(cur,b+8)}if(cur<W-8)free.push([cur,W-8]);
+  let best=free.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]))[0];
+  if(!best||best[1]-best[0]<200){h.style.visibility='hidden';return}
+  h.style.visibility='';h.style.left=((best[0]+best[1])/2)+'px';h.style.transform='translateX(-50%)';h.style.maxWidth=Math.min(W*.7,best[1]-best[0])+'px'}
+const _dw=drawWins;drawWins=function(){_dw.apply(this,arguments);placeWins();placeHint()};
+const _dp=drawPanel;drawPanel=function(){_dp.apply(this,arguments);const m=$('#mapwrap');m.classList.toggle('has-panel',!!S.panel);placeWins();placeHint()};
+const _sh=setHint;setHint=function(){_sh.apply(this,arguments);placeHint()};
+// sync stored position from the DOM when a drag starts, and remember that the user moved it
+$('#winHost').addEventListener('pointerdown',e=>{const hd=e.target.closest('[data-dragwin]');if(!hd||e.target.closest('button,select'))return;const k=hd.dataset.dragwin,w=hd.parentElement;if(!S[k]||isPhone())return;S[k].x=w.offsetLeft;S[k].y=w.offsetTop},true);
+$('#winHost').addEventListener('pointermove',e=>{if(typeof wdrag!=='undefined'&&wdrag){const st=S[wdrag.k];if(st&&!st.moved)st.moved=true;wdrag.el.style.maxHeight=Math.max(120,$('#mapwrap').getBoundingClientRect().height-st.y-8)+'px'}});
+$('#winHost').addEventListener('pointerup',()=>{placeHint()});
+// reset positions: forget manual placement too
+$('#layPop').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.layact==='winreset'){['sheet','gmwin','order'].forEach(k=>{delete S[k].moved});for(const k in AUTO)delete AUTO[k];drawWins()}});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{setHH();for(const k in AUTO)delete AUTO[k];placeWins();placeHint()},80)});
+// small screens start with the chat folded away so the map keeps its room
+if(innerWidth<1100&&S.chatOpen){S.chatOpen=false;$('#chat').classList.add('closed')}
+// phones: only one floating window at a time
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('.ib');if(!b||!isPhone())return;const k=b.dataset.kind;
+  if(k==='sheet'&&S.sheet.open){S.gmwin.open=false;S.order.open=false;S.panel=null}
+  if(k==='gmwin'&&S.gmwin.open){S.sheet.open=false;S.order.open=false;S.panel=null}
+  if(k==='orderwin'&&S.order.open){S.sheet.open=false;S.gmwin.open=false;S.panel=null}
+  if(k==='panel'&&S.panel){S.sheet.open=false;S.gmwin.open=false;S.order.open=false}
+  drawAll()},true);
+let prevOpen=[];
+const _da=drawAll;drawAll=function(){if(isPhone()){const cur=[S.panel?'panel':null,S.sheet.open&&S.role!=='spectator'?'sheet':null,S.gmwin.open&&S.role==='gm'?'gm':null,S.order.open?'order':null].filter(Boolean);
+  if(cur.length>1){const fresh=cur.filter(k=>!prevOpen.includes(k));const keep=fresh.length?fresh[fresh.length-1]:cur[cur.length-1];
+    if(keep!=='panel')S.panel=null;if(keep!=='sheet')S.sheet.open=false;if(keep!=='gm')S.gmwin.open=false;if(keep!=='order')S.order.open=false}
+  prevOpen=[S.panel?'panel':null,S.sheet.open&&S.role!=='spectator'?'sheet':null,S.gmwin.open&&S.role==='gm'?'gm':null,S.order.open?'order':null].filter(Boolean)}
+  _da.apply(this,arguments)};
+setHH();placeWins();placeHint();
+})();

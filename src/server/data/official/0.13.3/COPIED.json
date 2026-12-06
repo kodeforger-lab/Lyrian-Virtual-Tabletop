@@ -1,0 +1,139 @@
+{
+  "rulesVersion": "0.13.3",
+  "source": "https://clio-proxy.angelssword.com/api/ttrpg",
+  "pulledAtUtc": "2026-11-10T18:16:19.123Z",
+  "copiedAtUtc": "2026-11-23T12:56:12.011Z",
+  "note": "Copied word for word from the Lyrian data pack. Every file below was checked against the pack manifest before copying.",
+  "files": [
+    {
+      "path": "clean/ancestries.json",
+      "bytes": 176474,
+      "sha256": "33e0e83c158735165a999a1255bf24c3d750816e45a10c3d56b2e8ba09401d43"
+    },
+    {
+      "path": "clean/ancestry_details.json",
+      "bytes": 185865,
+      "sha256": "37c27c644808c97ba99d406a9187ab08871192c4d98e8ea0f0e034209abea08f"
+    },
+    {
+      "path": "clean/breakthroughs.json",
+      "bytes": 73607,
+      "sha256": "daf597e052de380dc2c2965b76a116f4bfef184e72248355873ae199b06e95fd"
+    },
+    {
+      "path": "clean/class_details.json",
+      "bytes": 1162930,
+      "sha256": "caebd65fe8edb90697d37a827b2ee403e930b04007cd3cca0681e241e5e87cf5"
+    },
+    {
+      "path": "clean/classes.json",
+      "bytes": 599772,
+      "sha256": "38e0fd02c083cad20e4aed2956fd73f7c55bb2a1cc04a53992ab18dbb505b114"
+    },
+    {
+      "path": "clean/item_details.json",
+      "bytes": 532180,
+      "sha256": "6389319703399b5ab62aa36da29f2e0b5c64aacde28016cc55f1163aa02561af"
+    },
+    {
+      "path": "clean/items.json",
+      "bytes": 72229,
+      "sha256": "8ce14e22eaca00433dfca48b4f588fbc817d5ee3c0e7a78836911bd3f7fb3af4"
+    },
+    {
+      "path": "clean/key_abilities.json",
+      "bytes": 86370,
+      "sha256": "5b7e1f3b9818dc6e10969c1e6ea74bfbf71fc4dba6a9b830184e2c6d818bbdf5"
+    },
+    {
+      "path": "clean/keywords.json",
+      "bytes": 43484,
+      "sha256": "b896ee1e0516e0e337fb46438066ee1eadda11d96647b457241a08de073631a3"
+    },
+    {
+      "path": "clean/monster_abilities.json",
+      "bytes": 71429,
+      "sha256": "67d8e4696cb02be635093a80a6e340d37917632d66870d95e52a5ffb6b6cb259"
+    },
+    {
+      "path": "clean/monster_ability_lists.json",
+      "bytes": 31109,
+      "sha256": "4a2ca88248578410dd9115602591c693cbf453152dd7ca02c2b27105af15517e"
+    },
+    {
+      "path": "clean/monster_active_action_lists.json",
+      "bytes": 30178,
+      "sha256": "6336c7558da5a2f7a159f648231d73a68953e58f7473b7291020dae85796fa20"
+    },
+    {
+      "path": "clean/monster_active_actions.json",
+      "bytes": 122106,
+      "sha256": "8d4139221d35e7d0b7e6211680842be55dbdb91c519a9c79d0378bbfd79a75ec"
+    },
+    {
+      "path": "clean/monster_details.json",
+      "bytes": 239038,
+      "sha256": "eba439ffcba4bcf133da7a5910fd292da8da88f2a52d33d9537c6a02b745dd34"
+    },
+    {
+      "path": "clean/monsters.json",
+      "bytes": 54361,
+      "sha256": "add0bc06ca7dca59ecc8a60aeb6289d7c3fecf1839a8ace4525d32c1a137629b"
+    },
+    {
+      "path": "clean/patch_notes.json",
+      "bytes": 5410,
+      "sha256": "540cd1b2484b736a17d18ba75bd966bafeeca05e242145f71ded7cfabb4e850c"
+    },
+    {
+      "path": "clean/primary_race_details.json",
+      "bytes": 16486,
+      "sha256": "ab8dfdf37b88f572c9a821431ec88cd5f5bfb4bb4635c2e8fc1c181bcd0e056e"
+    },
+    {
+      "path": "clean/primary_races.json",
+      "bytes": 11753,
+      "sha256": "068d1356530540de86b93bdb92a2db2943b045e08909ee93a9d5532e24dad2fb"
+    },
+    {
+      "path": "clean/rulebook.json",
+      "bytes": 265434,
+      "sha256": "b0e203fe9122d80d472036888cd8288fafa7e36966bb411de9d2eb1330a0da15"
+    },
+    {
+      "path": "clean/settings_guide.json",
+      "bytes": 74475,
+      "sha256": "095676872df97ea4c59323b0592ee99c29af1630781bea484d97ca776da3b1df"
+    },
+    {
+      "path": "clean/true_abilities.json",
+      "bytes": 917975,
+      "sha256": "93c2a8245af101d2761b8897b3f66f43c8f69ffdb9909b67840865678aa5b4bb"
+    },
+    {
+      "path": "clean/versions.json",
+      "bytes": 4243,
+      "sha256": "30ad008fd4af61bcfd674e007c647b8626c1afd32a8f0d4e6233b0bb003557c3"
+    },
+    {
+      "path": "derived/ability_sources.json",
+      "bytes": 285347,
+      "sha256": "73cec4b75ed7900b8286ae777e5cad0e340199c102d070d70b3f0a229eaeaa51"
+    },
+    {
+      "path": "derived/class_progression.json",
+      "bytes": 317790,
+      "sha256": "cca8df1bb488af741925443f0e037d42027621e00b908303076a798b6bfd743f"
+    },
+    {
+      "path": "extras/items-mods.json",
+      "bytes": 240404,
+      "sha256": "800b8178d1621fd67be9153bb807ca0d6d053cdf89f4ef2300edbe62d4c654bb"
+    },
+    {
+      "path": "extras/mod-descriptions.json",
+      "bytes": 70225,
+      "sha256": "8620fad6580049aab5e495b5a2a32e24462dbb209cd7b5f10dece515a052c217"
+    }
+  ]
+}

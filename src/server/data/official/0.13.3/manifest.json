@@ -1,0 +1,372 @@
+{
+ "source": "https://clio-proxy.angelssword.com/api/ttrpg",
+ "rulesVersion": "0.13.3",
+ "latest": {
+  "versionNumber": "0.13.3",
+  "versionId": "6a9e68822d5e42e3f51b7635",
+  "name": "Lyrian Chronicles"
+ },
+ "pulledAtUtc": "2026-11-10T18:16:19.123Z",
+ "finishedAtUtc": "2026-11-10T18:17:07.890Z",
+ "requests": 549,
+ "failures": [],
+ "recordCounts": {
+  "ancestries": 44,
+  "ancestry_details": 44,
+  "breakthroughs": 90,
+  "class_details": 188,
+  "classes": 188,
+  "item_details": 208,
+  "items": 208,
+  "key_abilities": 182,
+  "keywords": 92,
+  "monster_abilities": 144,
+  "monster_ability_lists": 85,
+  "monster_active_action_lists": 82,
+  "monster_active_actions": 163,
+  "monster_details": 84,
+  "monsters": 84,
+  "patch_notes": 1,
+  "primary_race_details": 5,
+  "primary_races": 5,
+  "rulebook": 1,
+  "settings_guide": 1,
+  "true_abilities": 973,
+  "versions": 39
+ },
+ "files": {
+  "clean/ancestries.json": {
+   "bytes": 176474,
+   "sha256": "33e0e83c158735165a999a1255bf24c3d750816e45a10c3d56b2e8ba09401d43"
+  },
+  "clean/ancestry_details.json": {
+   "bytes": 185865,
+   "sha256": "37c27c644808c97ba99d406a9187ab08871192c4d98e8ea0f0e034209abea08f"
+  },
+  "clean/breakthroughs.json": {
+   "bytes": 73607,
+   "sha256": "daf597e052de380dc2c2965b76a116f4bfef184e72248355873ae199b06e95fd"
+  },
+  "clean/class_details.json": {
+   "bytes": 1162930,
+   "sha256": "caebd65fe8edb90697d37a827b2ee403e930b04007cd3cca0681e241e5e87cf5"
+  },
+  "clean/classes.json": {
+   "bytes": 599772,
+   "sha256": "38e0fd02c083cad20e4aed2956fd73f7c55bb2a1cc04a53992ab18dbb505b114"
+  },
+  "clean/item_details.json": {
+   "bytes": 532180,
+   "sha256": "6389319703399b5ab62aa36da29f2e0b5c64aacde28016cc55f1163aa02561af"
+  },
+  "clean/items.json": {
+   "bytes": 72229,
+   "sha256": "8ce14e22eaca00433dfca48b4f588fbc817d5ee3c0e7a78836911bd3f7fb3af4"
+  },
+  "clean/key_abilities.json": {
+   "bytes": 86370,
+   "sha256": "5b7e1f3b9818dc6e10969c1e6ea74bfbf71fc4dba6a9b830184e2c6d818bbdf5"
+  },
+  "clean/keywords.json": {
+   "bytes": 43484,
+   "sha256": "b896ee1e0516e0e337fb46438066ee1eadda11d96647b457241a08de073631a3"
+  },
+  "clean/monster_abilities.json": {
+   "bytes": 71429,
+   "sha256": "67d8e4696cb02be635093a80a6e340d37917632d66870d95e52a5ffb6b6cb259"
+  },
+  "clean/monster_ability_lists.json": {
+   "bytes": 31109,
+   "sha256": "4a2ca88248578410dd9115602591c693cbf453152dd7ca02c2b27105af15517e"
+  },
+  "clean/monster_active_action_lists.json": {
+   "bytes": 30178,
+   "sha256": "6336c7558da5a2f7a159f648231d73a68953e58f7473b7291020dae85796fa20"
+  },
+  "clean/monster_active_actions.json": {
+   "bytes": 122106,
+   "sha256": "8d4139221d35e7d0b7e6211680842be55dbdb91c519a9c79d0378bbfd79a75ec"
+  },
+  "clean/monster_details.json": {
+   "bytes": 239038,
+   "sha256": "eba439ffcba4bcf133da7a5910fd292da8da88f2a52d33d9537c6a02b745dd34"
+  },
+  "clean/monsters.json": {
+   "bytes": 54361,
+   "sha256": "add0bc06ca7dca59ecc8a60aeb6289d7c3fecf1839a8ace4525d32c1a137629b"
+  },
+  "clean/patch_notes.json": {
+   "bytes": 5410,
+   "sha256": "540cd1b2484b736a17d18ba75bd966bafeeca05e242145f71ded7cfabb4e850c"
+  },
+  "clean/primary_race_details.json": {
+   "bytes": 16486,
+   "sha256": "ab8dfdf37b88f572c9a821431ec88cd5f5bfb4bb4635c2e8fc1c181bcd0e056e"
+  },
+  "clean/primary_races.json": {
+   "bytes": 11753,
+   "sha256": "068d1356530540de86b93bdb92a2db2943b045e08909ee93a9d5532e24dad2fb"
+  },
+  "clean/rulebook.json": {
+   "bytes": 265434,
+   "sha256": "b0e203fe9122d80d472036888cd8288fafa7e36966bb411de9d2eb1330a0da15"
+  },
+  "clean/settings_guide.json": {
+   "bytes": 74475,
+   "sha256": "095676872df97ea4c59323b0592ee99c29af1630781bea484d97ca776da3b1df"
+  },
+  "clean/true_abilities.json": {
+   "bytes": 917975,
+   "sha256": "93c2a8245af101d2761b8897b3f66f43c8f69ffdb9909b67840865678aa5b4bb"
+  },
+  "clean/versions.json": {
+   "bytes": 4243,
+   "sha256": "30ad008fd4af61bcfd674e007c647b8626c1afd32a8f0d4e6233b0bb003557c3"
+  },
+  "derived/ability_sources.json": {
+   "bytes": 285347,
+   "sha256": "73cec4b75ed7900b8286ae777e5cad0e340199c102d070d70b3f0a229eaeaa51"
+  },
+  "derived/class_progression.json": {
+   "bytes": 317790,
+   "sha256": "cca8df1bb488af741925443f0e037d42027621e00b908303076a798b6bfd743f"
+  },
+  "extras/items-mods.json": {
+   "bytes": 240404,
+   "sha256": "800b8178d1621fd67be9153bb807ca0d6d053cdf89f4ef2300edbe62d4c654bb"
+  },
+  "extras/mod-descriptions.json": {
+   "bytes": 70225,
+   "sha256": "8620fad6580049aab5e495b5a2a32e24462dbb209cd7b5f10dece515a052c217"
+  },
+  "raw/ancestries.json": {
+   "bytes": 95075,
+   "sha256": "3a6e1fc91567f7c95aa1045ff4766388c6039ef8077840b77d31ca0b03541c43"
+  },
+  "raw/ancestry_details.json": {
+   "bytes": 107102,
+   "sha256": "28d8a3350907b55673f4ba470dd56330eda9e0c6dcc876f57762ec8da4e5f0b1"
+  },
+  "raw/breakthroughs.json": {
+   "bytes": 45902,
+   "sha256": "4da63e4406252e20d9d45d301b21f7ddfe6449622aa76b9572f625aa97eb810b"
+  },
+  "raw/class_details.json": {
+   "bytes": 702120,
+   "sha256": "5d1cc9ed0d172b8f98e21c1940d95a394dfb799577d0d37ff52bdadedf271dc3"
+  },
+  "raw/classes.json": {
+   "bytes": 332283,
+   "sha256": "36f13b20c66057633302153d09affc7cc31c73bc7aafa58fc2c91ea61a6b6154"
+  },
+  "raw/item_details.json": {
+   "bytes": 352942,
+   "sha256": "f95cedc5f47ba0b48944eb0126efe2ee42276a6b3264a584dc29adeb0b84a991"
+  },
+  "raw/items.json": {
+   "bytes": 64740,
+   "sha256": "cba71f0f58fcd03fdc34a2e042ee705b6904bb53354e84f7644577d86d872753"
+  },
+  "raw/key_abilities.json": {
+   "bytes": 79053,
+   "sha256": "bad6a6601a5b4c4dce391647103c378fc5230c54237328eca2669d30907a1875"
+  },
+  "raw/keywords.json": {
+   "bytes": 26297,
+   "sha256": "10aeffb30afe8c4722f009dc4a3efa0592ed5c8f860b8a106262875bbe82e671"
+  },
+  "raw/monster_abilities.json": {
+   "bytes": 44154,
+   "sha256": "17791c4c493cda99262aeaa15b81e03775f1bdcdfc1ae9e4d3b3bec42c6c6c34"
+  },
+  "raw/monster_ability_lists.json": {
+   "bytes": 27368,
+   "sha256": "95c8c26623b9bfb756ea44eb6987ab2349b56a8c17615a70f071bc104721631d"
+  },
+  "raw/monster_active_action_lists.json": {
+   "bytes": 26569,
+   "sha256": "1e168897542dc68fe3904458e1313faf051ac2ff90c81274c87e95066b17f8d0"
+  },
+  "raw/monster_active_actions.json": {
+   "bytes": 76743,
+   "sha256": "5f6b90625606754b724680d22cbd73f3be1ca813e056a98514e7bc1366c9a88f"
+  },
+  "raw/monster_details.json": {
+   "bytes": 177041,
+   "sha256": "83b949de641b6ba37841caadf808feb1d77272dd57b749cd7cb0493dae6c4f1c"
+  },
+  "raw/monsters.json": {
+   "bytes": 37675,
+   "sha256": "9062712aec22463afea346b750d0d3e65b451dd7ade701381aca196aa1f04f64"
+  },
+  "raw/patch_notes.json": {
+   "bytes": 2940,
+   "sha256": "381e5b22e0a8a3f156babdb31869f08f0113a17d060bc91ad855ec03053c8f35"
+  },
+  "raw/primary_race_details.json": {
+   "bytes": 12467,
+   "sha256": "33f1ed75e50f309cf3f4da60370ea2a57ba5817ccfbd8645c977b776c61a8693"
+  },
+  "raw/primary_races.json": {
+   "bytes": 6952,
+   "sha256": "427e32e20d78b46e3244a12366187ddb4813e91134eaca14b77f1555c90cd398"
+  },
+  "raw/rulebook.json": {
+   "bytes": 141398,
+   "sha256": "16ac9bea99ed3b256a9be5ab16168c85cb7265c95169c89a330250a3dd9b3aeb"
+  },
+  "raw/settings_guide.json": {
+   "bytes": 37600,
+   "sha256": "656fc08134a8e1255a1ca8aeed468a350f359e94a44e111338a57a181e6e3ee6"
+  },
+  "raw/true_abilities.json": {
+   "bytes": 566070,
+   "sha256": "600be8e60e13cb45606bb39117b6cb94b769260519f0379c50939c2f0c50c102"
+  },
+  "raw/version_latest.json": {
+   "bytes": 92,
+   "sha256": "b9696e56832c1883b2bcbb767790f7dc5d07116c358c62dca680e04116c43985"
+  },
+  "raw/versions.json": {
+   "bytes": 3618,
+   "sha256": "ebb25e7e21fd48d5116403fc5f97f917767185297c373d6425cdd6e0ba028f8d"
+  },
+  "reference/RULES_0.13.3.html": {
+   "bytes": 198835,
+   "sha256": "70a19073a78486100127f5382f56b870756fa4604c35e8051c69745522c7b6ba"
+  }
+ },
+ "captureProvenance": {
+  "method": "Assembled from captured public responses with the existing data-pack transform. Assembly made no requests.",
+  "exactResponseFiles": 20,
+  "verifiedAssembledDetailRecords": 529,
+  "versionedFeedExactRechecks": 547,
+  "sourceFiles": {
+   "raw/version_latest.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/version/latest",
+    "capturedAtUtc": "2026-11-10T18:16:19.414Z",
+    "kind": "exact-response-body"
+   },
+   "raw/versions.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/version/list",
+    "capturedAtUtc": "2026-11-10T18:16:19.383Z",
+    "kind": "exact-response-body"
+   },
+   "raw/classes.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/classes",
+    "capturedAtUtc": "2026-11-10T18:16:19.898Z",
+    "kind": "exact-response-body"
+   },
+   "raw/key_abilities.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/key-abilities",
+    "capturedAtUtc": "2026-11-10T18:16:20.186Z",
+    "kind": "exact-response-body"
+   },
+   "raw/true_abilities.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/true-abilities",
+    "capturedAtUtc": "2026-11-10T18:16:20.631Z",
+    "kind": "exact-response-body"
+   },
+   "raw/items.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/items",
+    "capturedAtUtc": "2026-11-10T18:16:20.866Z",
+    "kind": "exact-response-body"
+   },
+   "raw/monsters.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/monsters",
+    "capturedAtUtc": "2026-11-10T18:16:21.162Z",
+    "kind": "exact-response-body"
+   },
+   "raw/monster_abilities.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/monsters-abilities",
+    "capturedAtUtc": "2026-11-10T18:16:21.402Z",
+    "kind": "exact-response-body"
+   },
+   "raw/monster_ability_lists.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/monsters-abilities-lists",
+    "capturedAtUtc": "2026-11-10T18:16:21.603Z",
+    "kind": "exact-response-body"
+   },
+   "raw/monster_active_actions.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/monsters-active-actions",
+    "capturedAtUtc": "2026-11-10T18:16:21.821Z",
+    "kind": "exact-response-body"
+   },
+   "raw/monster_active_action_lists.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/monsters-active-actions-lists",
+    "capturedAtUtc": "2026-11-10T18:16:22.047Z",
+    "kind": "exact-response-body"
+   },
+   "raw/primary_races.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/primary-races",
+    "capturedAtUtc": "2026-11-10T18:16:22.217Z",
+    "kind": "exact-response-body"
+   },
+   "raw/ancestries.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/ancestries",
+    "capturedAtUtc": "2026-11-10T18:16:22.402Z",
+    "kind": "exact-response-body"
+   },
+   "raw/breakthroughs.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/breakthroughs",
+    "capturedAtUtc": "2026-11-10T18:16:22.633Z",
+    "kind": "exact-response-body"
+   },
+   "raw/keywords.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/keywords",
+    "capturedAtUtc": "2026-11-10T18:16:22.770Z",
+    "kind": "exact-response-body"
+   },
+   "raw/rulebook.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/rulebook",
+    "capturedAtUtc": "2026-11-10T18:16:23.014Z",
+    "kind": "exact-response-body"
+   },
+   "raw/settings_guide.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/settings-guide",
+    "capturedAtUtc": "2026-11-10T18:16:23.194Z",
+    "kind": "exact-response-body"
+   },
+   "raw/patch_notes.json": {
+    "url": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/patch-notes",
+    "capturedAtUtc": "2026-11-10T18:16:23.452Z",
+    "kind": "exact-response-body"
+   },
+   "raw/class_details.json": {
+    "endpointPattern": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/class/{classId}",
+    "records": 188,
+    "kind": "assembled-response-list"
+   },
+   "raw/item_details.json": {
+    "endpointPattern": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/item/{itemId}",
+    "records": 208,
+    "kind": "assembled-response-list"
+   },
+   "raw/monster_details.json": {
+    "endpointPattern": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/monster/{monsterId}",
+    "records": 84,
+    "kind": "assembled-response-list"
+   },
+   "raw/primary_race_details.json": {
+    "endpointPattern": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/primary-race/{primaryRaceId}",
+    "records": 5,
+    "kind": "assembled-response-list"
+   },
+   "raw/ancestry_details.json": {
+    "endpointPattern": "https://clio-proxy.angelssword.com/api/ttrpg/0.13.3/ancestry/{ancestryId}",
+    "records": 44,
+    "kind": "assembled-response-list"
+   },
+   "extras/items-mods.json": {
+    "url": "https://clio.angelssword.com/characterbuilder/data/items-mods.json",
+    "capturedAtUtc": "2026-11-10T18:15:35.175053+00:00",
+    "kind": "exact-response-body"
+   },
+   "extras/mod-descriptions.json": {
+    "url": "https://clio.angelssword.com/characterbuilder/data/mod-descriptions.json",
+    "capturedAtUtc": "2026-11-10T18:15:35.122442+00:00",
+    "kind": "exact-response-body"
+   }
+  }
+ }
+}

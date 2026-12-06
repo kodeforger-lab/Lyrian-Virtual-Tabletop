@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "source": "Damage types named in official abilities, data pack 0.13.3",
+ "damageTypes": [
+  "Physical",
+  "Arcane",
+  "Fire",
+  "Frost",
+  "Lightning",
+  "Earth",
+  "Wind",
+  "Water",
+  "Holy",
+  "Light",
+  "Dark",
+  "Poison"
+ ]
+}

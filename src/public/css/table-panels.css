@@ -1,0 +1,137 @@
+/* table-panels.css (0.4.0, Open Map). Loaded after table.css. The map fills the screen under the header and every other part of the table
+   is a floating panel. Each person picks the panel frame (A-E), panel colour, trim colour and see-through in Table settings; those arrive
+   as the classes frame-A..E and the variables --pbg (r,g,b), --palpha and --trim on .tapp. */
+.tapp{--pbg:13,15,26;--palpha:.92;--trim:#dfb858}
+.tmain{display:block;position:relative;min-height:0}
+.stage{position:absolute;inset:0;display:block}
+.mapwrap{position:absolute;inset:0}
+
+/* ---------------------------------------------------------------- the panel frame (A Ring bar is the base) */
+.tapp .win{background:rgba(var(--pbg),var(--palpha));border:1px solid color-mix(in srgb,var(--trim) 30%,transparent);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5);overflow:visible;backdrop-filter:blur(2px)}
+.tapp .win>.wb{border-radius:0 0 12px 12px}
+.tapp .wh{min-height:34px;padding:0 6px 0 12px;gap:4px;background:rgba(10,11,20,.9);border-bottom:1px solid color-mix(in srgb,var(--trim) 25%,transparent);border-radius:12px 12px 0 0}
+.tapp .wh b{font-size:.8125rem;letter-spacing:.04em;color:var(--text-bright)}
+.tapp .wh .ib.xs{width:26px;height:26px;border-color:color-mix(in srgb,var(--trim) 50%,transparent);color:var(--trim)}
+.tapp .wh .ib.xs svg{width:14px;height:14px}
+.tapp .win.min .wh{border-radius:12px;border-bottom:0}
+.tapp .win.nw .wh b,.tapp .win.nw .wh .cl{display:none}
+.tapp .win.nw .wh{padding:0 4px;justify-content:center}
+.tapp .win.still .wh{cursor:default}
+.tapp .win.snapped{box-shadow:0 0 0 2px color-mix(in srgb,var(--trim) 70%,transparent),0 8px 24px rgba(0,0,0,.5)}
+.tapp .wb{padding:10px;gap:8px}
+.tapp .rz-se{border-right-color:color-mix(in srgb,var(--trim) 65%,transparent);border-bottom-color:color-mix(in srgb,var(--trim) 65%,transparent)}
+/* B Tab ear: the title sits on a tab above the panel */
+.frame-B .win{border-radius:0 10px 10px 10px;margin-top:30px}
+.frame-B .wh{position:absolute;left:-1px;top:-30px;height:30px;min-height:30px;max-width:calc(100% + 2px);background:rgba(20,22,36,.96);border:1px solid color-mix(in srgb,var(--trim) 35%,transparent);border-bottom:0;border-radius:8px 8px 0 0}
+.frame-B .wh .grow{flex:0 0 6px}
+.frame-B .win.min{margin-top:30px;min-height:6px}
+/* C Ghost: no border; the title bar fades in on hover or focus */
+.frame-C .win{border-color:transparent;box-shadow:none}
+.frame-C .win:hover,.frame-C .win:focus-within{border-color:color-mix(in srgb,var(--trim) 45%,transparent)}
+.frame-C .wh{opacity:.35;transition:opacity .15s;background:rgba(10,11,20,.95);border-bottom:0}
+.frame-C .win:hover .wh,.frame-C .win:focus-within .wh,.frame-C .win.min .wh{opacity:1}
+/* D Engraved: cut corners and a double rule under the title */
+.frame-D .win{border:0;border-radius:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--trim) 55%,transparent)}
+.frame-D .wh{background:transparent;border-bottom:3px double color-mix(in srgb,var(--trim) 60%,transparent);margin:0 6px;border-radius:0}
+.frame-D .wh b{text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;color:var(--trim)}
+.frame-D .win>.wb{border-radius:0}
+/* E Gold plate: a solid trim-coloured title plate with dark lettering */
+.frame-E .win{border-radius:4px}
+.frame-E .wh{background:var(--trim);border-radius:3px 3px 0 0;border-bottom:0}
+.frame-E .wh b{color:#14100a}
+.frame-E .wh .ib.xs{background:transparent;color:#14100a;border-color:rgba(20,16,10,.55)}
+
+/* ---------------------------------------------------------------- what used to be columns, now inside panels */
+.p-tools .wb{padding:6px;overflow:auto}
+.p-tools .rail{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:0;background:none;border:0;overflow:visible}
+.p-tools .rail hr{width:100%;height:0;border:0;border-top:1px solid color-mix(in srgb,var(--trim) 25%,transparent);margin:2px 0}
+.p-tools .rail .ib{width:42px;height:42px}
+.p-chat .wb,.p-order .wb{padding:0;gap:0}
+.p-chat .chat{grid-column:auto;justify-self:auto;box-shadow:none;z-index:auto;width:auto!important;height:100%;border:0;background:none;display:flex;flex-direction:column;min-height:0}
+.p-order .ribbon{background:none;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.p-order .ribbon .rb-list{flex-wrap:wrap}
+.p-order .wb>*:not(.ribbon){padding:10px}
+.p-quick .strip{max-height:none;background:none;border:0;padding:0}
+.p-quick .bars{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.p-party .party,.p-scenes .scenes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.p-zoom .maphud{position:static;max-width:none;justify-content:flex-start}
+.p-zoom .wb{padding:6px}
+
+/* ---------------------------------------------------------------- Units, books, dice menu, settings menu */
+.units{display:flex;flex-direction:column;gap:8px}
+.unit,.ugroup{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.18)}
+.ugroup>.unit{background:none}
+.unit.hid{opacity:.75;border-style:dashed}
+.urow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.uf{width:6.5em;min-height:32px;background:var(--surface-0);color:var(--text);border:1px solid var(--line-strong);border-radius:6px;padding:0 6px}
+.book{display:flex;flex-direction:column;gap:8px;min-height:0;height:100%}
+.book .row input{flex:1;min-width:0;min-height:36px}
+.blist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0}
+.blist li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:3px 0;border-bottom:1px solid var(--line);font-size:.875rem}
+.blist li.lv2{padding-left:12px}.blist li.lv3{padding-left:24px;font-size:.8125rem}
+.blist a{color:var(--text)}.blist a:hover{color:var(--accent)}
+.jform{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}
+.jform textarea{flex:1;min-height:140px;resize:none;background:var(--surface-0);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;padding:8px;font:inherit;line-height:1.45}
+.jtext{white-space:pre-wrap;font:inherit;margin:4px 0}
+.tapp .wb>*,.tsettings>*,.book>*:not(.blist):not(.jform){flex-shrink:0}   /* a panel scrolls; its parts (tabs above all) never squash to a line */
+.tapp .seg{align-self:flex-start}
+.dicemenu,.tsettings{position:absolute;z-index:80;background:rgba(var(--pbg),.97);border:1px solid color-mix(in srgb,var(--trim) 40%,transparent);border-radius:12px;box-shadow:var(--shadow-3);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:calc(100% - 20px);overflow:auto}
+.dicemenu{left:50%;top:12px;transform:translateX(-50%);width:min(420px,calc(100% - 20px))}
+.tsettings{right:10px;top:10px;width:min(420px,calc(100% - 20px))}
+.dicemenu .hd,.tsettings .hd{font-family:var(--font-display);color:var(--text-bright)}
+.lbl{font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.dgrid{display:grid;grid-template-columns:24px repeat(6,1fr);gap:4px;align-items:center}
+.dgrid .dh{font-size:.75rem;color:var(--text-muted);text-align:center}
+.dc{min-height:34px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-0);color:var(--text);font-size:.75rem;cursor:pointer;padding:0}
+.dc.in{background:color-mix(in srgb,var(--trim) 18%,var(--surface-0))}
+.dc.on{background:var(--trim);border-color:var(--trim);color:#14100a;font-weight:700}
+.dquick{display:grid;grid-template-columns:repeat(3,3.4em minmax(4.6em,1fr)) auto;gap:4px;align-items:center}
+.dquick input,.dquick select,.droll input{min-height:34px;min-width:0;background:var(--surface-0);color:var(--text);border:1px solid var(--line-strong);border-radius:6px;padding:0 6px}
+.droll{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.droll #d-f{flex:1 1 60%;font-family:var(--font-mono,monospace)}
+.droll #d-l{flex:1 1 100%}
+.tset{display:flex;flex-direction:column;gap:8px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+.tset .opt .sub{display:block;font-size:.75rem}
+.frames{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.fr{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--text);cursor:pointer;font-size:.75rem}
+.fr.on{border-color:var(--trim);color:var(--trim)}
+.fprev{display:block;width:100%;height:34px;position:relative}
+.fprev .win{position:absolute;inset:4px 4px 0;display:block;min-width:0}.fprev .wh{min-height:8px;height:8px;padding:0;position:static}
+.frame-B.fprev .win{margin-top:8px}.frame-B.fprev .wh{position:absolute;top:-8px;left:-1px;width:55%;height:8px;min-height:8px}
+.sw{width:30px;height:30px;border-radius:50%;border:2px solid var(--line-strong);cursor:pointer;padding:0}
+.sw.on{outline:2px solid var(--trim);outline-offset:2px}
+.tset .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tset input[type=color]{width:34px;height:30px;padding:0;border:1px solid var(--line-strong);border-radius:6px;background:none;margin-left:6px;vertical-align:middle}
+.tprev{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:8px}
+.tprev .tp{display:flex;align-items:center;gap:6px;font-size:.75rem}
+.tprev .pbars{display:grid;grid-template-columns:repeat(2,70px);gap:4px}.tprev .meter{height:16px}.tprev .mval{font-size:.625rem}
+
+/* ---------------------------------------------------------------- colour-blind modes and shapes (Okabe-Ito based) */
+.tapp.cb-rg{--ring-player:#56b4e9;--ring-npc:#e69f00;--hp:#d55e00;--mana:#56b4e9;--rp:#cc79a7;--ap:#f0e442}
+.tapp.cb-by{--ring-player:#2ec4c4;--ring-npc:#e8384f;--hp:#e8384f;--mana:#3d7bd9;--rp:#ff9f1c;--ap:#9bd14b}
+.tapp.cb-rg .rbar[data-key="bar-ap"] .mval,.tapp.cb-by .rbar[data-key="bar-ap"] .mval{color:#14100a;text-shadow:none}
+.tapp.shapes .tok.npc{border-style:dashed}
+.tapp.shapes .rbar[data-key="bar-mana"] .meter i{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.45) 0 2px,transparent 2px 6px)}
+.tapp.shapes .rbar[data-key="bar-rp"] .meter i{background-image:radial-gradient(rgba(0,0,0,.5) 1px,transparent 1.5px);background-size:5px 5px}
+.tapp.shapes .rbar[data-key="bar-ap"] .meter i{background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 6px)}
+
+/* ---------------------------------------------------------------- phones and short screens: Tools on top, the quick bar at the bottom,
+   every other panel a bottom sheet (one at a time) */
+@media (max-width:820px),(max-height:520px){
+  .tapp .win.p-tools{position:fixed!important;left:0!important;right:0!important;top:var(--table-top-h)!important;bottom:auto!important;height:auto!important;max-height:none;border-radius:0;z-index:45}
+  .p-tools .wh{display:none}
+  .p-tools .rail{flex-wrap:nowrap;overflow-x:auto}
+  .p-tools .rail hr{display:none}
+  .p-tools .rail [data-g]{order:0}
+  .dquick{grid-template-columns:repeat(3,2.8em minmax(3.4em,1fr)) auto}
+  .tapp .win.p-quick{z-index:44}
+  .frame-B .win{margin-top:0}.frame-B .wh{position:static}
+  .dicemenu,.tsettings{position:fixed;left:0;right:0;top:auto;bottom:0;transform:none;width:auto;max-height:80vh;border-radius:12px 12px 0 0}
+}
+/* Tools grows with its buttons (only its width is set by hand); the quick bar keeps its four bars on one row */
+@media (min-width:821px) and (min-height:521px){.tapp .win.p-tools:not(.min){height:auto!important;max-height:calc(100% - 24px)}}
+.tapp .p-quick .strip{gap:8px 12px}
+.tapp .p-quick .strip .who{flex:1 1 100%;flex-direction:row;align-items:baseline;gap:8px;max-width:none}
+.tapp .p-quick .bars{flex:1 1 100%;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.tapp .p-quick .moves{flex:1 1 100%}
