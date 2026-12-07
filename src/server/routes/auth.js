@@ -185,17 +185,48 @@ export function register(app) {
   // A provider's name is made to fit the site's rules for names; if nothing usable is left, the account starts as "Adventurer".
   const cleanName = (s) => { const n = String(s || '').normalize('NFKC').replace(/[^\p{L}\p{N} _.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 34); return n.length >= 2 && !nameProblem(n) ? n : 'Adventurer'; };
 
-  r.get('/api/auth/oauth/:provider/start', { auth: 'guest' }, (ctx) => {
-    const p = provider(ctx); signinLimit(ctx);
+  // The request sent to the provider. linkFor: the account that asked to link (v0.5.22); it travels in the HttpOnly cookie with the state,
+  // so the reply can only be used by the browser that asked, for the account that asked.
+  const outbound = (ctx, p, linkFor = '') => {
     const state = token(24), verifier = token(48);
     const q = new URLSearchParams({ response_type: 'code', client_id: p.id, redirect_uri: callbackUrl(ctx), scope: p.scope, state, code_challenge: crypto.createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256' });
-    go(ctx, `${p.authUrl}?${q}`, [oauthCookie(`${ctx.params.provider}.${state}.${verifier}`, 600)]);
+    return { url: `${p.authUrl}?${q}`, cookie: oauthCookie(`${ctx.params.provider}.${state}.${verifier}.${linkFor}`, 600) };
+  };
+  r.get('/api/auth/oauth/:provider/start', { auth: 'guest' }, (ctx) => {
+    const p = provider(ctx); signinLimit(ctx);
+    const out = outbound(ctx, p); go(ctx, out.url, [out.cookie]);
   });
+
+  // ---- linking (v0.5.22): add Google or Discord to the account you are signed in to, or take it off again ----
+  const realIdentities = (userId) => db.all('SELECT provider FROM identities WHERE user_id = ? AND simulated = 0', userId).map((x) => x.provider);
+  // A change made by the signed-in person (so it carries the security token), answered with the address to go to.
+  r.post('/api/account/link/:provider', { auth: 'user' }, (ctx) => {
+    const p = provider(ctx); app.rateLimit(ctx, `link:${ctx.user.id}`, 20, 60 * 60 * 1000, { force: true });
+    if (ctx.testSeat) throw E.forbidden('A test seat cannot link a sign-in.', 'forbidden');
+    if (realIdentities(ctx.user.id).includes(ctx.params.provider)) throw E.conflict('That is already linked to this account. Unlink it first to link a different one.', 'already_linked');
+    const out = outbound(ctx, p, ctx.user.id); ctx.res.setHeader('Set-Cookie', out.cookie);
+    return { url: out.url };
+  });
+  // Unlinking never removes the last way in: the account must keep a password or another linked sign-in.
+  r.del('/api/account/link/:provider', { auth: 'user' }, (ctx) => db.tx(() => {
+    if (!Object.hasOwn(app.config.oauth, ctx.params.provider)) throw E.notFound('Unknown sign-in provider.');
+    const mine = realIdentities(ctx.user.id);
+    if (!mine.includes(ctx.params.provider)) throw new ApiError(404, 'not_linked', 'That is not linked to this account.');
+    const hasPw = !!db.get('SELECT 1 AS x FROM credentials WHERE user_id = ?', ctx.user.id);
+    if (!hasPw && mine.length < 2) throw E.conflict('That is the only way you sign in. Add a password first, then unlink it.', 'last_sign_in');
+    db.run('DELETE FROM identities WHERE user_id = ? AND provider = ? AND simulated = 0', ctx.user.id, ctx.params.provider);
+    notify(app, ctx.user.id, 'site', `${ctx.params.provider === 'google' ? 'Google' : 'Discord'} was unlinked from your account.`, { href: '#/account' });
+    return { user: meOut(app, ctx.user, ctx.sess.csrf) };
+  }));
 
   r.get('/api/auth/oauth/:provider/callback', { auth: 'guest' }, async (ctx) => {
     const p = provider(ctx); signinLimit(ctx);
-    const failed = (why) => { app.log(`Sign-in with ${ctx.params.provider} did not finish: ${why}`); go(ctx, '/#/signin?problem=provider', [oauthCookie('', 0)]); };
-    const [who, state, verifier] = String((ctx.req.headers.cookie || '').split(/;\s*/).map((c) => c.split('=')).find(([k]) => k === OAUTH_COOKIE)?.[1] || '').split('.');
+    let linkFor = '';
+    const failed = (why, tag = 'problem') => { app.log(`Sign-in with ${ctx.params.provider} did not finish: ${why}`); go(ctx, linkFor ? `/#/account?link=${tag}` : '/#/signin?problem=provider', [oauthCookie('', 0)]); };
+    const [who, state, verifier, linkId = ''] = String((ctx.req.headers.cookie || '').split(/;\s*/).map((c) => c.split('=')).find(([k]) => k === OAUTH_COOKIE)?.[1] || '').split('.');
+    linkFor = linkId;
+    // A link reply counts only for the account that asked, still signed in, in the same browser.
+    if (linkFor && (!ctx.user || ctx.user.id !== linkFor)) return failed('the account that asked to link is not the one signed in');
     if (who !== ctx.params.provider || !state || !verifier || typeof ctx.query.state !== 'string' || !safeEq(ctx.query.state, state)) return failed('the reply did not match the request that was sent');
     if (typeof ctx.query.code !== 'string' || !ctx.query.code || ctx.query.code.length > 2000) return failed(ctx.query.error ? 'the provider reported a refusal' : 'no code came back');
     let subject, name;
@@ -207,6 +238,19 @@ export function register(app) {
       subject = String((me && (me.sub ?? me.id)) ?? ''); name = me && (me.name || me.global_name || me.username);
     } catch (e) { return failed(`could not reach the provider (${e.message})`); }
     if (!/^[\w.:@-]{1,128}$/.test(subject)) return failed('the provider sent no usable account id');
+    if (linkFor) {
+      // Linking never merges two site accounts: an outside account that already signs in to another account is refused.
+      const tag = db.tx(() => {
+        const owner = db.get('SELECT user_id FROM identities WHERE provider = ? AND subject = ?', ctx.params.provider, subject);
+        if (owner) return owner.user_id === linkFor ? 'done' : 'taken';
+        if (realIdentities(linkFor).includes(ctx.params.provider)) return 'already';
+        db.run('INSERT INTO identities (id, user_id, provider, subject, simulated, created_at) VALUES (?,?,?,?,0,?)', newId('idn'), linkFor, ctx.params.provider, subject, app.clock.now());
+        notify(app, linkFor, 'site', `${ctx.params.provider === 'google' ? 'Google' : 'Discord'} was linked to your account. You can sign in with it now.`, { href: '#/account' });
+        return 'done';
+      });
+      if (tag !== 'done') return failed(tag === 'taken' ? 'that outside account already signs in to another account here' : 'this account already has one linked', tag);
+      return go(ctx, '/#/account?link=done', [oauthCookie('', 0)]);
+    }
     const user = findOrCreateUser(app, { displayName: cleanName(name), provider: ctx.params.provider, subject, simulated: false });
     if (user.deleted) return failed('that account was deleted');
     const s = createSession(app, user.id);

@@ -16,6 +16,14 @@ function download(name, text, type = 'application/json') {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+// v0.5.22: what came back from linking Google or Discord
+const LINK_NOTE = {
+  done: 'Linked. You can sign in to this account with it now.',
+  taken: 'That Google or Discord account already signs in to a different account here, so it was not linked. Two accounts cannot be joined.',
+  already: 'This account already has one linked. Unlink it first to link a different one.',
+  problem: 'Linking did not finish. Try it again.',
+};
+
 export default function account(ctx) {
   let acct = null, social = null, socialNote = '', meNow = null, restr = null, appealText = '';
   // A message is written straight into its form, never by redrawing the page: a redraw would empty what the person has typed.
@@ -41,7 +49,11 @@ export default function account(ctx) {
             <div role="alert" aria-live="assertive" class="sub" style="color:var(--danger)" data-testid="admin-note"></div>
             <div class="row"><button type="submit" class="pill gold" data-testid="admin-claim">Make this account the Admin</button></div></form></div>` }] : []),
         { id: 'account:signin', span: 6, html: html`<div class="card"><h2>Sign-in</h2><div class="sub">Signed in as <b>${u.displayName}</b>${u.email ? html` (${u.email})` : ''}</div>
-          ${['google', 'discord'].filter((p) => prov[p]).map((p) => html`<div class="row"><span class="grow">${p === 'google' ? 'Google' : 'Discord'}</span><span class="chip g">You sign in with this</span></div>`)}
+          ${LINK_NOTE[ctx.route.query.link] ? html`<div class="note" role="status" data-testid="link-note">${LINK_NOTE[ctx.route.query.link]}</div>` : ''}
+          ${['google', 'discord'].map((p) => { const name = p === 'google' ? 'Google' : 'Discord', on = ((state.get('session') || {}).signIn || {})[p];
+            return html`<div class="row" data-testid="link-row-${p}"><span class="grow">${name}</span>${prov[p] ? html`<span class="chip g">Linked</span><button type="button" class="pill sm" data-act="unlink" data-p="${p}" data-testid="unlink-${p}">Unlink ${name}</button>`
+              : on ? html`<button type="button" class="pill sm" data-act="link" data-p="${p}" data-testid="link-${p}">Link ${name}</button>` : html`<span class="sub">Not set up on this site</span>`}</div>`; })}
+          <div class="sub">Linking lets you sign in to this same account with Google or Discord as well.</div>
           <form data-form="password" class="f" data-testid="form-password" novalidate><h3>${u.nameSignIn ? 'Change your password' : 'Add a password'}</h3>
             ${u.nameSignIn ? html`<label class="f" for="ac-cur">Current password<input id="ac-cur" type="password" name="current" required maxlength="128" autocomplete="current-password" data-testid="pw-current"></label>` : html`<div class="sub">With a password you can also sign in with your name.</div>`}
             <label class="f" for="ac-new">New password (at least 10 characters)<input id="ac-new" type="password" name="next" required minlength="10" maxlength="128" autocomplete="new-password" data-testid="pw-next"></label>
@@ -98,6 +110,10 @@ export default function account(ctx) {
         theme(el) { applyTheme(el.dataset.v); ctx.update(); },
         tsize(el) { applyTextSize(el.dataset.v); ctx.update(); },
         sound(el) { setSound(el.dataset.v === 'true'); ctx.update(); },
+        async link(el) { try { const r = await api.linkStart(el.dataset.p); location.assign(r.url); } catch (e) { toast(e.message, 'error'); } },
+        async unlink(el) { const name = el.dataset.p === 'google' ? 'Google' : 'Discord';
+          if (!await confirmDialog({ title: `Unlink ${name}?`, text: `You will no longer be able to sign in to this account with ${name}. You can link it again later.`, yes: `Unlink ${name}`, no: 'Keep it linked' })) return;
+          try { await api.unlink(el.dataset.p); navigate('/account'); await afterAuth(`${name} is unlinked.`); } catch (e) { toast(e.message, 'error'); } },
         async signoutothers() { if (await confirmDialog({ title: 'Sign out other devices?', text: 'You stay signed in here. Other browsers will need to sign in again.', yes: 'Sign out other devices', no: 'Cancel' })) { try { await api.signOutOthers(); toast('Signed out on every other device.'); } catch (e) { toast(e.message, 'error'); } } },
         async export() { try { const d = await api.exportAccount(); download('lyrianvtt-export.json', JSON.stringify(d, null, 2)); toast('Export downloaded.'); } catch (e) { toast(e.message, 'error'); } },
         async clear() { if (await confirmDialog({ title: 'Clear stored data?', text: 'This removes your characters, campaigns and journals from the site. Export them first if you want to keep them.', yes: 'Clear my stored data', no: 'Keep everything' })) { try { await api.clearAccount(); toast('Stored data cleared.'); ctx.reload(); } catch (e) { toast(e.message, 'error'); } } },
