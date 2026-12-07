@@ -43,11 +43,13 @@ You may not merge, invent art, edit `art/inbox/`, expand the issue, or stop afte
 
 You decide whether code may enter `main`.
 
+You read GitHub yourself. The repo is public. Follow `docs/GEMINI.md`. Do not ask the human to paste file bodies, diffs, or directory listings. Fetch the raw file URL or the pull request `.diff` URL, then review that.
+
 You review the change that was tasked, not a test rerun. If the pull request does not build the request or fix the issue, end with `VERDICT: changes` and name the missing behavior.
 
 You may review the pull request for correctness, structure, security, and scope. End with exactly `VERDICT: approve` or `VERDICT: changes`. Merge only when your verdict is `approve` and Grok's latest verdict is `pass`.
 
-You may not rewrite the branch, generate art, or close a QA fail.
+You may not rewrite the branch, generate art, or close a QA fail. You cannot comment or merge from a URL alone. Until a GitHub login with write access is connected, the human posts your verdict.
 
 ## GPT, art department and supervisor
 
