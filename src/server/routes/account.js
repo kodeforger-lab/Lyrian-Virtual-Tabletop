@@ -86,7 +86,7 @@ export function register(app) {
     if (!u.staff) db.run('DELETE FROM assets WHERE owner_id = ?', id);
     if (u.staff && !quiet) audit(app, u, 'Deleted an account', u.displayName);
     db.run("UPDATE users SET deleted_at = ?, display_name = 'Deleted user', name_key = ?, email = NULL, staff_level = NULL, staff_since = NULL, restricted = 0, trusted_gm = 0, prefs = '{}', onboarding = '{}' WHERE id = ?", now, `deleted:${id}`, id);
-    db.run('DELETE FROM credentials WHERE user_id = ?', id);
+    db.run('DELETE FROM credentials WHERE user_id = ?', id); db.run('DELETE FROM recovery_codes WHERE user_id = ?', id); db.run('DELETE FROM reset_codes WHERE user_id = ?', id);
   }
   app.eraseAccount = eraseAccount;
 

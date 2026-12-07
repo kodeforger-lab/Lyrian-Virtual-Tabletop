@@ -809,3 +809,5 @@ dl.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:1279px){.wm-search{left:14px;transform:none;top:var(--wm-head-h,150px);width:min(360px,calc(100% - 100px))}.wm-full.with-info .wm-search{left:calc(var(--wm-infow) + 28px)}}
 @media (max-width:899px){.wm-search,.wm-full.with-info .wm-search{left:8px;right:70px;width:auto}.wm-card{left:8px;right:8px;width:auto;top:auto;bottom:86px;max-height:52%}.wm-bar{max-width:calc(100% - 16px)}.wm-full.has-bar.with-info .wm-infop{bottom:74px}.wm-full.has-bar.with-info .wm-scroll{bottom:calc(50% + 82px)}}
 @media (max-width:760px){.wm-sheet,.wm-placing{bottom:86px}.wm-chips{display:none}.wm-layersbtn{display:inline-flex}.wm-barnote{display:none}}
+/* v0.5.21 the recovery code, shown once */
+.recovery-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.25rem;letter-spacing:.06em;padding:12px 14px;border:1px dashed var(--accent);border-radius:10px;text-align:center;user-select:all;overflow-wrap:anywhere}

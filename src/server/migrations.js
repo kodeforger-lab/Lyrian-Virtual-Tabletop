@@ -656,4 +656,13 @@ CREATE TABLE IF NOT EXISTS world_settings (key TEXT PRIMARY KEY, value TEXT NOT 
       db.exec(`CREATE TABLE IF NOT EXISTS credentials (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, hash TEXT NOT NULL, updated_at INTEGER NOT NULL);`);
     },
   },
+  {
+    id: 27,
+    name: 'password reset without email (v0.5.21): one recovery code per account, and one-time reset codes made by an Admin or by whoever runs the server. Only hashes are stored',
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS recovery_codes (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, hash TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS reset_codes (id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, hash TEXT NOT NULL, made_by TEXT NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_reset_codes_user ON reset_codes(user_id);`);
+    },
+  },
 ];

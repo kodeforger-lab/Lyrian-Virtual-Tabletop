@@ -68,7 +68,7 @@ export function meOut(app, user, csrf) {
   const op = app.config.testMode && app.config.devAuth ? app.config.testOperator : null;
   const devTools = !!(op && app.db.get('SELECT 1 AS x FROM identities WHERE user_id = ? AND provider = ? AND subject = ?', user.id, op.provider, op.subject));
   return {
-    devTools, nameSignIn, adminSetup: !!(app.refreshAdminSetup && app.refreshAdminSetup()),
+    devTools, nameSignIn, recoveryCode: !!app.db.get('SELECT 1 AS x FROM recovery_codes WHERE user_id = ?', user.id), adminSetup: !!(app.refreshAdminSetup && app.refreshAdminSetup()),
     id: user.id, displayName: user.displayName, email: user.email, staff: user.staff, caps: caps(app, user), csrf,
     restricted: user.restricted, trustedGm: user.trustedGm, providers, createdAt: user.createdAt, prefs: user.prefs, onboarding: user.onboarding,
   };
