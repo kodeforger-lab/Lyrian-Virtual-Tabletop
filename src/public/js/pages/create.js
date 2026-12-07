@@ -1,10 +1,10 @@
 // create.js: the character builder. Seven steps in the same order as the official builder: Race, Stats, Breakthroughs, Classes,
 // Skills, Equipment, Review. All rules come from rules/build.js, which the server re-runs before it saves anything.
-import { html, toast, confirmDialog, dialog, debounce, uid } from '../ui.js';
+import { html, toast, confirmDialog, dialog, uid } from '../ui.js';
 import { api, ApiError } from '../api.js';
 import { pageTitle } from '../components.js';
 import { navigate } from '../router.js';
-import { signedIn } from '../state.js';
+import { signedIn, user } from '../state.js';
 import { LS } from '../config.js';
 import { snd } from '../sound.js';
 import * as R from '../rules/build.js';
@@ -13,8 +13,7 @@ import { guideLine, GUIDE } from '../builder/guide.js';
 
 import { icon, named } from '../symbols.js';
 import { emptyOfficial, loadOfficial, ensureClass } from '../builder/official.js';
-const DRAFT_KEY = 'builder.draft';
-const POS_KEY = 'builder.pos';
+const GUEST_DRAFT = 'builder.saved-draft:guest';
 
 export default function create(ctx) {
   const S = {
@@ -25,13 +24,37 @@ export default function create(ctx) {
 
   // ------------------------------------------------------------ bookkeeping
   const recheck = () => { S.errors = R.validate(S.b, S.D, { final: true }); };
-  const savePos = () => LS.set(POS_KEY, JSON.stringify({ step: S.step, maxStep: S.maxStep, rs: S.rs, ss: S.ss }));
-  const saveDraft = debounce(async () => {
-    try { LS.set(DRAFT_KEY, JSON.stringify(S.b)); } catch { /* storage blocked */ }
-    if (S.signedIn) { try { await api.put('/api/builder/draft', { build: S.b }); S.saved = 'Draft saved to your account'; } catch { S.saved = 'Draft saved on this device only'; } } else S.saved = 'Draft saved on this device';
-  }, 900);
-  const touch = (render = true) => { S.hint = ''; recheck(); savePos(); saveDraft(); if (render) ctx.update(); };
-  const reset = () => { S.b = R.emptyBuild(); S.step = 0; S.maxStep = 0; S.rs = 'game'; S.ss = 'main'; S.selTok = null; S.srcIdx = 0; S.portrait = null; LS.del(DRAFT_KEY); LS.del(POS_KEY); if (S.signedIn) api.del('/api/builder/draft').catch(() => {}); recheck(); };
+  // Working choices are deliberately volatile. Only the Save Draft button writes them.
+  let owner, held = null, lookupFailed = false, opened = false, editingSaved = false;
+  const changed = () => { S.saved = 'Unsaved changes. Save Draft to keep them.'; };
+  const touch = (render = true) => { S.hint = ''; recheck(); changed(); if (render) ctx.update(); };
+  const reset = () => {
+    editingSaved = false;
+    S.b = R.emptyBuild(); S.step = 0; S.maxStep = 0; S.rs = 'game'; S.ss = 'main'; S.selTok = null; S.srcIdx = 0; S.portrait = null; S.saved = '';
+    recheck(); ctx.update();
+  };
+  async function saveDraft() {
+    if (!S.b.game || S.busy || user()?.id !== owner) return;
+    S.busy = true; ctx.update();
+    try {
+      if (owner && lookupFailed) {
+        held = (await api.get('/api/builder/draft')).draft;
+        lookupFailed = false;
+      }
+      if (held && !editingSaved && !(await confirmDialog({ title: 'Replace saved draft?', text: 'Saving this new draft will replace your previous saved draft.', yes: 'Replace draft', no: 'Keep existing draft', danger: true }))) return;
+      const snapshot = JSON.parse(JSON.stringify(S.b));
+      if (owner) await api.put('/api/builder/draft', { build: snapshot });
+      else {
+        const json = JSON.stringify(snapshot);
+        LS.set(GUEST_DRAFT, json);
+        if (LS.get(GUEST_DRAFT) !== json) throw new Error('Draft storage is unavailable.');
+      }
+      held = snapshot; editingSaved = true;
+      // A slower request must not mark changes made during that request as saved.
+      if (JSON.stringify(S.b) === JSON.stringify(snapshot)) S.saved = owner ? 'Draft saved to your account' : 'Draft saved on this browser';
+    } catch { toast('Draft wasn’t saved. Keep this page open and try again.', 'error'); }
+    finally { S.busy = false; ctx.update(); }
+  }
 
   // ------------------------------------------------------------ navigation
   const raceDef = () => R.raceDef(S.b, S.D);
@@ -66,13 +89,13 @@ export default function create(ctx) {
     S.step = Math.max(0, Math.min(R.STEPS.length - 1, i)); S.maxStep = Math.max(S.maxStep, S.step); S.hint = ''; S.selTok = null;
     if (S.step === 0) S.rs = raceLast();
     if (S.step === 1 && S.ss !== 'summary') S.ss = 'main';
-    savePos(); ctx.update(); window.scrollTo({ top: 0 });
+    ctx.update(); window.scrollTo({ top: 0 });
   };
   const advance = () => {
     snd.select();
     const id = R.STEPS[S.step].id;
-    if (id === 'race') { const n = raceNext(); if (n) { S.rs = n; S.hint = ''; savePos(); ctx.update(); } else goStep(1); return; }
-    if (id === 'stats') { if (S.ss === 'main') { S.ss = 'sub'; S.selTok = null; } else if (S.ss === 'sub') { S.ss = 'summary'; } else { goStep(2); return; } savePos(); ctx.update(); return; }
+    if (id === 'race') { const n = raceNext(); if (n) { S.rs = n; S.hint = ''; ctx.update(); } else goStep(1); return; }
+    if (id === 'stats') { if (S.ss === 'main') { S.ss = 'sub'; S.selTok = null; } else if (S.ss === 'sub') { S.ss = 'summary'; } else { goStep(2); return; } ctx.update(); return; }
     goStep(S.step + 1);
   };
   async function next() {
@@ -93,9 +116,9 @@ export default function create(ctx) {
     if (id === 'race') {
       if (S.rs === 'game') return;
       if (S.rs === 'race') S.rs = 'game'; else S.rs = raceDef() && raceDef().special && S.rs !== 'hybrid' ? 'hybrid' : 'race';
-      savePos(); ctx.update(); return;
+      ctx.update(); return;
     }
-    if (id === 'stats') { if (S.ss === 'summary') S.ss = 'sub'; else if (S.ss === 'sub') S.ss = 'main'; else { goStep(0); return; } S.selTok = null; savePos(); ctx.update(); return; }
+    if (id === 'stats') { if (S.ss === 'summary') S.ss = 'sub'; else if (S.ss === 'sub') S.ss = 'main'; else { goStep(0); return; } S.selTok = null; ctx.update(); return; }
     if (id === 'bt') S.ss = 'summary';
     goStep(S.step - 1);
   };
@@ -167,10 +190,10 @@ export default function create(ctx) {
     recheck();
     if (S.errors.length) { snd.error(); toast(S.errors[0].msg, 'error'); return; }
     if (!S.signedIn) { toast('Sign in to keep this character in your account, or download the .aschar file.', 'error'); return; }
+    if (S.busy || user()?.id !== owner) return;
     S.busy = true; ctx.update();
     try {
-      const r = await api.post('/api/characters/build', { build: S.b });
-      LS.del(DRAFT_KEY); LS.del(POS_KEY); snd.confirm(); toast('Character created. This is its full sheet.'); navigate('/sheet/' + encodeURIComponent(r.character.id));
+      const r = await api.post('/api/characters/build', { build: S.b, keepDraft: !editingSaved }); snd.confirm(); toast('Character created. This is its full sheet.'); navigate('/sheet/' + encodeURIComponent(r.character.id));
     } catch (e) { S.busy = false; snd.error(); toast(e instanceof ApiError ? e.message : 'Could not create the character.', 'error'); ctx.update(); }
   }
   function download() {
@@ -199,13 +222,18 @@ export default function create(ctx) {
     async load() {
       S.signedIn = signedIn();
       try { S.D = (await api.get('/api/reference/builder')).data; } catch (e) { if (e.notFound) throw new ApiError({ message: 'The character builder data could not be loaded. Try again in a moment, or import a character from the official builder on the Characters page.' }); throw e; }
-      let draft = null;
-      if (S.signedIn) { try { draft = (await api.get('/api/builder/draft')).draft; } catch { /* no server draft */ } }
-      if (!draft) { try { const raw = LS.get(DRAFT_KEY); draft = raw ? JSON.parse(raw) : null; } catch { draft = null; } }
-      if (draft) {
-        S.b = R.cleanBuild(draft, S.D);
-        try { const p = JSON.parse(LS.get(POS_KEY) || 'null'); if (p && S.b.game) { S.step = Math.min(6, +p.step || 0); S.maxStep = Math.min(6, Math.max(S.step, +p.maxStep || 0)); S.rs = ['game', 'race', 'ancestry', 'house', 'human', 'hybrid'].includes(p.rs) ? p.rs : 'race'; S.ss = ['main', 'sub', 'summary'].includes(p.ss) ? p.ss : 'main'; } } catch { /* ignore */ }
-        if (S.step === 0 && S.b.game && S.rs === 'game') S.rs = S.b.race ? raceLast() : 'race';
+      if (!opened) {
+        owner = user()?.id;
+        let remote = null;
+        if (owner) {
+          try { remote = (await api.get('/api/builder/draft')).draft; }
+          catch { lookupFailed = true; }
+        }
+        held = remote;
+        if (!owner) {
+          try { held = JSON.parse(LS.get(GUEST_DRAFT) || 'null'); } catch { /* corrupt local draft */ }
+        }
+        opened = true;
       }
       recheck();
       loadOfficial(S, () => ctx.update());
@@ -213,14 +241,20 @@ export default function create(ctx) {
     tiles() {
       const nav = V.navBar(S, { canNext: canNext(), canBack: !(S.step === 0 && S.rs === 'game'), nextLabel: S.step === 1 && S.ss === 'summary' ? 'Confirm stats' : 'Next', showReset: S.step === 1 && S.ss !== 'summary' });
       return [
-        { id: 'create:title', req: true, span: 12, html: pageTitle('Characters', 'Character builder', 'Seven steps, in the same order as the official builder. Your progress saves as you go.', html`<a class="ib sm" href="#/characters" ${named("Import a file instead")}>${icon("publish")}</a>`) },
-        { id: 'create:wizard', req: true, span: 12, html: html`<div class="card hi bld" data-testid="builder" data-step="${R.STEPS[S.step].id}">${V.pips(S)}<div class="bld-body">${content()}</div>${V.stepErrors(S)}${S.step === 6 ? '' : nav}${S.saved ? html`<div class="sub bld-saved" role="status">${S.saved}</div>` : ''}${V.guideBox(S, guideLine(S))}</div>` },
+        { id: 'create:title', req: true, span: 12, html: pageTitle('Characters', 'Character builder', 'Seven steps. Start fresh on Choose your game. Only Save Draft keeps unfinished work.', html`<a class="ib sm" href="#/characters" ${named("Import a file instead")}>${icon("publish")}</a>`) },
+        { id: 'create:wizard', req: true, span: 12, html: html`<div class="card hi bld" data-testid="builder" data-step="${R.STEPS[S.step].id}">${held && !editingSaved && !S.b.game ? html`<div class="note row" data-testid="saved-builder-draft"><span class="grow">A saved draft is available. Open it only if you want those choices.</span>${S.step === 0 && S.rs === 'game' && !S.b.game ? html`<button type="button" class="pill sm" data-act="loadsaved" data-testid="builder-resume">Reopen Saved Draft</button>` : ''}</div>` : ''}${V.pips(S)}<div class="bld-body">${content()}</div>${V.stepErrors(S)}${S.step === 6 ? '' : nav}<div class="row"><button type="button" class="pill sm" data-act="savedraft" data-testid="builder-save-draft" ${!S.b.game || S.busy ? 'disabled' : ''}>Save Draft</button></div>${S.saved ? html`<div class="sub bld-saved" role="status">${S.saved}</div>` : ''}${V.guideBox(S, guideLine(S))}</div>` },
       ];
     },
     events: {
       click: {
         pip(el) { const i = +el.dataset.i; if (i <= S.maxStep) goStep(i); },
         back, next,
+        loadsaved() {
+          if (!held || S.step !== 0 || S.rs !== 'game' || S.b.game) return;
+          S.b = R.cleanBuild(held, S.D); editingSaved = true;
+          S.saved = 'Saved choices loaded. Review from the first screen.'; recheck(); ctx.update();
+        },
+        savedraft: saveDraft,
         game(el) { S.b.game = el.dataset.id; snd.select(); touch(); },
         race(el) { const n = el.dataset.name; if (S.b.race !== n) Object.assign(S.b, { race: n, ancestry: '', house2: '', hybrid: '', base: '', hb: { main: '', sub: '' } }); snd.select(); touch(); },
         anc(el) { S.b.ancestry = el.dataset.name; if (S.b.ancestry !== 'Mixed House') S.b.house2 = ''; snd.select(); touch(); },
@@ -260,7 +294,7 @@ export default function create(ctx) {
         gender(el) { S.b.gender = S.b.gender === el.dataset.v ? '' : el.dataset.v; touch(); },
         goto(el) { const i = R.STEPS.findIndex((s) => s.id === el.dataset.step); if (i >= 0) goStep(i); },
         finish, download,
-        async startover() { if (await confirmDialog({ title: 'Start over?', text: 'This clears every choice in the builder.', yes: 'Start over', no: 'Keep it', danger: true })) { reset(); ctx.update(); } },
+        async startover() { if (!S.busy && await confirmDialog({ title: 'Start over?', text: 'Discard the working copy and start at Choose your game. Your last saved draft stays intact.', yes: 'Start over', no: 'Keep working', danger: true })) reset(); },
         guide() { S.guideOpen = !S.guideOpen; LS.set('bld.guide', S.guideOpen ? '1' : '0'); ctx.update(); },
       },
       change: {
@@ -273,8 +307,8 @@ export default function create(ctx) {
       },
       input: {
         btq(el) { S.q.bt = el.value; ctx.update(); }, clsq(el) { S.q.cls = el.value; S.lim.cls = 36; ctx.update(); }, eqq(el) { S.q.eq = el.value; S.lim.eq = 48; ctx.update(); },
-        name(el) { S.b.name = el.value; recheck(); saveDraft(); ctx.update(); },
-        btpick(el) { const n = el.dataset.n; const i = +el.dataset.i; S.b.btPicks[n] = S.b.btPicks[n] || []; S.b.btPicks[n][i] = el.value.trim().slice(0, 60); saveDraft(); },
+        name(el) { S.b.name = el.value; recheck(); changed(); ctx.update(); },
+        btpick(el) { const n = el.dataset.n; const i = +el.dataset.i; S.b.btPicks[n] = S.b.btPicks[n] || []; S.b.btPicks[n][i] = el.value.trim().slice(0, 60); changed(); ctx.update(); },
       },
     },
   };

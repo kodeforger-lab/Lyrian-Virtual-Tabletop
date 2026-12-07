@@ -198,3 +198,14 @@ test('hybrid race and demon house rules', () => {
   assert.ok(B.validate(base({ race: 'Demon', ancestry: 'Mixed House', hb: { main: '', sub: '' } }), D).some((e) => e.msg.includes('second house')));
   assert.deepEqual(B.validate(base({ race: 'Demon', ancestry: 'Mixed House', house2: 'House Lir', hb: { main: '', sub: '' } }), D), []);
 });
+
+test('finishing an unrelated new build can preserve the older draft', async () => {
+  const p = t.client(); await p.signIn(unique('Keep draft'));
+  assert.equal((await p.put('/api/builder/draft', { build: base({ name: 'Older draft' }) })).status, 200);
+  const r = await p.post('/api/characters/build', { build: base({ name: 'Fresh character' }), keepDraft: true });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.body.character.name, 'Fresh character');
+  assert.equal((await p.get('/api/builder/draft')).body.draft.name, 'Older draft');
+  assert.equal((await p.post('/api/characters/build', { build: base({ name: 'Finish the draft' }) })).status, 200);
+  assert.equal((await p.get('/api/builder/draft')).body.draft, null);
+});
