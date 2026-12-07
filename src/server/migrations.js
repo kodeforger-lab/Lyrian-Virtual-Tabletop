@@ -665,4 +665,16 @@ CREATE TABLE IF NOT EXISTS reset_codes (id TEXT PRIMARY KEY, user_id TEXT NOT NU
 CREATE INDEX IF NOT EXISTS idx_reset_codes_user ON reset_codes(user_id);`);
     },
   },
+  {
+    id: 28,
+    name: 'bundled home page art (v0.5.23): a slot staff cleared on purpose stays plain, and the signed-in home banner gets its own slot',
+    up(db) {
+      // plain = 1: staff removed the picture on purpose, so the bundled one must not come back by itself.
+      const has = (tb, c) => db.all(`PRAGMA table_info(${tb})`).some((x) => x.name === c);
+      if (!has('slots', 'plain')) db.exec('ALTER TABLE slots ADD COLUMN plain INTEGER NOT NULL DEFAULT 0');
+      // A slot that had a published picture taken away before this version was cleared on purpose.
+      db.exec('UPDATE slots SET plain = 1 WHERE live IS NULL AND hist > 0');
+      // The new slot row itself is added by seedIfNeeded, which makes sure every slot in server/defaults.js exists.
+    },
+  },
 ];

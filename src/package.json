@@ -1,6 +1,6 @@
 {
   "name": "lyrianvtt",
-  "version": "0.5.22",
+  "version": "0.5.23",
   "private": true,
   "description": "LyrianVTT: a virtual tabletop for Angel's Sword: The Lyrian Chronicles. Zero dependencies, Node 22 only.",
   "type": "module",

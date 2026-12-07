@@ -24,7 +24,7 @@ test('dashboard counts what needs attention', async () => {
   assert.equal(d.attention.reports, 3); assert.equal(d.attention.support, 1, 'only unclaimed Received tickets count');
   assert.ok(d.attention.alerts >= 1, 'Corvin has 7 blocks');
   assert.equal(d.pageHealth.length, 21);
-  assert.equal(d.mediaHealth.total, 16, "7 site slots + 9 builder art slots"); assert.equal(d.mediaHealth.empty, 16);
+  assert.equal(d.mediaHealth.total, 17, "8 site slots + 9 builder art slots"); assert.equal(d.mediaHealth.empty, 17);
 });
 
 test('roster: moderators read, admins write; last admin and self-change guards', async () => {

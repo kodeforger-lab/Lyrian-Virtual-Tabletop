@@ -58,7 +58,7 @@ test('an existing database gets the indexes on update, keeps every row, and the 
     old.close();
     const db = new Db(file);
     const applied = db.migrate({ backupDir: path.join(dir, 'bk') });
-    assert.deepEqual(applied, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]);   // 8 test mode, 9 map size, 10 homebrew and social, 11 world maps and permanent death, 14 table layouts (0.4.0), 15 web editor pages, menu and site polls (0.4.2), 16 staff roles and moderation (0.4.3)
+    assert.deepEqual(applied, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]);   // 8 test mode, 9 map size, 10 homebrew and social, 11 world maps and permanent death, 14 table layouts (0.4.0), 15 web editor pages, menu and site polls (0.4.2), 16 staff roles and moderation (0.4.3)
     const after = db.get('SELECT COUNT(*) AS n FROM sqlite_master WHERE type = ?', 'index').n;
     assert.ok(after > before + 20, `${before} -> ${after} indexes`);
     assert.equal(db.get('SELECT COUNT(*) AS n FROM users').n, 1, 'rows are untouched');

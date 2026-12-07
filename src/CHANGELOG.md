@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.23 The owner's three art packs: illustrated table banners and home page art (2026-12-06)
+**Why:** the owner supplied three packs with the words "three art packs for the webpage". Issue #9.
+**Table banners.** Table setup shows five illustrated banners first, by name (Mirane Steamwatch, Stonane Ridgewatch, Maple Hill Ruins, Swallowfield Harvest, Mothergreen Night Departure), then the eight colour banners, which keep their ids. One picture serves the 16:4 strip in Table setup, the Games listing and the table; the small thumbnails are used only in the picker. Saved the same way as before (`{banner:{kind:"preset",preset:id}}`), GM only.
+**Home page.** The home banner and the three feature cards show bundled pictures until staff publish their own. A guest sees the pier scene; a signed-in person sees a slimmer harbour strip, which has its own slot, "Home banner, signed in". The heading stays real text over a dark scrim. Order: a draft in an explicit preview, the published picture, the bundled one, plain.
+**Staff.** A published picture always wins. Clearing a slot leaves it plain and it stays plain; an Admin can bring the bundled picture back from the Web editor's Pictures window.
+**What the art is.** Original fan-made placeholder art, files of this site under `public/art/`, never fetched from elsewhere. Not studio artwork.
+**Not installed (K-70):** the pack's six tabletop line icons, which differ from the site's fixed symbol style; the older v1 home banner; two section backgrounds with no slot.
+**Tests:** `tests/api/art-packs.test.js` (five), `tests/e2e/flows/test_v47_art_packs.py` (four).
+
 ## v0.5.22 Link and unlink Google and Discord on an account (2026-12-06)
 **Why:** the owner said "proper linking needs addition". Issue #6.
 **Link.** On the Account page, each provider that is set up has a "Link" button. After the trip to the provider, that Google or Discord account signs in to the same site account, with its name and contents unchanged.

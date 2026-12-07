@@ -15,6 +15,8 @@ export function seedIfNeeded(db, clock, { samples = false } = {}) {
   let fresh = false;
   // A database made before v0.5.20 got the base data and the samples together under 'seed_v01'.
   if (!has('seed_v01') && !has('seed_base')) { db.tx(() => { seedBase(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_base', '1')"); }); fresh = true; }
+  // v0.5.23: a slot added in a later version (the signed-in home banner) is added to a database that was seeded before it existed.
+  for (const s of D.SLOTS) db.run('INSERT OR IGNORE INTO slots (id, name, w, h) VALUES (?,?,?,?)', s.id, s.name, s.w, s.h);
   if (!samples) return fresh;
   if (!has('seed_v01')) db.tx(() => { seedSamples(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_v01', '1')"); });
   // v0.2 samples are added to databases that were seeded by v0.1 as well.
@@ -46,7 +48,7 @@ function seedBase(db, now) {
   db.run("INSERT INTO site_kv (key, value, version, updated_at) VALUES ('footer_live', ?, 1, ?)", jstr(D.DEFAULT_FOOTER), now);
   for (const l of D.DEFAULT_LINKS) db.run('INSERT INTO links (id, label, type, url, icon, style, new_tab) VALUES (?,?,?,?,?,?,?)', l.id, l.label, l.type, l.url, l.icon, l.style, l.newTab);
   for (const i of D.DEFAULT_ICONS) db.run("INSERT INTO icons (id, name, kind, spec) VALUES (?,?,'built',?)", i.id, i.name, jstr(i.spec));
-  for (const s of D.SLOTS) db.run('INSERT INTO slots (id, name, w, h) VALUES (?,?,?,?)', s.id, s.name, s.w, s.h);
+  for (const s of D.SLOTS) db.run('INSERT OR IGNORE INTO slots (id, name, w, h) VALUES (?,?,?,?)', s.id, s.name, s.w, s.h);
 
   // ----- official reference data (titles and names only) -----
   const rb = readJson('rulebook.json');

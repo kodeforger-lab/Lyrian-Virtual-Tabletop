@@ -20,13 +20,20 @@ export default function home(ctx) {
       if (hb) await hb.load().catch(() => {});
     },
     tiles() {
+      // v0.5.23: signed in, the banner is the slot 'home-hero-in'. Until staff publish there, a picture they published in 'home-hero'
+      // keeps showing to signed-in people as it always did; only when neither exists does the bundled strip show.
+      const pv = !!ctx.route.query.preview, sl = (pv && state.get('previewSlots')) || (state.get('site') || {}).slots || {};   // in a preview a draft stands in as the slot's picture
+      // In the Web editor's preview staff are always signed in, so there the main slot is drawn (and can be filled in place) unless the
+      // signed-in slot has a picture or a draft of its own; that one is filled from the Pictures window.
+      const inSet = !!(sl['home-hero-in'] && (sl['home-hero-in'].live || sl['home-hero-in'].draft));
+      const heroSlot = () => (!signedIn() ? 'home-hero' : inSet ? 'home-hero-in' : pv || (sl['home-hero'] && sl['home-hero'].live) ? 'home-hero' : 'home-hero-in');
       const mine = games.filter((g) => g.me);
       const last = games.find((g) => g.last && g.me) || mine[0];
       const open = games.filter((g) => g.vis === 'public' && g.open && g.players < g.max && !g.me);
       const notes = state.get('notes') || [];
       const T = [];
       if (next) T.push({ id: 'home:next', req: true, span: 12, html: nextCard(next) });
-      T.push({ id: 'home:hero', req: true, span: 12, html: html`<div class="${signedIn() ? 'hero-compact' : ''}">${slot('home-hero', signedIn() ? '16/2' : '16/5', html`<div class="eyebrow">A table for The Lyrian Chronicles</div><h1 data-testid="page-title" tabindex="-1">Gather your party. The table is set.</h1>${signedIn() ? '' : html`<p>Import your character from the official builder, join a game, and play with dice the server rolls for everyone.</p>`}`)}</div>` });
+      T.push({ id: 'home:hero', req: true, span: 12, html: html`<div class="${signedIn() ? 'hero-compact' : ''}">${slot(heroSlot(), signedIn() ? '16/2' : '16/5', html`<div class="eyebrow">A table for The Lyrian Chronicles</div><h1 data-testid="page-title" tabindex="-1">Gather your party. The table is set.</h1>${signedIn() ? '' : html`<p>Import your character from the official builder, join a game, and play with dice the server rolls for everyone.</p>`}`)}</div>` });
       if (signedIn()) {
         if (last) T.push({ id: 'home:continue', span: 12, html: html`<div class="card hi"><div class="row"><div class="grow"><div class="sub">Continue your last game</div><h2>${last.name}</h2><div class="sub">GM ${last.gm.displayName} · ${seatsText(last)}</div></div>${visChip(last.vis)}<button type="button" class="ib" data-act="enter" data-id="${last.id}" data-testid="continue-game" ${named("Enter game room")}>${icon("enter")}</button></div></div>` });
         T.push({ id: 'home:your-games', span: 4, html: html`<div class="card"><h2>Your games</h2>${mine.map((g) => html`<div class="row"><div class="grow"><b>${g.name}</b><div class="sub">GM ${g.gm.displayName}${g.me && g.me.role === 'gm' ? ' · you run this game' : ''}</div></div><button type="button" class="ib sm" data-act="enter" data-id="${g.id}" ${named("Open")}>${icon("enter")}</button></div>`)}${mine.length ? '' : html`<div class="sub">No games yet.</div>`}<div class="row"><a class="pill sm" href="#/games">Find or create a game</a></div></div>` });

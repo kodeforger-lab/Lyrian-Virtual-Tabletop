@@ -6,7 +6,7 @@ import { cropUpload } from '../crop.js';
 import { snd } from '../sound.js';
 
 import { icon, named, fileBtn } from '../symbols.js';
-const PRESETS = ['marsh', 'cavern', 'coast', 'ice', 'ruins', 'forest', 'desert', 'night'];
+import { COLOR_BANNERS as PRESETS, ART_BANNERS, artBannerThumb } from '../rules/banners.js';
 const VIS = [['private', 'Private', 'Never listed. People join with your invitation link.'], ['friends', 'Friends only', 'Listed for everyone, and only your friends can join.'], ['public', 'Public', 'Anyone, including guests, can find it and ask to join or spectate.']];
 const SPEC = [['off', 'Off', 'Nobody can watch.'], ['request', 'By request', 'People ask and you decide.'], ['open', 'Open', 'Anyone signed in can watch.']];
 
@@ -34,7 +34,10 @@ export default function setup(ctx) {
         { id: 'setup:banner', span: 12, html: html`<div class="card" data-testid="setup-banner"><h2>Banner</h2>
           <div class="banner" style="aspect-ratio:16/4;border-radius:8px;${hasImg(b) ? imgStyle(b) : ''}" ${raw(hasImg(b) ? 'role="img" aria-label="Current banner"' : 'aria-hidden="true"')}></div>
           ${b.kind === 'removed' ? html`<div class="note bad">Staff removed this banner. The game shows a generic banner until you pick another.</div>` : ''}
-          <div class="row" role="group" aria-label="Preset banners">${PRESETS.map((p) => html`<button type="button" class="swatch" data-act="preset" data-p="${p}" aria-pressed="${b.kind === 'preset' && b.preset === p}" title="${p}" style="background-image:${GRADIENTS[p]}"><span class="sr">${p}</span></button>`)}</div>
+          <h3>Illustrated banners</h3>
+          <div class="art-banners" role="group" aria-label="Illustrated banners" data-testid="art-banners">${ART_BANNERS.map((a) => html`<button type="button" class="art-banner" data-act="preset" data-p="${a.id}" aria-pressed="${b.kind === 'preset' && b.preset === a.id ? 'true' : 'false'}" data-testid="art-banner-${a.id}"><span class="art-banner-pic" aria-hidden="true" style="background-image:url('${artBannerThumb(a.id)}')"></span><span class="art-banner-name">${a.name}</span><span class="sub">${a.mood}</span></button>`)}</div>
+          <h3>Colour banners</h3>
+          <div class="row" role="group" aria-label="Colour banners" data-testid="color-banners">${PRESETS.map((p) => html`<button type="button" class="swatch" data-act="preset" data-p="${p}" aria-pressed="${b.kind === 'preset' && b.preset === p}" title="${p}" style="background-image:${GRADIENTS[p]}"><span class="sr">${p}</span></button>`)}</div>
           <div class="row">${fileBtn('bn-up', 'Upload a picture', { cls: 'pill', data: 'data-change="bannerfile"', testid: 'banner-upload' })}<span class="sub">PNG, JPEG, WebP or GIF, at least 1600 × 400 and up to 4K wide. You frame it next. Anything that breaks the rules can be removed by staff.</span></div></div>` },
         { id: 'setup:listing', span: 7, html: html`<form class="card" data-form="listing" data-testid="setup-listing"><h2>Listing</h2>
           <label class="f" for="su-name">Game name<input type="text" id="su-name" name="name" maxlength="60" required value="${g.name}"></label>

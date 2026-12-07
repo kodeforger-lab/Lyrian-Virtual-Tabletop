@@ -811,3 +811,17 @@ dl.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media (max-width:760px){.wm-sheet,.wm-placing{bottom:86px}.wm-chips{display:none}.wm-layersbtn{display:inline-flex}.wm-barnote{display:none}}
 /* v0.5.21 the recovery code, shown once */
 .recovery-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.25rem;letter-spacing:.06em;padding:12px 14px;border:1px dashed var(--accent);border-radius:10px;text-align:center;user-select:all;overflow-wrap:anywhere}
+/* v0.5.23 illustrated table banners (Table setup) and bundled home page art */
+.art-banners{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.art-banner{display:flex;flex-direction:column;gap:4px;padding:6px;min-height:44px;border-radius:10px;border:2px solid var(--line-strong);background:var(--surface-1);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.art-banner-pic{display:block;aspect-ratio:4/1;border-radius:6px;background-size:cover;background-position:center}
+.art-banner-name{font-weight:600}
+.art-banner:hover{border-color:var(--accent)}
+.art-banner[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.art-banner:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+/* The bundled hero keeps its quiet left side for the words: a dark scrim of at least 80% sits behind them in both themes, fading right. */
+.slot.hero.bundled .over{background:linear-gradient(90deg,rgba(13,15,26,.88) 0,rgba(13,15,26,.84) 48%,rgba(13,15,26,0) 78%);color:#f4ecd8;margin-top:0;height:100%;justify-content:flex-end;box-sizing:border-box}
+.slot.hero.bundled .over>*{max-width:min(45%,60ch)}
+.slot.hero.bundled .over p,.slot.hero.bundled .over h1,.slot.hero.bundled .over .eyebrow{color:#f4ecd8}
+.hero-compact .slot.hero.bundled{min-height:112px!important}
+@media(max-width:679px){.slot.hero.bundled .over{background:rgba(13,15,26,.84)}.slot.hero.bundled .over>*{max-width:none}}
