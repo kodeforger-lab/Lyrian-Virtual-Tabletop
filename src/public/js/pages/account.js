@@ -6,6 +6,7 @@ import { PATREON_URL } from '../config.js';
 import { pageTitle, presenceTag } from '../components.js';
 import { afterAuth } from '../shell.js';
 import { navigate } from '../router.js';
+import { showRecoveryCode } from '../recovery.js';
 
 import { icon, named } from '../symbols.js';
 function download(name, text, type = 'application/json') {
@@ -46,7 +47,11 @@ export default function account(ctx) {
             <label class="f" for="ac-new">New password (at least 10 characters)<input id="ac-new" type="password" name="next" required minlength="10" maxlength="128" autocomplete="new-password" data-testid="pw-next"></label>
             <label class="f" for="ac-new2">New password again<input id="ac-new2" type="password" name="again" required maxlength="128" autocomplete="new-password" data-testid="pw-again"></label>
             <div role="alert" aria-live="assertive" class="sub" style="color:var(--danger)" data-testid="pw-note"></div>
-            <div class="row"><button type="submit" class="pill sm" data-testid="pw-save">${u.nameSignIn ? 'Change password' : 'Set password'}</button></div><div class="sub">Changing it signs you out on every other device. There is no way to reset a forgotten password yet.</div></form>
+            <div class="row"><button type="submit" class="pill sm" data-testid="pw-save">${u.nameSignIn ? 'Change password' : 'Set password'}</button></div><div class="sub">Changing it signs you out on every other device.</div></form>
+          <form data-form="recovery" class="f" data-testid="form-recovery" novalidate><h3>Recovery code</h3>
+            <div class="sub" data-testid="recovery-status">${u.recoveryCode ? 'You have a recovery code. With your name it lets you choose a new password if you forget this one.' : 'You have no recovery code. Make one now: the site cannot email you, so it is your way back in if you forget your password.'}</div>
+            <div class="row">${u.nameSignIn ? html`<label class="f grow" for="ac-rc">Current password<input id="ac-rc" type="password" name="current" required maxlength="128" autocomplete="current-password" data-testid="recovery-current"></label>` : ''}<button type="submit" class="ib gold sm" data-testid="recovery-new" ${named('Make a new recovery code')}>${icon('refresh')}</button></div>
+            <div role="alert" aria-live="assertive" class="sub" style="color:var(--danger)" data-testid="recovery-note"></div><div class="sub">A new code replaces the old one.</div></form>
           <div class="sub">You stay signed in on this browser for 30 days from your last visit.</div><div class="row"><button type="button" class="pill sm" data-act="signoutothers" data-testid="signout-others">Sign out everywhere else</button></div></div>` },
         { id: 'account:display', span: 6, html: html`<div class="card"><h2>Display</h2><div class="sub">Choose how site pages look on this device.</div><div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match my device']].map(([v, l]) => html`<button type="button" data-act="theme" data-v="${v}" aria-pressed="${th === v}" data-testid="theme-${v}">${l}</button>`)}</div>
           <h3>Text size</h3><div class="seg" role="group" aria-label="Text size">${[['normal', 'Standard'], ['large', 'Large'], ['xl', 'Extra large']].map(([v, l]) => html`<button type="button" data-act="tsize" data-v="${v}" aria-pressed="${ts === v}">${l}</button>`)}</div>
@@ -73,6 +78,11 @@ export default function account(ctx) {
           if (nx.length < 10) return say('Use at least 10 characters for the new password.', 'ac-new');
           if (nx !== String(fd.get('again') || '')) return say('The two new passwords are not the same.', 'ac-new2');
           try { await api.changePassword(cur, nx); say(''); f.reset(); await afterAuth('Password saved. Other devices were signed out.'); } catch (e) { say(e.message, e.code === 'bad_credentials' ? 'ac-cur' : 'ac-new'); }
+        },
+        async recovery(f) {
+          const cur = String(new FormData(f).get('current') || '');
+          if ((user() || {}).nameSignIn && !cur) { tell('recovery-note', 'Enter your current password.', 'ac-rc'); return; }
+          try { const r = await api.newRecoveryCode(cur); tell('recovery-note', ''); f.reset(); await showRecoveryCode(r.recoveryCode, { title: 'Your new recovery code' }); await afterAuth(); } catch (e) { tell('recovery-note', e.message, 'ac-rc'); }
         },
         async claim(f) {
           const code = String(new FormData(f).get('code') || '').trim();

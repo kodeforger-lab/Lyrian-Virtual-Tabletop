@@ -78,7 +78,7 @@ text-button: pages/setup.js#rotate | a choice between two outcomes, or a rare co
 text-button: pages/sheet.js#spendip | carries a live cost or count (EXP, IP, how many more)
 text-button: pages/account.js#${u.nameSignIn ? 'Change password' : 'Set password'} | sign-in and account linking: the words say which of the two it does
 text-button: pages/account.js#Make this account the Admin | a rare consequential action: gives this account full control of the site
-text-button: pages/signin.js#${isNew ? 'Create my account' : 'Sign in'} | sign-in and account linking: the words say which of the two it does
+text-button: pages/signin.js#${isNew ? 'Create my account' : isReset ? 'Set my new password' : 'Sign in'} | sign-in and account linking: the words say which of the two it does
 text-button: pages/signin.js#Sign in as this name | sign-in and account linking: the provider or the account is named in the words
 text-button: shell.js#mute | the label is a state, a filter, a number or a confirm answer decided at run time
 text-button: shell.js#Sign in for testing | sign-in and account linking: the provider or the account is named in the words

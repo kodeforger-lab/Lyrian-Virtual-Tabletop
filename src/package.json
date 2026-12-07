@@ -1,6 +1,6 @@
 {
   "name": "lyrianvtt",
-  "version": "0.5.20",
+  "version": "0.5.21",
   "private": true,
   "description": "LyrianVTT: a virtual tabletop for Angel's Sword: The Lyrian Chronicles. Zero dependencies, Node 22 only.",
   "type": "module",
@@ -10,6 +10,7 @@
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
     "start:test": "node --disable-warning=ExperimentalWarning tests/support/server.mjs",
+    "reset-code": "node --disable-warning=ExperimentalWarning scripts/reset-code.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=60000 --test-force-exit \"tests/api/*.test.js\"",
     "test:all": "node --disable-warning=ExperimentalWarning scripts/test-all.mjs",
     "backup": "node --disable-warning=ExperimentalWarning scripts/backup.mjs",

@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.21 A forgotten password: recovery codes and reset codes, without email (2026-12-06)
+**Why:** the owner said of the missing password reset, "this needs building". Issue #5.
+**Recovery code.** A new account is shown a recovery code once, with a copy button. On the sign-in page, "I forgot my password" takes the name, the code and a new password. The Account page makes a new code (after the current password), replacing the old one.
+**Reset code from an Admin.** Staff area, Team, "Password reset code": type the account's name, get a one-time code good for 24 hours, and pass it on outside the site. It is audited and the account is notified. Staff never see or set a password.
+**From the command line.** `npm run reset-code -- "Account Name"` prints a one-hour code, for when the Admin is locked out.
+**After any reset** every device is signed out, unused reset codes are cancelled and a new recovery code is shown. Wrong codes count against the name with wrong passwords.
+**Not built (K-68):** reset by email.
+**Tests:** `tests/api/password-reset.test.js` (five); one more browser test in `tests/e2e/flows/test_v45_real_sign_in.py`.
+
 ## v0.5.20 Real sign-in: the sample accounts and the developer sign-in are gone from the site (2026-12-06)
 **Why:** the owner said "i need all test fake accounts removed from the site and dev log in removed", chose a name and password plus real Google and Discord for sign-in, and said "First admin account will be mine that we have to link in". Issue #3.
 **Gone from a normal start (`npm start`).** The sample people (Mara, Dev, Sol, Rook and the rest) with their games, characters, tickets, reports and staff history; the developer sign-in; the pretend Google and Discord sign-in that accepted any typed name; Dev Tools test seats. `LYRIANVTT_DEV_AUTH` no longer does anything, and no setting brings any of them back. A database from an older version is cleaned at its first normal start, after a copy is kept in the backups folder. Site pages, links, icons, site pictures, world maps and the rules data stay.

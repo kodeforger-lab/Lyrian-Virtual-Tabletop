@@ -6,7 +6,8 @@ import { E, ApiError } from '../lib/http.js';
 import crypto from 'node:crypto';
 import { iso, jstr, nameKey, nameProblem, sha256, token, safeEq, newId } from '../lib/util.js';
 import { hashPassword, verifyPassword, passwordProblem, PASSWORD_MAX } from '../passwords.js';
-import { audit } from '../common.js';
+import { audit, notify } from '../common.js';
+import { setRecoveryCode, makeResetCode, codeOpens, spendCodes, tidy, RESET_HOURS } from '../resetcodes.js';
 import { API_VERSION, APP_VERSION, BUILD_AT } from '../app.js';
 import { createSession, sessionCookie, clearCookie, meOut, findOrCreateUser, userFromRow, savePrefs, DEFAULT_PREFS, SESSION_MAX_AGE_MS } from '../auth.js';
 import { listLimit } from '../common.js';
@@ -69,15 +70,17 @@ export function register(app) {
     if (why) throw E.badRequest(why, [{ field: 'password', message: why }]);
     const taken = () => db.get('SELECT 1 AS x FROM users WHERE name_key = ?', nameKey(name));
     if (taken()) throw E.conflict('That name is taken. Choose another.', 'name_taken');
-    const hash = await hashPassword(ctx.body.password);
+    const hash = await hashPassword(ctx.body.password); let recoveryCode = null;
     const user = db.tx(() => {
       if (taken()) throw E.conflict('That name is taken. Choose another.', 'name_taken');
       const id = newId('usr'); const now = app.clock.now();
       db.run('INSERT INTO users (id, display_name, name_key, created_at) VALUES (?,?,?,?)', id, name, nameKey(name), now);
       db.run('INSERT INTO credentials (user_id, hash, updated_at) VALUES (?,?,?)', id, hash, now);
+      recoveryCode = setRecoveryCode(db, id, now);
       return userFromRow(db.get('SELECT * FROM users WHERE id = ?', id));
     });
-    return signin(ctx, user);
+    // The recovery code is shown this once. It is the person's own way back in if they forget the password (the site sends no email).
+    return { ...signin(ctx, user), recoveryCode };
   });
 
   r.post('/api/auth/signin', { auth: 'guest', schema: v.obj({ displayName: v.str({ min: 1, max: 40 }), password: password() }) }, async (ctx) => {
@@ -103,6 +106,53 @@ export function register(app) {
     return { ok: true, ended: Number(ended.changes) };
   });
 
+  // ---- a forgotten password (v0.5.21) ----
+  // The account's name and one code: its recovery code, or a reset code staff made for it. The same answer for an unknown name and a
+  // wrong code, counted against the name like wrong passwords. On success every sign-in of the account ends, every reset code is spent,
+  // and a new recovery code replaces the old one.
+  r.post('/api/auth/reset', { auth: 'guest', schema: v.obj({ displayName: v.str({ min: 1, max: 40 }), code: v.str({ min: 1, max: 60 }), password: password() }) }, async (ctx) => {
+    signinLimit(ctx);
+    const key = nameKey(ctx.body.displayName); if (locked(key)) throw tooMany();
+    const row = db.get('SELECT * FROM users WHERE name_key = ? AND deleted_at IS NULL AND test_ws IS NULL', key);
+    if (!codeOpens(db, row ? row.id : null, ctx.body.code, app.clock.now()) || !row) { miss(key); throw new ApiError(401, 'bad_code', 'That name and code do not match, or the code has run out.'); }
+    const why = passwordProblem(ctx.body.password, row.display_name);
+    if (why) throw E.badRequest(why, [{ field: 'password', message: why }]);   // the code is not spent by a refused password
+    const hash = await hashPassword(ctx.body.password);
+    const recoveryCode = db.tx(() => {
+      const now = app.clock.now();
+      if (!codeOpens(db, row.id, ctx.body.code, now)) throw new ApiError(401, 'bad_code', 'That name and code do not match, or the code has run out.');   // used by another request meanwhile
+      db.run('INSERT INTO credentials (user_id, hash, updated_at) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET hash = excluded.hash, updated_at = excluded.updated_at', row.id, hash, now);
+      db.run('DELETE FROM sessions WHERE user_id = ?', row.id);
+      spendCodes(db, row.id);
+      notify(app, row.id, 'site', 'Your password was reset with a code. If this was not you, tell staff.', { href: '#/account' });
+      return setRecoveryCode(db, row.id, now);
+    });
+    misses.delete(key);
+    return { ...signin(ctx, userFromRow(row)), recoveryCode };
+  });
+
+  // A new recovery code for the signed-in account; the old one stops working. The current password is asked for again, so a person who
+  // finds a signed-in browser cannot quietly take the way back in.
+  r.post('/api/account/recovery-code', { auth: 'user', schema: v.obj({ current: v.opt(password()) }) }, async (ctx) => {
+    app.rateLimit(ctx, `rc:${ctx.user.id}`, 10, 15 * 60 * 1000, { force: true });
+    if (ctx.testSeat) throw E.forbidden('A test seat has no recovery code.', 'forbidden');
+    const cur = db.get('SELECT hash FROM credentials WHERE user_id = ?', ctx.user.id);
+    if (cur && !await verifyPassword(ctx.body.current || '', cur.hash)) throw E.forbidden('Your current password is not right.', 'bad_credentials');
+    return { recoveryCode: setRecoveryCode(db, ctx.user.id, app.clock.now()) };
+  });
+
+  // An Admin makes a one-time reset code for one account and passes it on outside the site. It works once, for 24 hours. The Admin never
+  // sees or sets the password. Every code made is in the audit log.
+  r.post('/api/staff/reset-code', { auth: 'admin', schema: v.obj({ name: v.str({ min: 1, max: 40 }) }) }, (ctx) => db.tx(() => {
+    app.rateLimit(ctx, `rstc:${ctx.user.id}`, 20, 60 * 60 * 1000, { force: true });
+    const u = db.get('SELECT id, display_name FROM users WHERE name_key = ? AND deleted_at IS NULL AND test_ws IS NULL', nameKey(ctx.body.name));
+    if (!u) throw new ApiError(404, 'no_such_account', 'No account has that name.');
+    const made = makeResetCode(db, u.id, ctx.user.id, app.clock.now());
+    audit(app, ctx.user, 'Made a password reset code', u.display_name);
+    notify(app, u.id, 'site', 'Staff made a password reset code for your account. If you did not ask for one, tell staff.', { href: '#/account' });
+    return { name: u.display_name, code: made.code, expiresAt: iso(made.expiresAt), hours: RESET_HOURS };
+  }));
+
   // ---- the first Admin ----
   // While no Admin exists, the server window shows a one-time setup code. The signed-in account that sends it becomes the Admin.
   r.post('/api/auth/claim-admin', { auth: 'user', schema: v.obj({ code: v.str({ min: 1, max: 40 }) }) }, (ctx) => db.tx(() => {
@@ -110,7 +160,7 @@ export function register(app) {
     const code = app.refreshAdminSetup();
     if (!code) throw E.conflict('This site already has an Admin. Ask them for a staff role.', 'admin_exists');
     if (ctx.testSeat) throw E.forbidden('A test seat cannot become the Admin.', 'forbidden');
-    const sent = ctx.body.code.trim().toUpperCase();
+    const sent = tidy(ctx.body.code);
     if (!safeEq(sent, code)) {
       // Twenty wrong codes and this one is thrown away: a new one appears at the next start.
       if (++app.adminSetupTries >= 20) { app.adminSetupCode = `void-${token(24)}`; app.log('The Admin setup code was guessed wrong 20 times and is now void. Restart the server for a new one.'); }

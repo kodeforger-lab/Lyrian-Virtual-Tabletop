@@ -1,6 +1,6 @@
 # Sign-in
 
-Written for version 0.5.20. Before this version every account was pretend. Now a normal start has real accounts only.
+Written for version 0.5.20; the forgotten password section is 0.5.21. Before this version every account was pretend. Now a normal start has real accounts only.
 
 ## What a normal start has
 
@@ -43,7 +43,30 @@ Admin gives other staff their roles from the staff area as before.
 - Only a salted scrypt hash is stored (N=2^15, r=8, p=3). The password itself is never stored or logged.
 - A wrong password and an unknown name get the same answer. Ten wrong tries for one name lock that name for 15 minutes.
 - Changing the password (Account page) needs the current one and signs every other device out.
-- **There is no password reset yet.** The app sends no email, so a forgotten password cannot be recovered. See K-67 in `CORRECTIONS.md`.
+- Changing the password does not change the recovery code (below).
+
+## A forgotten password
+
+The site sends no email, so there is no "email me a link". There are three ways back in. Each one ends with the person choosing their
+own new password on the sign-in page under "I forgot my password"; nobody else ever sees or sets it.
+
+1. **The recovery code.** Everyone is shown one when their account is made, once, with a button to copy it. Name, recovery code, new
+   password. The Account page makes a new one at any time (it asks for the current password), which replaces the old one.
+2. **A reset code from an Admin.** In the staff area, Team, "Password reset code": the Admin types the account's name and gets a code
+   to pass on outside the site (Discord, in person). It works once, for 24 hours. Making a second code cancels the first. Every code
+   made is in the audit log and the account gets a notice. The Admin should be sure who is asking: whoever holds the code gets the account.
+3. **From the command line**, for whoever runs the server, when the Admin is the one locked out:
+
+   ```
+   npm run reset-code -- "Account Name"
+   ```
+
+   It prints a code that works once, for one hour, and can be run while the site is running.
+
+After any reset every device signed in to the account is signed out, every unused reset code for it is cancelled, and a new recovery
+code is shown. Wrong codes count against the name the same way wrong passwords do: ten, and the name is locked for 15 minutes.
+
+Only a hash of each code is stored. A code is 20 random letters and digits.
 
 ## Google and Discord
 

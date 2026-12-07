@@ -89,6 +89,10 @@ export const api = {
   signInPassword: (displayName, password) => post('/api/auth/signin', { displayName, password }),
   changePassword: (current, next) => post('/api/account/password', current ? { current, next } : { next }),
   claimAdmin: (code) => post('/api/auth/claim-admin', { code }),
+  // v0.5.21: a forgotten password
+  resetPassword: (displayName, code, password) => post('/api/auth/reset', { displayName, code, password }),
+  newRecoveryCode: (current) => post('/api/account/recovery-code', current ? { current } : {}),
+  makeResetCode: (name) => post('/api/staff/reset-code', { name }),
   signOut: () => post('/api/auth/signout'),
   signOutOthers: () => post('/api/auth/signout-others'),
   account: () => get('/api/account'),
