@@ -2,7 +2,6 @@
 // Google or Discord once keys are set. The owner's own account becomes the first Admin with the one-time setup code.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -10,6 +9,7 @@ import { spawn } from 'node:child_process';
 import { startApp, until } from './helpers.js';
 import { createApp } from '../../server/app.js';
 import { hashPassword, verifyPassword, passwordProblem } from '../../server/passwords.js';
+import { standIn, hop, cookieOf } from '../support/oauth-standin.mjs';
 
 const normal = (opts = {}) => startApp({ devAuth: false, samples: false, ...opts });
 const PW = 'correct horse battery';
@@ -139,24 +139,7 @@ test('twenty wrong setup codes void the code until the next start', async () => 
   } finally { await t.stop(); }
 });
 
-// ---- Google and Discord against a stand-in provider on this computer
-function standIn() {
-  const seen = []; let user = { sub: 'g-1001', name: 'Greta <b>Gold</b> ✨' }; let tokenOk = true;
-  const srv = http.createServer((req, res) => {
-    let body = ''; req.on('data', (d) => { body += d; }); req.on('end', () => {
-      seen.push({ url: req.url, method: req.method, body, auth: req.headers.authorization });
-      res.setHeader('content-type', 'application/json');
-      if (req.url === '/token') { if (!tokenOk) { res.statusCode = 400; return res.end('{"error":"invalid_grant"}'); } return res.end(JSON.stringify({ access_token: 'tok-abc', token_type: 'Bearer' })); }
-      if (req.url === '/user') return res.end(JSON.stringify(user));
-      res.statusCode = 404; res.end('{}');
-    });
-  });
-  return new Promise((resolve) => srv.listen(0, '127.0.0.1', () => { const base = `http://127.0.0.1:${srv.address().port}`;
-    resolve({ seen, base, close: () => new Promise((r) => srv.close(r)), setUser: (u) => { user = u; }, setTokenOk: (v) => { tokenOk = v; }, opts: (id = 'client-1') => ({ id, secret: 'shh-secret', authUrl: `${base}/authorize`, tokenUrl: `${base}/token`, userUrl: `${base}/user` }) }); }));
-}
-const hop = (base, p, cookie) => fetch(base + p, { redirect: 'manual', headers: cookie ? { cookie } : {} });
-const cookieOf = (res, name) => (res.headers.getSetCookie().find((c) => c.startsWith(name + '=')) || '').split(';')[0];
-
+// ---- Google and Discord against a stand-in provider on this computer (tests/support/oauth-standin.mjs)
 test('Google sign-in: off without keys; with keys the browser is sent out and back, and only a matching, unused reply signs anyone in', async () => {
   const p = await standIn(); const t = await normal({ oauth: { google: p.opts() } });
   try {

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.22 Link and unlink Google and Discord on an account (2026-12-06)
+**Why:** the owner said "proper linking needs addition". Issue #6.
+**Link.** On the Account page, each provider that is set up has a "Link" button. After the trip to the provider, that Google or Discord account signs in to the same site account, with its name and contents unchanged.
+**Unlink.** Takes it off again, but never the last way of signing in: an account with no password keeps its last link.
+**Never merged.** An outside account that already signs in to another site account is refused and nothing changes. One Google and one Discord per account.
+**Security.** Linking starts with a change made by the signed-in browser (it carries the security token). The reply from the provider counts only for the account that asked, still signed in, in the same browser, with a matching state. The account is notified of every link and unlink.
+**Tests:** `tests/api/link-accounts.test.js` (three, against a stand-in provider), `tests/e2e/flows/test_v46_link_accounts.py` (one: the buttons, the address the browser is sent to, and the messages; the Unlink button itself is covered by the API tests only).
+
 ## v0.5.21 A forgotten password: recovery codes and reset codes, without email (2026-12-06)
 **Why:** the owner said of the missing password reset, "this needs building". Issue #5.
 **Recovery code.** A new account is shown a recovery code once, with a copy button. On the sign-in page, "I forgot my password" takes the name, the code and a new password. The Account page makes a new code (after the current password), replacing the old one.

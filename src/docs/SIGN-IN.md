@@ -1,6 +1,6 @@
 # Sign-in
 
-Written for version 0.5.20; the forgotten password section is 0.5.21. Before this version every account was pretend. Now a normal start has real accounts only.
+Written for version 0.5.20; the forgotten password section is 0.5.21 and linking is 0.5.22. Before this version every account was pretend. Now a normal start has real accounts only.
 
 ## What a normal start has
 
@@ -92,7 +92,17 @@ What happens at sign-in: the browser is sent to the provider with a random state
 a code; the server checks the state, exchanges the code, and reads one thing, the account's id and name (scope `openid profile` for
 Google, `identify` for Discord). No email address is asked for. This is the only time the server contacts either company.
 
-A Google or Discord account and a name-and-password account are separate accounts. Joining two into one is not built.
+### Linking Google or Discord to an account you already have
+
+On the Account page, under Sign-in, each provider that is set up has a "Link" button. Pressing it sends you to the provider; when you
+come back, that Google or Discord account signs in to the account you were signed in to, with its name and everything in it unchanged.
+
+- "Unlink" takes it off again. The last way of signing in cannot be removed: an account with no password keeps its last link until a
+  password is added.
+- One Google account and one Discord account per site account.
+- An outside account that already signs in to a different site account is refused. Two site accounts are never merged: to move a
+  Google sign-in from one account to another, unlink it from the first (or delete that account) and then link it to the second.
+- The account gets a notice each time something is linked or unlinked.
 
 These two sign-ins were tested against a stand-in provider on this computer. They have not been tried against the real services,
 because that needs your keys.

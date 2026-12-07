@@ -93,6 +93,9 @@ export const api = {
   resetPassword: (displayName, code, password) => post('/api/auth/reset', { displayName, code, password }),
   newRecoveryCode: (current) => post('/api/account/recovery-code', current ? { current } : {}),
   makeResetCode: (name) => post('/api/staff/reset-code', { name }),
+  // v0.5.22: link or unlink Google or Discord on the signed-in account
+  linkStart: (provider) => post('/api/account/link/' + E(provider)),
+  unlink: (provider) => del('/api/account/link/' + E(provider)),
   signOut: () => post('/api/auth/signout'),
   signOutOthers: () => post('/api/auth/signout-others'),
   account: () => get('/api/account'),
