@@ -25,7 +25,7 @@ export default function create(ctx) {
   // ------------------------------------------------------------ bookkeeping
   const recheck = () => { S.errors = R.validate(S.b, S.D, { final: true }); };
   // Working choices are deliberately volatile. Only the Save Draft button writes them.
-  let owner, held = null, lookupFailed = false, opened = false, editingSaved = false;
+  let owner, held = null, heldRevision = null, lookupFailed = false, opened = false, editingSaved = false;
   const changed = () => { S.saved = 'Unsaved changes. Save Draft to keep them.'; };
   const touch = (render = true) => { S.hint = ''; recheck(); changed(); if (render) ctx.update(); };
   const reset = () => {
@@ -38,12 +38,16 @@ export default function create(ctx) {
     S.busy = true; ctx.update();
     try {
       if (owner && lookupFailed) {
-        held = (await api.get('/api/builder/draft')).draft;
+        const res = await api.get('/api/builder/draft');
+        held = res.draft; heldRevision = res.revision;
         lookupFailed = false;
       }
       if (held && !editingSaved && !(await confirmDialog({ title: 'Replace saved draft?', text: 'Saving this new draft will replace your previous saved draft.', yes: 'Replace draft', no: 'Keep existing draft', danger: true }))) return;
       const snapshot = JSON.parse(JSON.stringify(S.b));
-      if (owner) await api.put('/api/builder/draft', { build: snapshot });
+      if (owner) {
+        const res = await api.put('/api/builder/draft', { build: snapshot, expectedRevision: heldRevision || 'none' });
+        heldRevision = res.revision;
+      }
       else {
         const json = JSON.stringify(snapshot);
         LS.set(GUEST_DRAFT, json);
@@ -52,7 +56,12 @@ export default function create(ctx) {
       held = snapshot; editingSaved = true;
       // A slower request must not mark changes made during that request as saved.
       if (JSON.stringify(S.b) === JSON.stringify(snapshot)) S.saved = owner ? 'Draft saved to your account' : 'Draft saved on this browser';
-    } catch { toast('Draft wasn’t saved. Keep this page open and try again.', 'error'); }
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'draft_changed') {
+        lookupFailed = true; editingSaved = false;
+        toast('The saved draft changed in another tab. Your edits are still here. Save Draft again to review replacing it.', 'error');
+      } else toast('Draft wasn’t saved. Keep this page open and try again.', 'error');
+    }
     finally { S.busy = false; ctx.update(); }
   }
 
@@ -193,7 +202,8 @@ export default function create(ctx) {
     if (S.busy || user()?.id !== owner) return;
     S.busy = true; ctx.update();
     try {
-      const r = await api.post('/api/characters/build', { build: S.b, keepDraft: !editingSaved }); snd.confirm(); toast('Character created. This is its full sheet.'); navigate('/sheet/' + encodeURIComponent(r.character.id));
+      const consumes = editingSaved && !!heldRevision;
+      const r = await api.post('/api/characters/build', { build: S.b, keepDraft: !consumes, ...(consumes ? { draftRevision: heldRevision } : {}) }); snd.confirm(); toast('Character created. This is its full sheet.'); navigate('/sheet/' + encodeURIComponent(r.character.id));
     } catch (e) { S.busy = false; snd.error(); toast(e instanceof ApiError ? e.message : 'Could not create the character.', 'error'); ctx.update(); }
   }
   function download() {
@@ -226,7 +236,7 @@ export default function create(ctx) {
         owner = user()?.id;
         let remote = null;
         if (owner) {
-          try { remote = (await api.get('/api/builder/draft')).draft; }
+          try { const res = await api.get('/api/builder/draft'); remote = res.draft; heldRevision = res.revision; }
           catch { lookupFailed = true; }
         }
         held = remote;

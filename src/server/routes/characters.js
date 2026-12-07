@@ -3,7 +3,7 @@ import { v } from '../lib/validate.js';
 import { E, ApiError } from '../lib/http.js';
 import { parseJson } from '../lib/util.js';
 import { INTERLUDE_ACTIONS } from '../defaults.js';
-import { builderDataset, summarize, toDetails, checkedBuild } from './builder.js';
+import { builderDataset, summarize, toDetails, checkedBuild, draftRevision } from './builder.js';
 import { toSheet } from '../../public/js/rules/build.js';
 import { defaultSheet, charOut, charData, sheetFields, sheetPartial, importSchema, mapAschar, newCharId } from '../characters.js';
 import { ensureLedger, ledgerSpendIp, reportOver } from '../leveling.js';
@@ -51,7 +51,7 @@ export function register(app) {
   });
 
   // Create from the character builder. The browser sends its build choices only; stats, budgets and the sheet are computed here with the shared rules module.
-  r.post('/api/characters/build', { auth: 'user', limit: 80 * 1024, schema: v.obj({ build: v.json({ maxBytes: 60000 }), vaultId: v.opt(v.str({ max: 80 })), keepDraft: v.opt(v.bool()) }) }, (ctx) => db.tx(() => {
+  r.post('/api/characters/build', { auth: 'user', limit: 80 * 1024, schema: v.obj({ build: v.json({ maxBytes: 60000 }), vaultId: v.opt(v.str({ max: 80 })), keepDraft: v.opt(v.bool()), draftRevision: v.opt(v.str({ max: 64 })) }) }, (ctx) => db.tx(() => {
     checkLimit(ctx.user);
     const { b, errs } = checkedBuild(ctx.body.build, true);
     if (errs.length) throw new ApiError(400, 'validation_failed', 'This build breaks a character builder rule: ' + errs[0].msg, toDetails(errs));
@@ -60,7 +60,12 @@ export function register(app) {
     const vault = ctx.body.vaultId || null;
     if (vault && db.get('SELECT 1 AS x FROM characters WHERE owner_id = ? AND vault = ?', ctx.user.id, vault)) throw E.conflict('A character with that vault id already exists.', 'duplicate');
     const id = insert(ctx.user.id, sheet, vault);
-    if (!ctx.body.keepDraft) db.run('DELETE FROM builder_drafts WHERE owner_id = ?', ctx.user.id);
+    if (!ctx.body.keepDraft) {
+      const current = db.get('SELECT data, updated_at FROM builder_drafts WHERE owner_id = ?', ctx.user.id);
+      if (!ctx.body.draftRevision || draftRevision(current) === ctx.body.draftRevision) {
+        db.run('DELETE FROM builder_drafts WHERE owner_id = ?', ctx.user.id);
+      }
+    }
     return { character: out(db.get('SELECT * FROM characters WHERE id = ?', id)), summary: summarize(b) };
   }));
 
