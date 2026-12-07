@@ -17,17 +17,17 @@ Instructions: docs/GEMINI.md
 
 # Handoff
 
-ROLE: Human
+ROLE: Grok
 ISSUE: #1
 BRANCH: main
-DONE: Pull request #2 merged the LyrianVTT import onto main. There is no open pull request. Gemini was not given the diff before the merge.
+DONE: QA of the running v0.5.19 site. Home and Games pass. The table opens, then default windows cover the session banner and the move hint.
 NEXT OWNER: Human
-VERDICT: pending
+VERDICT: fail
 BLOCKED ON: none
 
-GOAL: Gemini reads the public repo itself using docs/GEMINI.md. Do not paste source into its chat. Open the next issue when there is a request to build or a bug to fix.
-PREVIEW: cd src && npm start, then http://localhost:8787 (Node 22.5 or newer).
-LAST QA: none in this repository. The imported suites were reported passing before import (476 API, 1552 QA, 203 browser).
+GOAL: Open a scoped issue if the table layout should be fixed. Do not treat a test rerun as that fix.
+PREVIEW: cd src && npm start, then http://localhost:8787 (Node 22.5 or newer). Table: /table.html?game=gam_winter as Rook.
+LAST QA: fail. See qa/issue-1-qa.md.
 
 ## Core files
 
@@ -1005,6 +1005,7 @@ docs/HANDOFF.md
 docs/ROLES.md
 qa/README.md
 qa/TEMPLATE.md
+qa/issue-1-qa.md
 qa/shots/README.md
 src/.gitignore
 src/BUGS.md
