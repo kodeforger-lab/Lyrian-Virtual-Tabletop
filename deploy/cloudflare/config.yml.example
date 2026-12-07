@@ -1,0 +1,17 @@
+# Copy to ~/.cloudflared/config.yml on the machine that runs LyrianVTT.
+# Do not commit the copy. It points at a credentials file that must stay outside the repo.
+#
+# Replace TUNNEL_ID and vtt.example.com.
+
+tunnel: TUNNEL_ID
+credentials-file: /home/YOU/.cloudflared/TUNNEL_ID.json
+
+ingress:
+  - hostname: vtt.example.com
+    service: http://127.0.0.1:8787
+    originRequest:
+      connectTimeout: 30s
+      keepAliveTimeout: 90s
+      tcpKeepAlive: 30s
+      disableChunkedEncoding: false
+  - service: http_status:404
