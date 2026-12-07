@@ -17,17 +17,17 @@ Instructions: docs/GEMINI.md
 
 # Handoff
 
-ROLE: Grok
-ISSUE: #1
-BRANCH: main
-DONE: QA of the running v0.5.19 site. Home and Games pass. The table opens, then default windows cover the session banner and the move hint.
-NEXT OWNER: Human
-VERDICT: fail
+ROLE: Claude
+ISSUE: #3
+BRANCH: claude/issue-3-real-sign-in
+DONE: A normal start has no sample accounts, no developer sign-in and no pretend Google or Discord sign-in. People sign in with a name and a password; Google and Discord sign-in are built and stay off until the owner sets keys; the owner's account becomes the Admin with a one-time setup code from the server window. Version 0.5.20.
+NEXT OWNER: Gemini
+VERDICT: pending
 BLOCKED ON: none
 
-GOAL: Open a scoped issue if the table layout should be fixed. Do not treat a test rerun as that fix.
-PREVIEW: cd src && npm start, then http://localhost:8787 (Node 22.5 or newer). Table: /table.html?game=gam_winter as Rook.
-LAST QA: fail. See qa/issue-1-qa.md.
+GOAL: Gemini reviews the pull request for issue #3 and ends with VERDICT: approve or VERDICT: changes. Grok then writes qa/issue-3-qa.md.
+PREVIEW: cd src && npm start, then http://localhost:8787 (Node 22.5 or newer). There are no sample accounts or games now: create an account on the sign-in page. The server window prints the setup code that makes an account the Admin. For the old sample people and the table gam_winter, use the test start: cd src && npm run start:test, then sign in as Rook with the developer form. See src/docs/SIGN-IN.md.
+LAST QA: fail on issue #1 (table layout; qa/issue-1-qa.md), not addressed by this branch. For this branch the build's own suites pass: 488 API, 1570 QA, 206 browser (2 skipped).
 
 ## Core files
 
@@ -259,13 +259,14 @@ npm start               # same as: node --disable-warning=ExperimentalWarning se
 ```
 
 Environment (all optional): `PORT` (default 8787), `DATA_DIR` (database folder, default ./data), `LYRIANVTT_DB` (exact database file),
-`LYRIANVTT_TEST_MODE=1` (Dev Tools test mode for the dev sign-in "Kode"; see `docs/TEST-MODE.md`), `LYRIANVTT_DEV_AUTH` (dev sign-in; on for localhost, off when `NODE_ENV=production`), `LYRIANVTT_HOST` (non-loopback binds are refused). `LVTT_OFFICIAL_FEED` points the roll-in at a stand-in feed for tests (loopback addresses only). `LYRIANVTT_ALLOWED_HOSTS` adds host names the server will answer to (it answers only to localhost, 127.0.0.1 and [::1] otherwise). Security notes: `docs/SECURITY.md`.
+`LYRIANVTT_GOOGLE_CLIENT_ID` and `_SECRET`, `LYRIANVTT_DISCORD_CLIENT_ID` and `_SECRET` (real sign-in keys; see `docs/SIGN-IN.md`), `LYRIANVTT_HOST` (non-loopback binds are refused). `LVTT_OFFICIAL_FEED` points the roll-in at a stand-in feed for tests (loopback addresses only). `LYRIANVTT_ALLOWED_HOSTS` adds host names the server will answer to (it answers only to localhost, 127.0.0.1 and [::1] otherwise). Security notes: `docs/SECURITY.md`.
 
-Sign-in is simulated (no real Google/Discord/Patreon yet). On the sign-in page use "dev sign-in" with a seeded name:
-- **Mara**: staff Admin. **Dev**, **Sol**: staff Moderators.
-- **Rook** (GM of "The Long Winter" and "The Sunken Archive"), **Velka**, **Isolde**, **Thane**, **Ilya**, **Bram**, **Marn**: sample players and GMs.
+Sign-in is real (0.5.20): create an account with a name and a password on the sign-in page. Google and Discord sign-in turn on when
+their keys are set. A fresh install has no accounts and no sample games. To make your own account the Admin, enter the one-time setup
+code that the server window prints at start on your Account page. All of it is in `docs/SIGN-IN.md`.
 
-The game table is `http://localhost:8787/table.html?game=gam_winter` (sign in as Rook for the GM view).
+The test suites use a separate test start with a developer sign-in and sample accounts (`npm run start:test`, `docs/SIGN-IN.md`).
+`LYRIANVTT_TEST_MODE=1` with that test start turns on Dev Tools test mode (`docs/TEST-MODE.md`).
 
 ## Test it
 
@@ -328,7 +329,7 @@ Official API link and how it signs in; real footer text; Patreon credentials; ho
 ````
 {
   "name": "lyrianvtt",
-  "version": "0.5.19",
+  "version": "0.5.20",
   "private": true,
   "description": "LyrianVTT: a virtual tabletop for Angel's Sword: The Lyrian Chronicles. Zero dependencies, Node 22 only.",
   "type": "module",
@@ -337,6 +338,7 @@ Official API link and how it signs in; real footer text; Patreon credentials; ho
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "start:test": "node --disable-warning=ExperimentalWarning tests/support/server.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 --test-timeout=60000 --test-force-exit \"tests/api/*.test.js\"",
     "test:all": "node --disable-warning=ExperimentalWarning scripts/test-all.mjs",
     "backup": "node --disable-warning=ExperimentalWarning scripts/backup.mjs",
@@ -392,17 +394,18 @@ Where LyrianVTT stands on network and web security, what was tightened in v0.2.1
 ## Still open (not changed, and why)
 
 1. **No encryption in transit.** Plain HTTP on localhost is fine for one computer. Hosting needs HTTPS in front of it, `LYRIANVTT_SECURE_COOKIE=1`, and `LYRIANVTT_ALLOWED_HOSTS=<the site name>`.
-2. **Dev sign-in is on by default on localhost.** Anyone who can reach the port from this computer can sign in as any name, including the seeded Admin. The simulated Google and Discord sign-ins accept any name or email too. Both are simulations and must be replaced by real providers before hosting; `NODE_ENV=production` already turns dev sign-in off.
+2. **Closed in 0.5.20: the developer sign-in and the pretend providers.** A normal start has neither, has no sample accounts, and no setting can add them; they remain only in the test start the suites use (`docs/SIGN-IN.md`). What is still open in their place: there is no password reset, because the app sends no email; Google and Discord sign-in were tested against a stand-in, not the real services; and a password account has no second factor.
 3. **The CSRF token is checked only when sent.** The cookie, Origin and Sec-Fetch-Site rules cover browsers today. Making the token required (planned for v0.3) means every client, including the pop-out windows and the test helpers, must send it.
 4. **`style-src 'unsafe-inline'`.** Pages use style attributes, so inline styles are allowed. Scripts are not, so injected markup cannot run code, but it could restyle the page. Removing it is a front-end refactor.
 5. **Rate limits are kept in memory and keyed by the connecting address.** They reset on restart. Behind a proxy every visitor would share one address, so hosting needs trusted-proxy handling first.
 6. **Other programs on the same computer can reach the app**, and the database and its key file are protected only by the operating system's file permissions. The app is not a defence against someone who already controls the computer.
-7. **No failed sign-in log or account lockout**, because real sign-in does not exist yet.
+7. **Sign-in lockout is kept in memory.** Ten wrong passwords lock a name for 15 minutes and sign-ins are limited per address, but both counts reset when the server restarts, and failed sign-ins are not written to a log.
 8. **Rules-version downloads trust the feed's content once it passes the checks above.** The checks cannot tell a legitimate rules change from a malicious one. That is why the roll-in shows what changed by name, keeps the old version, and sends differing staff edits to a person.
 
 ## Before hosting
 
-- [ ] Real sign-in (Google, Discord) with the provider's state check; dev sign-in and the simulated providers removed or off.
+- [x] Real sign-in: name and password, and Google and Discord with the provider's state check and PKCE; dev sign-in and the simulated providers gone from a normal start (0.5.20).
+- [ ] Google and Discord sign-in tried against the real services with the owner's keys; a way to recover a forgotten password.
 - [ ] HTTPS, HSTS, secure cookies, the site name in `LYRIANVTT_ALLOWED_HOSTS`.
 - [ ] Trusted-proxy handling for rate limits and real client addresses.
 - [ ] CSRF token required on every change.
@@ -423,72 +426,11 @@ curl -i -H 'Host: evil.example' http://127.0.0.1:8787/api/health      # expect 4
 ### src/server/index.js
 ````
 // Entry point: node server/index.js   (PORT env, default 8787; binds to 127.0.0.1 only)
+// A normal start: real accounts only. It has no developer sign-in and no sample accounts, and no setting can add them.
 import { requireNode } from './lib/nodecheck.js';
 requireNode('LyrianVTT');
-// Loaded only now: on a Node without the built-in SQLite, importing the app would fail with a stack trace before the line above could explain.
-const path = await import('node:path');
-const { fileURLToPath } = await import('node:url');
-const { runningCopy, writeLock, removeLock, secondCopyMessage } = await import('./lib/runlock.js');
-const { defaultDbFile } = await import('./lib/dbtools.js');
-const { createApp } = await import('./app.js');
-const { official } = await import('./data/official.js');
-
-const port = Number(process.env.PORT || 8787);
-const host = process.env.LYRIANVTT_HOST || '127.0.0.1';
-if (host !== '127.0.0.1' && host !== 'localhost' && host !== '::1') {
-  console.error('LyrianVTT is localhost-only for now (hosting is not approved). Refusing to bind to', host);
-  process.exit(1);
-}
-if (!Number.isInteger(port) || port < 0 || port > 65535) {
-  console.error(`PORT must be a number from 0 to 65535 (got "${process.env.PORT}").`);
-  process.exit(1);
-}
-
-// A plain-words message for the problems a person can fix, instead of a stack trace.
-function explain(e) {
-  if (e && e.code === 'EADDRINUSE') return `Port ${port} is already in use. Another copy of LyrianVTT may be running: look for its window and press Ctrl+C there, or open http://localhost:${port}. For a separate second table on this computer, give it its own data folder and port, for example: DATA_DIR=./data2 PORT=8788 npm start`;
-  if (e && e.code === 'EACCES') return `Not allowed to use port ${port}. Try a port above 1024, for example: PORT=8787 npm start`;
-  if (e && ['db_open', 'db_damaged', 'schema_too_new'].includes(e.code)) return e.message;
-  return null;
-}
-const dbFile = defaultDbFile(path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
-const other = await runningCopy(dbFile);
-if (other) { console.error(`LyrianVTT could not start.\n${secondCopyMessage(other)}`); process.exit(1); }
-let app;
-try {
-  app = await createApp();
-  await app.listen(port, host);
-} catch (e) {
-  const plain = explain(e);
-  if (plain) { console.error(`LyrianVTT could not start.\n${plain}`); process.exit(1); }
-  throw e;
-}
-writeLock(app.config.dbFile, app.port);
-{ const { syncedFolder, syncedFolderMessage } = await import('./lib/hints.js'); const dd = path.dirname(app.config.dbFile); const sy = app.config.dbFile !== ':memory:' && syncedFolder(dd); if (sy) console.warn(`Heads-up: ${syncedFolderMessage(sy, dd)}`); }
-process.on('exit', () => removeLock(app.config.dbFile));
-// Load the official wording now, so the first visitor does not wait for it.
-try { official(); } catch (e) { console.error('Could not preload the official wording (it will load on first use):', e.message); }
-// Today's backup, if there is not one yet (the 30-second tick would otherwise make it half a minute after start).
-try { if (app.runDailyBackup) app.runDailyBackup(); } catch (e) { console.error('Daily backup could not be written:', e.message); }
-console.log(`LyrianVTT listening on http://${host}:${app.port}  (db: ${app.config.dbFile})`);
-console.log(`Dev sign-in: ${app.config.devAuth ? 'ON (simulation only, localhost; set LYRIANVTT_DEV_AUTH=0 to turn off)' : 'off (set LYRIANVTT_DEV_AUTH=1 to turn on)'}`);
-
-if (app.runDailyBackup) { const { backupDirFor } = await import('./lib/paths.js'); console.log(`Backups: one a day while running, newest 7 kept, in ${backupDirFor(app.config.dbFile)} (npm run backup for one now; docs/OPERATIONS.md).`); }
-
-// One tidy stop: finish, fold the database log into the file, exit. A second signal, or 8 seconds, forces it.
-let stopping = false;
-const stop = async (why) => {
-  if (stopping) { console.error('Stopping now.'); process.exit(1); }
-  stopping = true;
-  console.log(`${why} received: stopping.`);
-  setTimeout(() => { console.error('Took too long to stop; exiting.'); process.exit(1); }, 8000).unref();
-  try { await app.close(); } catch (e) { console.error('Problem while stopping:', e.message); process.exit(1); }
-  process.exit(0);
-};
-process.on('SIGINT', () => stop('Ctrl+C'));
-process.on('SIGTERM', () => stop('SIGTERM'));
-// A bug in one request must not leave the server half-alive and silent.
-process.on('unhandledRejection', (e) => console.error('Unhandled error (the server keeps running):', e && e.stack ? e.stack : e));
+const { start } = await import('./start.js');
+await start();
 
 ````
 
@@ -502,11 +444,12 @@ import { fileURLToPath } from 'node:url';
 import { Db } from './db.js';
 import { Presence } from './presence.js';
 import { testModeConfig, resolveSeat, guardSeat, registerTestMode } from './testmode.js';
+import { purgeFakeAccounts } from './purge.js';
 import { seedIfNeeded } from './seed.js';
 import { Hub } from './hub.js';
 import { Router, ApiError, E, sendJson, sendJsonRevalidated, etagList, parseCookies, parseBody } from './lib/http.js';
-import { Clock, sha256, safeEq } from './lib/util.js';
-import { loadSession } from './auth.js';
+import { Clock, sha256, safeEq, inviteCode } from './lib/util.js';
+import { loadSession, userFromRow } from './auth.js';
 import { sweepRestrictions } from './moderation.js';
 import { feedFromBase } from './official-sync.js';
 
@@ -551,6 +494,21 @@ export function hostAllowed(hostHeader, extra = []) {
   return LOOPBACK_HOSTS.includes(name) || extra.includes(name);
 }
 
+// Keys come from the environment (never from a file in the repository). A provider with no keys is simply not offered.
+const OAUTH = {
+  google: { authUrl: 'https://accounts.google.com/o/oauth2/v2/auth', tokenUrl: 'https://oauth2.googleapis.com/token', userUrl: 'https://openidconnect.googleapis.com/v1/userinfo', scope: 'openid profile', env: 'GOOGLE' },
+  discord: { authUrl: 'https://discord.com/oauth2/authorize', tokenUrl: 'https://discord.com/api/oauth2/token', userUrl: 'https://discord.com/api/users/@me', scope: 'identify', env: 'DISCORD' },
+};
+function oauthConfig(over) {
+  const out = {};
+  for (const [name, p] of Object.entries(OAUTH)) {
+    const o = (over && over[name]) || {};
+    const id = String(o.id ?? process.env[`LYRIANVTT_${p.env}_CLIENT_ID`] ?? '').trim(), secret = String(o.secret ?? process.env[`LYRIANVTT_${p.env}_CLIENT_SECRET`] ?? '').trim();
+    out[name] = { ...p, authUrl: o.authUrl || p.authUrl, tokenUrl: o.tokenUrl || p.tokenUrl, userUrl: o.userUrl || p.userUrl, id, secret, available: !!(id && secret) };
+  }
+  return out;
+}
+
 export async function createApp(opts = {}) {
   const config = {
     dbFile: opts.dbFile || process.env.LYRIANVTT_DB || path.join(process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(here, '..', 'data'), 'lyrianvtt.db'),
@@ -561,8 +519,12 @@ export async function createApp(opts = {}) {
     officialFeed: opts.officialFeed || feedFromBase(process.env.LVTT_OFFICIAL_FEED),
     officialFetch: opts.officialFetch || null,
     officialWaitScale: opts.officialWaitScale,
-    // Dev sign-in: ON by default for local development, OFF by default when NODE_ENV=production (then it needs LYRIANVTT_DEV_AUTH=1).
-    devAuth: opts.devAuth ?? (process.env.LYRIANVTT_DEV_AUTH === '1' || (process.env.LYRIANVTT_DEV_AUTH !== '0' && process.env.NODE_ENV !== 'production')),
+    // v0.5.20: the developer sign-in and the sample accounts are for the test suites only. They are on only when the code that builds
+    // the app asks for them (tests/support/server.mjs, tests/api/helpers.js). No environment setting turns them on, and never in production.
+    devAuth: opts.devAuth === true && process.env.NODE_ENV !== 'production',
+    samples: opts.samples === true && opts.devAuth === true && process.env.NODE_ENV !== 'production',
+    // Real Google and Discord sign-in: off until the owner supplies keys (docs/SIGN-IN.md). The addresses are fixed; tests pass stand-ins.
+    oauth: oauthConfig(opts.oauth),
     // Dev Tools test mode (ticket 14): off unless LYRIANVTT_TEST_MODE=1, never in production, and only for the configured operator.
     ...testModeConfig(opts),
     quiet: !!opts.quiet,
@@ -586,7 +548,7 @@ export async function createApp(opts = {}) {
   }
   try { app.db.migrate(); } catch (e) { app.db.close(); throw e; }
   if (app.db.lastBackup) app.log('Kept a copy of the database before updating its tables:', app.db.lastBackup);
-  seedIfNeeded(app.db, app.clock);
+  seedIfNeeded(app.db, app.clock, { samples: config.samples });
   // Minimal in-memory sliding-window limiter for anonymous/abuse-prone endpoints (full policy is a v0.3 item).
   const hits = new Map();
   // force: security limits (invite-code guessing) stay on even when the general limiter is switched off for load or QA runs.
@@ -617,6 +579,20 @@ export async function createApp(opts = {}) {
   app.tick = () => { const m = app.tickHandlers || []; for (const f of m) { try { f(); } catch (e) { app.log('tick error', e.message); } } };
   app.tickHandlers = app.tickHandlers || [];
   if (config.tickMs > 0) { app.timer = setInterval(() => app.tick(), config.tickMs); app.timer.unref(); }
+  // v0.5.20: a normal start has no pretend accounts. Any left by an older version are erased (a copy of the database is kept first).
+  if (!config.devAuth) {
+    const gone = purgeFakeAccounts(app, userFromRow);
+    if (gone.accounts && !config.quiet) console.log(`Removed ${gone.accounts} sample or test account${gone.accounts === 1 ? '' : 's'} left by an older version.${gone.backup ? ` A copy of the database as it was: ${gone.backup}` : ''}`);
+  }
+  // No Admin yet: a one-time setup code lets the owner's own account become the Admin (routes/auth.js). It is printed by the start-up, never sent to a browser.
+  app.adminSetupCode = null; app.adminSetupTries = 0;
+  app.refreshAdminSetup = () => {
+    const has = !!app.db.get("SELECT 1 AS x FROM users WHERE staff_level = 'admin' AND deleted_at IS NULL AND test_ws IS NULL LIMIT 1");
+    if (has) app.adminSetupCode = null;
+    else if (!app.adminSetupCode) { const g = () => inviteCode().slice(0, 5); app.adminSetupCode = `${g()}-${g()}-${g()}-${g()}`; app.adminSetupTries = 0; }
+    return app.adminSetupCode;
+  };
+  app.refreshAdminSetup();
   (await import('./autobackup.js')).register(app);
 
   // ---- request handling ----
@@ -1020,6 +996,7 @@ src/docs/DECISIONS-FOR-ANGELS-SWORD.md
 src/docs/OFFICIAL-DATA.md
 src/docs/OPERATIONS.md
 src/docs/SECURITY.md
+src/docs/SIGN-IN.md
 src/docs/TEST-MODE.md
 src/docs/TILES.md
 src/docs/VERSIONING.md
@@ -1286,7 +1263,9 @@ src/server/migrations.js
 src/server/moderation.js
 src/server/mods.js
 src/server/official-sync.js
+src/server/passwords.js
 src/server/presence.js
+src/server/purge.js
 src/server/routes/account.js
 src/server/routes/auth.js
 src/server/routes/builder.js
@@ -1324,6 +1303,7 @@ src/server/routes/table/shared.js
 src/server/routes/table/tokens.js
 src/server/routes/world.js
 src/server/seed.js
+src/server/start.js
 src/server/testmode.js
 src/server/tilecheck.js
 src/team/COMMS.md
@@ -1374,6 +1354,7 @@ src/tests/api/official.test.js
 src/tests/api/ops.test.js
 src/tests/api/persistence.test.js
 src/tests/api/presence.test.js
+src/tests/api/real-signin.test.js
 src/tests/api/regressions.test.js
 src/tests/api/revalidate.test.js
 src/tests/api/rollin-failures.test.js
@@ -1443,6 +1424,7 @@ src/tests/e2e/flows/test_v41_tile_text_and_look.py
 src/tests/e2e/flows/test_v42_homebrew_random.py
 src/tests/e2e/flows/test_v43_world_map_full_screen.py
 src/tests/e2e/flows/test_v44_live_world_map.py
+src/tests/e2e/flows/test_v45_real_sign_in.py
 src/tests/e2e/flows/wm_util.py
 src/tests/e2e/lib/__init__.py
 src/tests/e2e/lib/auth.py
@@ -1479,5 +1461,6 @@ src/tests/qa/privacy.test.mjs
 src/tests/qa/publish.test.mjs
 src/tests/qa/security.test.mjs
 src/tests/qa/smoke.test.mjs
+src/tests/support/server.mjs
 
 ```
