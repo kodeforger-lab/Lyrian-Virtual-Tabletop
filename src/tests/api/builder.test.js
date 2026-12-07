@@ -198,3 +198,40 @@ test('hybrid race and demon house rules', () => {
   assert.ok(B.validate(base({ race: 'Demon', ancestry: 'Mixed House', hb: { main: '', sub: '' } }), D).some((e) => e.msg.includes('second house')));
   assert.deepEqual(B.validate(base({ race: 'Demon', ancestry: 'Mixed House', house2: 'House Lir', hb: { main: '', sub: '' } }), D), []);
 });
+
+test('finishing an unrelated new build can preserve the older draft', async () => {
+  const p = t.client(); await p.signIn(unique('Keep draft'));
+  assert.equal((await p.put('/api/builder/draft', { build: base({ name: 'Older draft' }) })).status, 200);
+  const r = await p.post('/api/characters/build', { build: base({ name: 'Fresh character' }), keepDraft: true });
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.body.character.name, 'Fresh character');
+  assert.equal((await p.get('/api/builder/draft')).body.draft.name, 'Older draft');
+  assert.equal((await p.post('/api/characters/build', { build: base({ name: 'Finish the draft' }) })).status, 200);
+  assert.equal((await p.get('/api/builder/draft')).body.draft, null);
+});
+
+test('a newer explicit save survives completion and save attempts from an older tab', async () => {
+  const tabA = t.client();
+  const name = unique('Two tabs');
+  await tabA.signIn(name);
+  const tabB = t.client(); await tabB.signIn(name);
+  const wroteA = await tabA.put('/api/builder/draft', { build: base({ name: 'Draft A' }), expectedRevision: 'none' });
+  assert.equal(wroteA.status, 200, wroteA.text);
+  const openedA = (await tabA.get('/api/builder/draft')).body;
+  const wroteB = await tabB.put('/api/builder/draft', { build: base({ name: 'Draft B' }), expectedRevision: openedA.revision });
+  assert.equal(wroteB.status, 200, wroteB.text);
+  assert.notEqual(wroteB.body.revision, openedA.revision);
+
+  const staleSave = await tabA.put('/api/builder/draft', { build: openedA.draft, expectedRevision: openedA.revision });
+  assert.equal(staleSave.status, 409);
+  assert.equal(staleSave.body.error.code, 'draft_changed');
+  const first = await tabA.post('/api/characters/build', { build: openedA.draft, draftRevision: openedA.revision, keepDraft: false });
+  assert.equal(first.status, 200, first.text);
+  assert.equal(first.body.character.name, 'Draft A');
+  const remaining = (await tabB.get('/api/builder/draft')).body;
+  assert.equal(remaining.draft.name, 'Draft B');
+  assert.equal(remaining.revision, wroteB.body.revision);
+  const second = await tabB.post('/api/characters/build', { build: remaining.draft, draftRevision: remaining.revision, keepDraft: false });
+  assert.equal(second.status, 200, second.text);
+  assert.equal((await tabB.get('/api/builder/draft')).body.draft, null);
+});

@@ -1,4 +1,5 @@
 // Character builder: reference data, rule check, and the saved draft. Creation itself is POST /api/characters/build (routes/characters.js).
+import { createHash, randomUUID } from 'node:crypto';
 import { v } from '../lib/validate.js';
 import { ApiError } from '../lib/http.js';
 import { parseJson, jstr } from '../lib/util.js';
@@ -15,6 +16,14 @@ export const builderDataset = () => {
   return CACHED;
 };
 const buildBody = v.obj({ build: v.json({ maxBytes: 60000 }) });
+const draftBody = v.obj({ build: v.json({ maxBytes: 60000 }), expectedRevision: v.opt(v.str({ max: 64 })) });
+// Old rows have no revision marker. Derive a stable token until the first explicit save.
+export function draftRevision(row) {
+  if (!row) return null;
+  const data = parseJson(row.data, {});
+  return data?._draftRevision || createHash('sha256').update(String(row.updated_at) + ':' + row.data).digest('hex');
+}
+
 
 export function summarize(b) {
   const D = builderDataset();
@@ -42,12 +51,15 @@ export function register(app) {
 
   r.get('/api/builder/draft', { auth: 'user' }, (ctx) => {
     const row = db.get('SELECT data, updated_at FROM builder_drafts WHERE owner_id = ?', ctx.user.id);
-    return { draft: row ? cleanBuild(parseJson(row.data, {}), builderDataset()) : null, updatedAt: row ? row.updated_at : null };
+    return { draft: row ? cleanBuild(parseJson(row.data, {}), builderDataset()) : null, updatedAt: row ? row.updated_at : null, revision: draftRevision(row) };
   });
-  r.put('/api/builder/draft', { auth: 'user', limit: 80 * 1024, schema: buildBody }, (ctx) => {
+  r.put('/api/builder/draft', { auth: 'user', limit: 80 * 1024, schema: draftBody }, (ctx) => db.tx(() => {
+    const current = db.get('SELECT data, updated_at FROM builder_drafts WHERE owner_id = ?', ctx.user.id);
+    if (ctx.body.expectedRevision !== undefined && ctx.body.expectedRevision !== (draftRevision(current) || 'none')) throw new ApiError(409, 'draft_changed', 'The saved draft changed in another tab.');
+    const revision = randomUUID();
     const b = cleanBuild(ctx.body.build, builderDataset()); const now = app.clock.now();
-    db.run('INSERT INTO builder_drafts (owner_id, data, updated_at) VALUES (?,?,?) ON CONFLICT(owner_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at', ctx.user.id, jstr(b), now);
-    return { ok: true, updatedAt: now };
-  });
+    db.run('INSERT INTO builder_drafts (owner_id, data, updated_at) VALUES (?,?,?) ON CONFLICT(owner_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at', ctx.user.id, jstr({ ...b, _draftRevision: revision }), now);
+    return { ok: true, updatedAt: now, revision };
+  }));
   r.del('/api/builder/draft', { auth: 'user' }, (ctx) => { db.run('DELETE FROM builder_drafts WHERE owner_id = ?', ctx.user.id); return { ok: true }; });
 }

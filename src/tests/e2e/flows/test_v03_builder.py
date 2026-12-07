@@ -115,14 +115,23 @@ def test_builder_full_path_creates_a_character_with_official_numbers(actor):
     assert d["draft"] is None
 
 
-def test_builder_draft_survives_a_reload(actor):
+def test_builder_reloads_fresh_and_can_load_saved_choices(actor):
     a = actor("user"); p = a.page
     a.goto("create")
     p.locator('[data-testid="game-lyrian"]').click(); next_(p)
     p.locator('[data-testid="race-fae"]').click()
-    # autosave is debounced: wait until the saved draft really holds the choice, then reload
-    poll(lambda: "fae" in json.dumps(a.api("GET", "/api/builder/draft")[2]).lower(), what="the draft to be saved")
+    # A working copy is volatile. Save it explicitly before testing reopen.
+    assert a.api("GET", "/api/builder/draft")[2]["draft"] is None
+    p.locator('[data-testid="builder-save-draft"]').click()
+    poll(lambda: "fae" in json.dumps(a.api("GET", "/api/builder/draft")[2]).lower(), what="the explicit draft save")
+    p.locator('[data-testid="race-human"]').click()
     p.reload(); p.wait_for_load_state("networkidle")
+    assert p.locator('[data-testid="game-lyrian"]').get_attribute("aria-pressed") == "false"
+    assert p.locator('[data-testid="bld-next"]').is_disabled()
+    assert p.locator('[data-testid="race-fae"]').count() == 0
+    p.locator('[data-testid="builder-resume"]').click()
+    assert p.locator('[data-testid="game-lyrian"]').get_attribute("aria-pressed") == "true"
+    next_(p)
     assert p.locator('[data-testid="race-fae"]').get_attribute("aria-pressed") == "true"
 
 
