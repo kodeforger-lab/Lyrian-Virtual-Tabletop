@@ -1000,6 +1000,9 @@ start().catch((e) => { console.error(e); notice('The table could not open', 'Som
 README.md
 art/approved/README.md
 art/inbox/README.md
+deploy/cloudflare/README.md
+deploy/cloudflare/config.yml.example
+deploy/cloudflare/live.env.example
 docs/GEMINI.md
 docs/HANDOFF.md
 docs/ROLES.md
