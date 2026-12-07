@@ -649,4 +649,11 @@ CREATE TABLE IF NOT EXISTS world_npc_places (entry_id TEXT PRIMARY KEY, home_reg
 CREATE TABLE IF NOT EXISTS world_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);`);
     },
   },
+  {
+    id: 26,
+    name: 'real sign-in (v0.5.20): a password hash per account. Google and Discord sign-ins use the identities table that was already there',
+    up(db) {
+      db.exec(`CREATE TABLE IF NOT EXISTS credentials (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, hash TEXT NOT NULL, updated_at INTEGER NOT NULL);`);
+    },
+  },
 ];

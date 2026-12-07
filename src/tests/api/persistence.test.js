@@ -9,7 +9,7 @@ import { Client } from './helpers.js';
 test('data, sessions and seed survive a restart; seed and migrations run once', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lvtt-p-'));
   const dbFile = path.join(dir, 'p.db');
-  const boot = async () => { const app = await createApp({ dbFile, publicDir: dir, quiet: true, tickMs: 0, rateLimit: false }); await app.listen(0); return app; };
+  const boot = async () => { const app = await createApp({ devAuth: true, samples: true, dbFile, publicDir: dir, quiet: true, tickMs: 0, rateLimit: false }); await app.listen(0); return app; };
   let app = await boot();
   try {
   let c = new Client(`http://127.0.0.1:${app.port}`);
@@ -47,7 +47,7 @@ test('a corrupt or locked database file fails loudly at startup, not at first re
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lvtt-c-'));
   const dbFile = path.join(dir, 'bad.db');
   fs.writeFileSync(dbFile, 'this is not a sqlite database at all, just text, padded '.repeat(40));
-  await assert.rejects(() => createApp({ dbFile, publicDir: dir, quiet: true, tickMs: 0 }));
+  await assert.rejects(() => createApp({ devAuth: true, samples: true, dbFile, publicDir: dir, quiet: true, tickMs: 0 }));
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

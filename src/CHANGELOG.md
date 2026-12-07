@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.5.20 Real sign-in: the sample accounts and the developer sign-in are gone from the site (2026-12-06)
+**Why:** the owner said "i need all test fake accounts removed from the site and dev log in removed", chose a name and password plus real Google and Discord for sign-in, and said "First admin account will be mine that we have to link in". Issue #3.
+**Gone from a normal start (`npm start`).** The sample people (Mara, Dev, Sol, Rook and the rest) with their games, characters, tickets, reports and staff history; the developer sign-in; the pretend Google and Discord sign-in that accepted any typed name; Dev Tools test seats. `LYRIANVTT_DEV_AUTH` no longer does anything, and no setting brings any of them back. A database from an older version is cleaned at its first normal start, after a copy is kept in the backups folder. Site pages, links, icons, site pictures, world maps and the rules data stay.
+**Sign-in now.** Create an account with a name and a password (10 characters or more) on the sign-in page, or sign in with one. Only a salted scrypt hash is stored. A wrong password and an unknown name get the same answer; ten wrong tries lock a name for 15 minutes. The Account page changes the password and signs other devices out.
+**Google and Discord.** Real sign-in (authorization code with state and PKCE) is built and stays off until the owner sets each provider's two keys. The buttons appear only then. Tested against a stand-in on this computer, not against the real services.
+**The first Admin.** While the site has no Admin, the server window prints a one-time setup code at start. Entering it on the Account page makes that account the Admin. The code is never sent to a browser.
+**For tests only.** `tests/support/server.mjs` (`npm run start:test`) is the same server with the developer sign-in and the samples on; the three suites use it. It says `TEST START` in its window and refuses production.
+**Not built (K-67):** password reset, joining a Google or Discord account to a password account, a second sign-in factor.
+**How to use it:** `docs/SIGN-IN.md`.
+**Tests:** `tests/api/real-signin.test.js` (twelve), `tests/e2e/flows/test_v45_real_sign_in.py` (three); eight older tests that used the pretend sign-in were rewritten.
+
 ## v0.5.19 World map: the live map of design draft C, with town counts, the friend mark, NPC hometowns and 48-hour sightings (2026-12-06)
 **Why:** the owner said "update build with current draft C designs", after settling on the working boards that only friends and parties are marked, that a town lists who is in it when opened, that sightings are visible to all with a vote to remove them and a staff number of votes, and that an NPC has a hometown.
 **Towns.** On the world map a town shows its name, a gold number (you, your friends and party, and players who set their location to public) and, when a friend or party member is in it, the Angel's Sword mark. Nobody but you is a named pin. Picking a town opens its card: the count, then Friends and party, Known NPCs, Everyone else (location set to public), and Fallen here; "Open the map of ..." goes to the town's own map, and "Move ... here" moves your character.

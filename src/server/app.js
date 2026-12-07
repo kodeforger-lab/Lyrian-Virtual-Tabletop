@@ -6,11 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { Db } from './db.js';
 import { Presence } from './presence.js';
 import { testModeConfig, resolveSeat, guardSeat, registerTestMode } from './testmode.js';
+import { purgeFakeAccounts } from './purge.js';
 import { seedIfNeeded } from './seed.js';
 import { Hub } from './hub.js';
 import { Router, ApiError, E, sendJson, sendJsonRevalidated, etagList, parseCookies, parseBody } from './lib/http.js';
-import { Clock, sha256, safeEq } from './lib/util.js';
-import { loadSession } from './auth.js';
+import { Clock, sha256, safeEq, inviteCode } from './lib/util.js';
+import { loadSession, userFromRow } from './auth.js';
 import { sweepRestrictions } from './moderation.js';
 import { feedFromBase } from './official-sync.js';
 
@@ -55,6 +56,21 @@ export function hostAllowed(hostHeader, extra = []) {
   return LOOPBACK_HOSTS.includes(name) || extra.includes(name);
 }
 
+// Keys come from the environment (never from a file in the repository). A provider with no keys is simply not offered.
+const OAUTH = {
+  google: { authUrl: 'https://accounts.google.com/o/oauth2/v2/auth', tokenUrl: 'https://oauth2.googleapis.com/token', userUrl: 'https://openidconnect.googleapis.com/v1/userinfo', scope: 'openid profile', env: 'GOOGLE' },
+  discord: { authUrl: 'https://discord.com/oauth2/authorize', tokenUrl: 'https://discord.com/api/oauth2/token', userUrl: 'https://discord.com/api/users/@me', scope: 'identify', env: 'DISCORD' },
+};
+function oauthConfig(over) {
+  const out = {};
+  for (const [name, p] of Object.entries(OAUTH)) {
+    const o = (over && over[name]) || {};
+    const id = String(o.id ?? process.env[`LYRIANVTT_${p.env}_CLIENT_ID`] ?? '').trim(), secret = String(o.secret ?? process.env[`LYRIANVTT_${p.env}_CLIENT_SECRET`] ?? '').trim();
+    out[name] = { ...p, authUrl: o.authUrl || p.authUrl, tokenUrl: o.tokenUrl || p.tokenUrl, userUrl: o.userUrl || p.userUrl, id, secret, available: !!(id && secret) };
+  }
+  return out;
+}
+
 export async function createApp(opts = {}) {
   const config = {
     dbFile: opts.dbFile || process.env.LYRIANVTT_DB || path.join(process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(here, '..', 'data'), 'lyrianvtt.db'),
@@ -65,8 +81,12 @@ export async function createApp(opts = {}) {
     officialFeed: opts.officialFeed || feedFromBase(process.env.LVTT_OFFICIAL_FEED),
     officialFetch: opts.officialFetch || null,
     officialWaitScale: opts.officialWaitScale,
-    // Dev sign-in: ON by default for local development, OFF by default when NODE_ENV=production (then it needs LYRIANVTT_DEV_AUTH=1).
-    devAuth: opts.devAuth ?? (process.env.LYRIANVTT_DEV_AUTH === '1' || (process.env.LYRIANVTT_DEV_AUTH !== '0' && process.env.NODE_ENV !== 'production')),
+    // v0.5.20: the developer sign-in and the sample accounts are for the test suites only. They are on only when the code that builds
+    // the app asks for them (tests/support/server.mjs, tests/api/helpers.js). No environment setting turns them on, and never in production.
+    devAuth: opts.devAuth === true && process.env.NODE_ENV !== 'production',
+    samples: opts.samples === true && opts.devAuth === true && process.env.NODE_ENV !== 'production',
+    // Real Google and Discord sign-in: off until the owner supplies keys (docs/SIGN-IN.md). The addresses are fixed; tests pass stand-ins.
+    oauth: oauthConfig(opts.oauth),
     // Dev Tools test mode (ticket 14): off unless LYRIANVTT_TEST_MODE=1, never in production, and only for the configured operator.
     ...testModeConfig(opts),
     quiet: !!opts.quiet,
@@ -90,7 +110,7 @@ export async function createApp(opts = {}) {
   }
   try { app.db.migrate(); } catch (e) { app.db.close(); throw e; }
   if (app.db.lastBackup) app.log('Kept a copy of the database before updating its tables:', app.db.lastBackup);
-  seedIfNeeded(app.db, app.clock);
+  seedIfNeeded(app.db, app.clock, { samples: config.samples });
   // Minimal in-memory sliding-window limiter for anonymous/abuse-prone endpoints (full policy is a v0.3 item).
   const hits = new Map();
   // force: security limits (invite-code guessing) stay on even when the general limiter is switched off for load or QA runs.
@@ -121,6 +141,20 @@ export async function createApp(opts = {}) {
   app.tick = () => { const m = app.tickHandlers || []; for (const f of m) { try { f(); } catch (e) { app.log('tick error', e.message); } } };
   app.tickHandlers = app.tickHandlers || [];
   if (config.tickMs > 0) { app.timer = setInterval(() => app.tick(), config.tickMs); app.timer.unref(); }
+  // v0.5.20: a normal start has no pretend accounts. Any left by an older version are erased (a copy of the database is kept first).
+  if (!config.devAuth) {
+    const gone = purgeFakeAccounts(app, userFromRow);
+    if (gone.accounts && !config.quiet) console.log(`Removed ${gone.accounts} sample or test account${gone.accounts === 1 ? '' : 's'} left by an older version.${gone.backup ? ` A copy of the database as it was: ${gone.backup}` : ''}`);
+  }
+  // No Admin yet: a one-time setup code lets the owner's own account become the Admin (routes/auth.js). It is printed by the start-up, never sent to a browser.
+  app.adminSetupCode = null; app.adminSetupTries = 0;
+  app.refreshAdminSetup = () => {
+    const has = !!app.db.get("SELECT 1 AS x FROM users WHERE staff_level = 'admin' AND deleted_at IS NULL AND test_ws IS NULL LIMIT 1");
+    if (has) app.adminSetupCode = null;
+    else if (!app.adminSetupCode) { const g = () => inviteCode().slice(0, 5); app.adminSetupCode = `${g()}-${g()}-${g()}-${g()}`; app.adminSetupTries = 0; }
+    return app.adminSetupCode;
+  };
+  app.refreshAdminSetup();
   (await import('./autobackup.js')).register(app);
 
   // ---- request handling ----

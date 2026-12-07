@@ -11,6 +11,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ENTRY = ROOT / "server" / "index.js"
+# v0.5.20: the developer sign-in and the sample accounts exist only in the test start (tests/support/server.mjs).
+TEST_ENTRY = ROOT / "tests" / "support" / "server.mjs"
+
+
+def entry_for(env):
+    """The normal start when a test asks for the developer sign-in off; the test start otherwise."""
+    off = env.get("LYRIANVTT_DEV_AUTH") == "0" or (env.get("NODE_ENV") == "production" and env.get("LYRIANVTT_DEV_AUTH") != "1")
+    return ENTRY if off else TEST_ENTRY
 
 
 class ServerMissing(RuntimeError):
@@ -49,7 +57,7 @@ class AppServer:
         env.update({"PORT": str(self.port), "DATA_DIR": str(self.data_dir), "LYRIANVTT_DB": str(self.data_dir / "lyrianvtt.db"), "LYRIANVTT_HOST": "127.0.0.1", "NODE_ENV": "test"})
         env.update({k: str(v) for k, v in self.env_extra.items()})
         self._log = open(self.log_path, "ab")
-        self.proc = subprocess.Popen(["node", str(ENTRY)], cwd=str(ROOT), env=env, stdout=self._log, stderr=subprocess.STDOUT, start_new_session=True)
+        self.proc = subprocess.Popen(["node", str(entry_for(env))], cwd=str(ROOT), env=env, stdout=self._log, stderr=subprocess.STDOUT, start_new_session=True)
         t0 = time.time()
         last = None
         while time.time() - t0 < self.timeout:

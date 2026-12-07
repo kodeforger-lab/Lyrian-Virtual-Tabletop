@@ -96,18 +96,18 @@ def test_sign_in_with_dev_form_then_reload_keeps_session_then_sign_out(actor):
     assert p.locator('[data-testid="signin-gate"]').is_visible(), "protected route after sign-out"
 
 
-def test_sign_in_with_simulated_google_is_labelled_as_simulation(actor):
+def test_the_guest_menu_leads_to_the_sign_in_page_and_no_pretend_sign_in_is_offered(actor):
+    """v0.5.20: the pretend Google and Discord sign-in is gone. The menu links to the sign-in page; the test start says what it is."""
     a = actor("guest"); a.goto("home")
     p = a.page
     p.click('[data-testid="signin-button"]')
-    assert re.search(r"simulat", p.locator('[data-testid="signin-menu"]').inner_text(), re.I), "simulation must be disclosed in the menu"
-    p.click('[data-testid="signin-google"]')
-    d = p.locator('[data-testid="sim-signin-dialog"]')
-    assert d.is_visible()
-    assert re.search(r"simulat", d.inner_text(), re.I)
-    p.fill('[data-testid="sim-name"]', "e2e-google")
-    p.click('[data-testid="submit-sim"]')
-    p.wait_for_selector('[data-testid="account-menu"]')
+    menu = p.locator('[data-testid="signin-menu"]')
+    assert not re.search(r"simulat", menu.inner_text(), re.I) and p.locator('[data-testid="signin-google"], [data-testid="sim-signin-dialog"]').count() == 0
+    assert "This is a test start, not a real site." in menu.inner_text()
+    p.click('[data-testid="menu-signup"]')
+    p.wait_for_selector('[data-testid="signin-password2"]')
+    assert p.locator('[data-testid="page-title"]').inner_text() == "Create an account"
+    assert "Sign-in with Google and Discord is not set up on this site yet." in p.locator('[data-testid="signin-no-providers"]').inner_text()
 
 
 def test_account_menu_and_dialogs_close_with_escape_and_restore_focus(actor):

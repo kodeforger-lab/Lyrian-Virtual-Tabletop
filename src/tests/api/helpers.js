@@ -11,7 +11,8 @@ export async function startApp(opts = {}) {
   fs.writeFileSync(path.join(pub, 'index.html'), '<!doctype html><title>t</title><h1>app</h1>');
   fs.writeFileSync(path.join(pub, 'app.js'), 'console.log(1)');
   fs.writeFileSync(path.join(dir, 'secret.txt'), 'top secret');
-  const app = await createApp({ dbFile: path.join(dir, 'test.db'), publicDir: pub, quiet: true, tickMs: 0, rateLimit: false, ...opts });
+  // The test suites sign in through the developer sign-in as the sample accounts. Only code can ask for those (v0.5.20); a normal start has neither.
+  const app = await createApp({ dbFile: path.join(dir, 'test.db'), publicDir: pub, quiet: true, tickMs: 0, rateLimit: false, devAuth: true, samples: true, ...opts });
   await app.listen(0);
   const base = `http://127.0.0.1:${app.port}`;
   const stop = async () => { await app.close(); fs.rmSync(dir, { recursive: true, force: true }); };

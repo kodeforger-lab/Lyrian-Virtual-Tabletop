@@ -89,7 +89,7 @@ test('a database made by a newer version is refused untouched, with plain words'
     const db2 = new Db(file);
     assert.throws(() => db2.migrate(), (e) => e.code === 'schema_too_new' && /newer LyrianVTT/.test(e.message) && /Nothing was changed/.test(e.message));
     db2.close();
-    await assert.rejects(() => createApp({ dbFile: file, publicDir: dir, quiet: true, tickMs: 0 }), (e) => e.code === 'schema_too_new');
+    await assert.rejects(() => createApp({ devAuth: true, samples: true, dbFile: file, publicDir: dir, quiet: true, tickMs: 0 }), (e) => e.code === 'schema_too_new');
     assert.equal(new Db(file).get('SELECT COUNT(*) AS n FROM schema_migrations WHERE id = 999').n, 1, 'the future record is still there');
     assert.ok(fs.existsSync(file) && fs.readFileSync(file).length >= before.length - 4096);
   } finally { rm(dir); }
@@ -100,17 +100,17 @@ test('a damaged or foreign file stops the start with a restore hint', async () =
   try {
     const text = path.join(dir, 'text.db');
     fs.writeFileSync(text, 'not a database '.repeat(500));
-    await assert.rejects(() => createApp({ dbFile: text, publicDir: dir, quiet: true, tickMs: 0 }), (e) => /restore/i.test(e.message) || ['db_open', 'db_damaged'].includes(e.code));
+    await assert.rejects(() => createApp({ devAuth: true, samples: true, dbFile: text, publicDir: dir, quiet: true, tickMs: 0 }), (e) => /restore/i.test(e.message) || ['db_open', 'db_damaged'].includes(e.code));
     // A real database with its middle overwritten.
     const file = path.join(dir, 'real.db');
-    const app = await createApp({ dbFile: file, publicDir: dir, quiet: true, tickMs: 0 });
+    const app = await createApp({ devAuth: true, samples: true, dbFile: file, publicDir: dir, quiet: true, tickMs: 0 });
     for (let i = 0; i < 40; i++) app.db.run("INSERT INTO meta (key, value) VALUES (?, ?)", `k${i}`, 'v'.repeat(900));
     await app.close();
     const fd = fs.openSync(file, 'r+');
     const size = fs.fstatSync(fd).size;
     fs.writeSync(fd, Buffer.alloc(8192, 0xff), 0, 8192, Math.floor(size / 2 / 4096) * 4096);
     fs.closeSync(fd);
-    await assert.rejects(() => createApp({ dbFile: file, publicDir: dir, quiet: true, tickMs: 0 }), (e) => /restore|damaged|malformed|corrupt|not a database/i.test(e.message));
+    await assert.rejects(() => createApp({ devAuth: true, samples: true, dbFile: file, publicDir: dir, quiet: true, tickMs: 0 }), (e) => /restore|damaged|malformed|corrupt|not a database/i.test(e.message));
   } finally { rm(dir); }
 });
 
@@ -131,7 +131,7 @@ test('backup while the app runs, then restore: the later data goes, the replaced
     const r = restoreDatabase(path.join(dir, 'snap.db'), file);
     assert.ok(r.kept && fs.existsSync(r.kept), 'the database that was replaced is kept');
     assert.equal(inspect(r.kept).counts.users, made.counts.users + 1, 'the kept file still has the later user');
-    const back = await createApp({ dbFile: file, publicDir: dir, quiet: true, tickMs: 0 });
+    const back = await createApp({ devAuth: true, samples: true, dbFile: file, publicDir: dir, quiet: true, tickMs: 0 });
     try {
       assert.equal(back.db.get('SELECT COUNT(*) AS n FROM users WHERE name_key = ?', nameKey('Before Backup')).n, 1);
       assert.equal(back.db.get('SELECT COUNT(*) AS n FROM users WHERE name_key = ?', nameKey('After Backup')).n, 0);

@@ -67,12 +67,9 @@ test('BUG-016: look-alike names collide with the real name or are refused', asyn
     const r = await user.patch('/api/account', { displayName: name });
     assert.equal(r.status, 400, name + ' mixes scripts'); assert.match(JSON.stringify(r.body.error.details), /writing systems/);
   }
-  const c = t.client();
-  const sim = await c.post('/api/auth/sim/google', { displayName: 'Ｍａｒａ', email: 'fake-mara@example.test' });
-  assert.equal(sim.status, 200);
-  assert.notEqual(sim.body.user.id, (await admin.get('/api/me')).body.user.id);
-  assert.equal(sim.body.user.staff, null);
-  assert.match(sim.body.user.displayName, /\(google\)/);
+  // v0.5.20: a new account cannot take a look-alike of an existing name either.
+  for (const name of ['Ｍａｒａ', 'MARA', 'ᴹᵃʳᵃ']) { const s = await t.client().post('/api/auth/signup', { displayName: name, password: 'a long enough phrase' }); assert.equal(s.status, 409, name); assert.equal(s.body.error.code, 'name_taken'); }
+  assert.equal((await t.client().post('/api/auth/signup', { displayName: 'Mаra', password: 'a long enough phrase' })).status, 400, 'mixed writing systems');
   assert.equal((await t.client().post('/api/auth/dev-signin', { displayName: 'Мара Д' })).status, 200, 'a pure single-script name is still fine');
   assert.equal((await t.client().post('/api/auth/dev-signin', { displayName: 'José Ñandú' })).status, 200, 'accented Latin is still fine');
   assert.equal((await admin.post('/api/staff/roster', { name: 'Rооk', level: 'moderator' })).status, 400);
@@ -116,27 +113,27 @@ test('BUG-011: DATA_DIR is honoured and created; LYRIANVTT_DB overrides it', asy
   const saved = { d: process.env.DATA_DIR, b: process.env.LYRIANVTT_DB };
   try {
     process.env.DATA_DIR = target; delete process.env.LYRIANVTT_DB;
-    const app = await createApp({ publicDir: dir, quiet: true, tickMs: 0 });
+    const app = await createApp({ devAuth: true, samples: true, publicDir: dir, quiet: true, tickMs: 0 });
     assert.equal(app.config.dbFile, path.join(target, 'lyrianvtt.db'));
     assert.ok(fs.existsSync(path.join(target, 'lyrianvtt.db')));
     await app.close();
     process.env.LYRIANVTT_DB = path.join(dir, 'exact.db');
-    const app2 = await createApp({ publicDir: dir, quiet: true, tickMs: 0 });
+    const app2 = await createApp({ devAuth: true, samples: true, publicDir: dir, quiet: true, tickMs: 0 });
     assert.equal(app2.config.dbFile, path.join(dir, 'exact.db'));
     await app2.close();
   } finally { for (const [k, v] of [['DATA_DIR', saved.d], ['LYRIANVTT_DB', saved.b]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('BUG-012: dev sign-in is on for local dev, off by default in production, explicit opt-in works', async () => {
+test('BUG-012 (v0.5.20 rule): the developer sign-in is off unless the code building the app asks for it; the environment cannot ask', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lvtt-da-'));
   const saved = { n: process.env.NODE_ENV, d: process.env.LYRIANVTT_DEV_AUTH };
-  const make = async () => { const a = await createApp({ dbFile: path.join(dir, Math.random() + '.db'), publicDir: dir, quiet: true, tickMs: 0 }); const on = a.config.devAuth; await a.close(); return on; };
+  const make = async (opts) => { const a = await createApp({ dbFile: path.join(dir, Math.random() + '.db'), publicDir: dir, quiet: true, tickMs: 0, ...opts }); const on = a.config.devAuth; await a.close(); return on; };
   try {
     delete process.env.NODE_ENV; delete process.env.LYRIANVTT_DEV_AUTH;
-    assert.equal(await make(), true);
-    process.env.LYRIANVTT_DEV_AUTH = '0'; assert.equal(await make(), false);
-    process.env.NODE_ENV = 'production'; delete process.env.LYRIANVTT_DEV_AUTH; assert.equal(await make(), false, 'production: off unless asked for');
-    process.env.LYRIANVTT_DEV_AUTH = '1'; assert.equal(await make(), true);
+    assert.equal(await make({}), false, 'off by default');
+    process.env.LYRIANVTT_DEV_AUTH = '1'; assert.equal(await make({}), false, 'the old setting does nothing');
+    assert.equal(await make({ devAuth: true }), true, 'the test suites ask in code');
+    process.env.NODE_ENV = 'production'; assert.equal(await make({ devAuth: true }), false, 'never in production');
   } finally { for (const [k, v] of [['NODE_ENV', saved.n], ['LYRIANVTT_DEV_AUTH', saved.d]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } fs.rmSync(dir, { recursive: true, force: true }); }
   const off = await startApp({ devAuth: false });
   try { assert.equal((await off.client().post('/api/auth/dev-signin', { displayName: 'Mara' })).status, 404); assert.equal((await off.client().get('/api/health')).body.devAuth, false); } finally { await off.stop(); }

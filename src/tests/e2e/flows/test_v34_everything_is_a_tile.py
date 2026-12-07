@@ -26,7 +26,7 @@ def test_nothing_on_a_page_sits_outside_a_tile(actor):
         p.wait_for_selector('#view .tile-cell [data-testid="site-footer"]')
         loose = p.evaluate("""() => [...document.querySelectorAll('#view > *')].filter((el) => !el.matches('.prevribbon') && !el.querySelector('.tile-cell') && el.textContent.trim()).map((el) => el.className || el.tagName)""")
         assert loose == [], f"{page}: content outside any tile: {loose}"
-    g = actor("guest"); g.goto("home"); g.goto("signin"); g.page.wait_for_selector('.tile-cell[data-tid="signin:form"] [data-testid="signin-google-page"]')
+    g = actor("guest"); g.goto("home"); g.goto("signin"); g.page.wait_for_selector('.tile-cell[data-tid="signin:form"] [data-testid="form-signin"]')
     assert g.page.locator('#view .tile-cell [data-testid="site-footer"]').count() == 1
 
 
@@ -74,7 +74,7 @@ def test_a_published_removal_is_what_visitors_get(actor):
 def test_the_sign_in_page_is_editable_and_its_form_is_the_one_tile_that_stays(actor):
     a, p, f = _open(actor, "signin")
     cell = f.locator('.tile-cell[data-tid="signin:form"]'); cell.wait_for()
-    assert f.locator('[data-testid="signin-google-page"]').count() == 1, "the preview shows the form a signed-out visitor gets"
+    assert f.locator('[data-testid="form-signin"]').count() == 1, "the preview shows the form a signed-out visitor gets"
     p.locator('[data-testid="layer-signin:form"]').click()
     f.locator('[data-testid="gv-sel"]').wait_for(); assert f.locator('[data-testid="gv-remove"]').is_disabled() and f.locator('[data-testid="gv-hide"]').is_disabled()
     n0 = int(f.locator('[data-testid="gv-where"]').inner_text().split("span ")[1].split(" ")[0])

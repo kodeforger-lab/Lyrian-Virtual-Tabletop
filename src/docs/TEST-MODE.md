@@ -5,7 +5,7 @@ It is ticket 14 of the table build brief. It is for local workflow testing; it d
 
 ## Turning it on
 
-1. Start the server with test mode on: `LYRIANVTT_TEST_MODE=1 npm start` (Windows PowerShell: `$env:LYRIANVTT_TEST_MODE=1; npm start`).
+1. Start the test start with test mode on: `LYRIANVTT_TEST_MODE=1 npm run start:test` (Windows PowerShell: `$env:LYRIANVTT_TEST_MODE=1; npm run start:test`). A normal start (`npm start`) has no Dev Tools (0.5.20).
 2. Sign in with the dev sign-in as **Kode**.
 3. Open the account menu and choose **Dev Tools**, or go to `/devtools.html`.
 4. Press **Activate Test Mode**. A test table and five seats are made.
@@ -21,7 +21,7 @@ Test Moderator and Test Admin are staff accounts that are not members of the tab
 
 ## Rules the server enforces
 
-- Off by default. Never on when `NODE_ENV=production`. Needs dev sign-in to be on.
+- Off by default. Never on when `NODE_ENV=production`. Needs the developer sign-in, which exists only in the test start, so a normal start can never have it.
 - Only the configured operator may see or use Dev Tools. The match is on the stored sign-in identity (provider `dev`, subject from
   `LYRIANVTT_TEST_OPERATOR`, default `Kode`), not on the display name, a role or anything the browser sends. Everyone else gets 404.
 - A seat is a real, disposable account. Every normal permission check and redaction runs under it; test mode adds no shortcuts.

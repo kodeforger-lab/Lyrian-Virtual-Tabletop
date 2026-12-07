@@ -96,7 +96,8 @@ test('sign-ins are limited per address so nobody can flood the database with acc
     }
     assert.equal(ok, 40); assert.equal(limited.status, 429); assert.ok(Number(limited.headers.get('retry-after')) >= 1);
     assert.equal(users() - before, 40, 'the refused sign-in made no account');
-    assert.equal((await t.client().post('/api/auth/sim/google', { displayName: 'Another' })).status, 429, 'the simulated providers share the limit');
+    assert.equal((await t.client().post('/api/auth/signup', { displayName: 'Another', password: 'a long enough phrase' })).status, 429, 'creating an account shares the limit');
+    assert.equal((await t.client().post('/api/auth/signin', { displayName: 'Another', password: 'a long enough phrase' })).status, 429, 'and so does signing in with a password');
   } finally { await t.stop(); }
 });
 

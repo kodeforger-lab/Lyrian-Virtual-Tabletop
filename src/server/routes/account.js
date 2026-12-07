@@ -52,14 +52,10 @@ export function register(app) {
     return { ok: true, removed: wipeOwned(ctx.user.id, { keepAccepted: true }) };
   }));
 
-  r.del('/api/account', { auth: 'user', schema: confirmed }, (ctx) => db.tx(() => {
-    mustConfirm(ctx);
-    app.rateLimit(ctx, `acct-delete:${ctx.user.id}`, 3, 60 * 60 * 1000, { force: true });
-    const u = ctx.user; const id = u.id; const now = app.clock.now();
-    if (u.staff === 'admin' && db.get("SELECT COUNT(*) AS n FROM users WHERE staff_level = 'admin' AND deleted_at IS NULL AND test_ws IS NULL").n <= 1) throw E.conflict('You are the last admin. Add another admin first.', 'last_admin');
-    const live = inSession(id);
-    if (live) throw E.conflict(`Your character is in a running session at "${live.name}". Delete your account after the session.`, 'locked_in_session');
-
+  // Everything that goes when an account goes. Used by the person deleting their own account and, at a normal start, for pretend
+  // accounts left by an older version (server/purge.js). The caller holds the transaction.
+  function eraseAccount(u, { quiet = false } = {}) {
+    const id = u.id; const now = app.clock.now();
     // Games this account runs: a table nobody else sits at is removed; a table with players is closed and made private, and they are told.
     for (const g of db.all('SELECT * FROM games WHERE gm_id = ?', id)) {
       const others = db.all("SELECT user_id FROM game_members WHERE game_id = ? AND user_id != ? AND role IN ('player','spectator')", g.id, id);
@@ -88,8 +84,21 @@ export function register(app) {
     db.run("UPDATE tickets SET user_id = NULL, by_name = 'Deleted user' WHERE user_id = ?", id);
     db.run("UPDATE reports SET by_id = NULL, by_name = 'Deleted user' WHERE by_id = ?", id);
     if (!u.staff) db.run('DELETE FROM assets WHERE owner_id = ?', id);
-    if (u.staff) audit(app, u, 'Deleted an account', u.displayName);
+    if (u.staff && !quiet) audit(app, u, 'Deleted an account', u.displayName);
     db.run("UPDATE users SET deleted_at = ?, display_name = 'Deleted user', name_key = ?, email = NULL, staff_level = NULL, staff_since = NULL, restricted = 0, trusted_gm = 0, prefs = '{}', onboarding = '{}' WHERE id = ?", now, `deleted:${id}`, id);
+    db.run('DELETE FROM credentials WHERE user_id = ?', id);
+  }
+  app.eraseAccount = eraseAccount;
+
+  r.del('/api/account', { auth: 'user', schema: confirmed }, (ctx) => db.tx(() => {
+    mustConfirm(ctx);
+    app.rateLimit(ctx, `acct-delete:${ctx.user.id}`, 3, 60 * 60 * 1000, { force: true });
+    const u = ctx.user; const id = u.id;
+    if (u.staff === 'admin' && db.get("SELECT COUNT(*) AS n FROM users WHERE staff_level = 'admin' AND deleted_at IS NULL AND test_ws IS NULL").n <= 1) throw E.conflict('You are the last admin. Add another admin first.', 'last_admin');
+    const live = inSession(id);
+    if (live) throw E.conflict(`Your character is in a running session at "${live.name}". Delete your account after the session.`, 'locked_in_session');
+
+    eraseAccount(u);
     ctx.res.setHeader('Set-Cookie', clearCookie());
     return { ok: true };
   }));

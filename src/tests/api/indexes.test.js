@@ -12,7 +12,7 @@ const q = (n) => `"${n}"`;
 const usingIndex = (db, sql) => db.raw.prepare('EXPLAIN QUERY PLAN ' + sql).all().map((r) => r.detail);
 
 test('every foreign key has an index that starts with its column (so a delete never reads the whole child table)', async () => {
-  const app = await createApp({ dbFile: ':memory:', quiet: true, tickMs: 0 });
+  const app = await createApp({ devAuth: true, samples: true, dbFile: ':memory:', quiet: true, tickMs: 0 });
   try {
     const missing = [];
     const tables = app.db.all("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'").map((r) => r.name);
@@ -27,7 +27,7 @@ test('every foreign key has an index that starts with its column (so a delete ne
 });
 
 test('the per-visit lookups use an index', async () => {
-  const app = await createApp({ dbFile: ':memory:', quiet: true, tickMs: 0 });
+  const app = await createApp({ devAuth: true, samples: true, dbFile: ':memory:', quiet: true, tickMs: 0 });
   try {
     const cases = {
       'a token owned by a player at a table': 'SELECT * FROM table_tokens WHERE game_id = ? AND owner_id = ?',
@@ -58,7 +58,7 @@ test('an existing database gets the indexes on update, keeps every row, and the 
     old.close();
     const db = new Db(file);
     const applied = db.migrate({ backupDir: path.join(dir, 'bk') });
-    assert.deepEqual(applied, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]);   // 8 test mode, 9 map size, 10 homebrew and social, 11 world maps and permanent death, 14 table layouts (0.4.0), 15 web editor pages, menu and site polls (0.4.2), 16 staff roles and moderation (0.4.3)
+    assert.deepEqual(applied, [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]);   // 8 test mode, 9 map size, 10 homebrew and social, 11 world maps and permanent death, 14 table layouts (0.4.0), 15 web editor pages, menu and site polls (0.4.2), 16 staff roles and moderation (0.4.3)
     const after = db.get('SELECT COUNT(*) AS n FROM sqlite_master WHERE type = ?', 'index').n;
     assert.ok(after > before + 20, `${before} -> ${after} indexes`);
     assert.equal(db.get('SELECT COUNT(*) AS n FROM users').n, 1, 'rows are untouched');

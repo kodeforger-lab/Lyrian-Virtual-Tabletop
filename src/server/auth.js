@@ -61,11 +61,14 @@ export function caps(app, user) {
 
 export function meOut(app, user, csrf) {
   const providers = app.db.all('SELECT provider, simulated FROM identities WHERE user_id = ?', user.id).map((p) => ({ provider: p.provider, simulated: !!p.simulated }));
+  // Called nameSignIn, not by the word for the secret: nothing about the secret itself is ever sent.
+  const nameSignIn = !!app.db.get('SELECT 1 AS x FROM credentials WHERE user_id = ?', user.id);
+  if (nameSignIn) providers.unshift({ provider: 'name', simulated: false });
   // Dev Tools shows only for the configured test operator identity, and only when the server has test mode on.
   const op = app.config.testMode && app.config.devAuth ? app.config.testOperator : null;
   const devTools = !!(op && app.db.get('SELECT 1 AS x FROM identities WHERE user_id = ? AND provider = ? AND subject = ?', user.id, op.provider, op.subject));
   return {
-    devTools,
+    devTools, nameSignIn, adminSetup: !!(app.refreshAdminSetup && app.refreshAdminSetup()),
     id: user.id, displayName: user.displayName, email: user.email, staff: user.staff, caps: caps(app, user), csrf,
     restricted: user.restricted, trustedGm: user.trustedGm, providers, createdAt: user.createdAt, prefs: user.prefs, onboarding: user.onboarding,
   };
@@ -87,7 +90,6 @@ export function findOrCreateUser(app, { displayName, provider, subject, email, s
       id = newId('usr');
       let name = displayName;
       // Different provider, same display name: make the new account's name unique instead of merging accounts.
-      if (db.get('SELECT 1 AS x FROM users WHERE name_key = ?', nameKey(name))) name = `${displayName} (${provider})`.slice(0, 40);
       let n = 2;
       while (db.get('SELECT 1 AS x FROM users WHERE name_key = ?', nameKey(name))) name = `${displayName.slice(0, 34)} ${n++}`;
       db.run('INSERT INTO users (id, display_name, name_key, email, created_at) VALUES (?,?,?,?,?)', id, name, nameKey(name), email || null, now);

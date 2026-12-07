@@ -1,7 +1,12 @@
-// Health, session, sign-in (dev + simulated SSO), account, notifications, Patreon stub, dev clock.
+// Health, session, sign-in, account, notifications, Patreon stub, dev clock.
+// v0.5.20 sign-in: a name and a password, or Google or Discord once the owner has supplied keys. The developer sign-in exists for the
+// test suites only (app.config.devAuth); the pretend Google and Discord sign-in that accepted any typed name is gone.
 import { v } from '../lib/validate.js';
 import { E, ApiError } from '../lib/http.js';
-import { iso, jstr, nameKey, nameProblem, sha256 } from '../lib/util.js';
+import crypto from 'node:crypto';
+import { iso, jstr, nameKey, nameProblem, sha256, token, safeEq, newId } from '../lib/util.js';
+import { hashPassword, verifyPassword, passwordProblem, PASSWORD_MAX } from '../passwords.js';
+import { audit } from '../common.js';
 import { API_VERSION, APP_VERSION, BUILD_AT } from '../app.js';
 import { createSession, sessionCookie, clearCookie, meOut, findOrCreateUser, userFromRow, savePrefs, DEFAULT_PREFS, SESSION_MAX_AGE_MS } from '../auth.js';
 import { listLimit } from '../common.js';
@@ -16,16 +21,16 @@ export function register(app) {
 
   r.get('/api/health', { auth: 'guest' }, () => {
     db.get('SELECT 1 AS ok');
-    return { ok: true, apiVersion: API_VERSION, appVersion: APP_VERSION, build: BUILD_AT, time: iso(app.clock.now()), db: 'ok', devAuth: app.config.devAuth, simulation: true };
+    return { ok: true, apiVersion: API_VERSION, appVersion: APP_VERSION, build: BUILD_AT, time: iso(app.clock.now()), db: 'ok', devAuth: app.config.devAuth, simulation: app.config.devAuth };
   });
 
   r.get('/api/me', { auth: 'guest' }, (ctx) => (ctx.user ? { authenticated: true, user: meOut(app, ctx.user, ctx.sess.csrf) } : { authenticated: false, user: null }));
 
   r.get('/api/auth/providers', { auth: 'guest' }, () => ({
     providers: [
-      { id: 'dev', available: app.config.devAuth, simulated: true },
-      { id: 'google', available: true, simulated: true },
-      { id: 'discord', available: true, simulated: true },
+      { id: 'password', available: true },
+      ...(app.config.devAuth ? [{ id: 'dev', available: true, simulated: true }] : []),
+      ...['google', 'discord'].map((id) => (app.config.oauth[id].available ? { id, available: true } : { id, available: false, reason: 'Not set up yet.' })),
       { id: 'patreon', available: false, reason: 'Patreon linking is not available yet.' },
     ],
   }));
@@ -50,14 +55,112 @@ export function register(app) {
     return signin(ctx, user);
   });
 
-  r.post('/api/auth/sim/:provider', { auth: 'guest', schema: v.obj({ displayName: displayName(), email: v.opt(v.str({ max: 254, pattern: EMAIL_RX, patternMessage: 'must be an email address' })) }) }, (ctx) => {
-    const provider = ctx.params.provider;
-    if (provider !== 'google' && provider !== 'discord') throw E.notFound('Unknown sign-in provider.');
+  // ---- a name and a password ----
+  const password = () => v.str({ min: 1, max: PASSWORD_MAX });
+  // Wrong guesses are counted per name as well as per address, so one name cannot be hammered from many places. Kept in memory; always on.
+  const misses = new Map(); const MISS_MAX = 10, MISS_MS = 15 * 60 * 1000;
+  const locked = (key) => { const a = (misses.get(key) || []).filter((t) => Date.now() - t < MISS_MS); misses.set(key, a); return a.length >= MISS_MAX; };
+  const miss = (key) => { const a = misses.get(key) || []; a.push(Date.now()); misses.set(key, a); if (misses.size > 5000) for (const [k, val] of misses) if (!val.length || Date.now() - val[val.length - 1] > MISS_MS) misses.delete(k); };
+  const tooMany = () => new ApiError(429, 'rate_limited', 'Too many wrong tries for that name. Wait 15 minutes and try again.').withHeaders({ 'Retry-After': String(MISS_MS / 1000) });
+
+  r.post('/api/auth/signup', { auth: 'guest', schema: v.obj({ displayName: displayName(), password: password() }) }, async (ctx) => {
+    signinLimit(ctx); app.rateLimit(ctx, 'signup', 10, 60 * 60 * 1000);
+    const name = ctx.body.displayName.trim(); const why = passwordProblem(ctx.body.password, name);
+    if (why) throw E.badRequest(why, [{ field: 'password', message: why }]);
+    const taken = () => db.get('SELECT 1 AS x FROM users WHERE name_key = ?', nameKey(name));
+    if (taken()) throw E.conflict('That name is taken. Choose another.', 'name_taken');
+    const hash = await hashPassword(ctx.body.password);
+    const user = db.tx(() => {
+      if (taken()) throw E.conflict('That name is taken. Choose another.', 'name_taken');
+      const id = newId('usr'); const now = app.clock.now();
+      db.run('INSERT INTO users (id, display_name, name_key, created_at) VALUES (?,?,?,?)', id, name, nameKey(name), now);
+      db.run('INSERT INTO credentials (user_id, hash, updated_at) VALUES (?,?,?)', id, hash, now);
+      return userFromRow(db.get('SELECT * FROM users WHERE id = ?', id));
+    });
+    return signin(ctx, user);
+  });
+
+  r.post('/api/auth/signin', { auth: 'guest', schema: v.obj({ displayName: v.str({ min: 1, max: 40 }), password: password() }) }, async (ctx) => {
     signinLimit(ctx);
-    // SIMULATION: no external service is contacted. The subject is derived from the email or name.
-    const subject = sha256(`${provider}:${(ctx.body.email || ctx.body.displayName).toLowerCase()}`).slice(0, 24);
-    const user = findOrCreateUser(app, { displayName: ctx.body.displayName, provider, subject, email: ctx.body.email, simulated: true });
-    return { ...signin(ctx, user), simulated: true };
+    const key = nameKey(ctx.body.displayName); if (locked(key)) throw tooMany();
+    const row = db.get('SELECT u.*, c.hash FROM users u JOIN credentials c ON c.user_id = u.id WHERE u.name_key = ? AND u.deleted_at IS NULL AND u.test_ws IS NULL', key);
+    // The same answer, after the same work, whether the name is unknown or the password is wrong.
+    if (!await verifyPassword(ctx.body.password, row ? row.hash : null)) { miss(key); throw new ApiError(401, 'bad_credentials', 'That name and password do not match.'); }
+    misses.delete(key);
+    return signin(ctx, userFromRow(row));
+  });
+
+  // Change the password, or set a first one on an account that signs in with Google or Discord. Every other device is signed out.
+  r.post('/api/account/password', { auth: 'user', schema: v.obj({ current: v.opt(password()), next: password() }) }, async (ctx) => {
+    app.rateLimit(ctx, `pw:${ctx.user.id}`, 10, 15 * 60 * 1000, { force: true });
+    const cur = db.get('SELECT hash FROM credentials WHERE user_id = ?', ctx.user.id);
+    if (cur && !await verifyPassword(ctx.body.current || '', cur.hash)) throw E.forbidden('Your current password is not right.', 'bad_credentials');
+    const why = passwordProblem(ctx.body.next, ctx.user.displayName);
+    if (why) throw E.badRequest(why, [{ field: 'next', message: why }]);
+    const hash = await hashPassword(ctx.body.next);
+    db.run('INSERT INTO credentials (user_id, hash, updated_at) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET hash = excluded.hash, updated_at = excluded.updated_at', ctx.user.id, hash, app.clock.now());
+    const ended = db.run('DELETE FROM sessions WHERE user_id = ? AND id_hash != ?', ctx.user.id, ctx.session.idHash);
+    return { ok: true, ended: Number(ended.changes) };
+  });
+
+  // ---- the first Admin ----
+  // While no Admin exists, the server window shows a one-time setup code. The signed-in account that sends it becomes the Admin.
+  r.post('/api/auth/claim-admin', { auth: 'user', schema: v.obj({ code: v.str({ min: 1, max: 40 }) }) }, (ctx) => db.tx(() => {
+    app.rateLimit(ctx, 'claim-admin', 5, 10 * 60 * 1000, { force: true });
+    const code = app.refreshAdminSetup();
+    if (!code) throw E.conflict('This site already has an Admin. Ask them for a staff role.', 'admin_exists');
+    if (ctx.testSeat) throw E.forbidden('A test seat cannot become the Admin.', 'forbidden');
+    const sent = ctx.body.code.trim().toUpperCase();
+    if (!safeEq(sent, code)) {
+      // Twenty wrong codes and this one is thrown away: a new one appears at the next start.
+      if (++app.adminSetupTries >= 20) { app.adminSetupCode = `void-${token(24)}`; app.log('The Admin setup code was guessed wrong 20 times and is now void. Restart the server for a new one.'); }
+      throw E.forbidden('That setup code is not right.', 'bad_code');
+    }
+    db.run("UPDATE users SET staff_level = 'admin', staff_role = NULL, staff_since = ? WHERE id = ?", app.clock.now(), ctx.user.id);
+    app.adminSetupCode = null;
+    audit(app, { ...ctx.user, staff: 'admin' }, 'Became the first Admin with the setup code', ctx.user.displayName);
+    app.log(`${ctx.user.displayName} is now the Admin (setup code used).`);
+    return { user: meOut(app, userFromRow(db.get('SELECT * FROM users WHERE id = ?', ctx.user.id)), ctx.sess.csrf) };
+  }));
+
+  // ---- Google and Discord (OAuth 2 authorization code with PKCE) ----
+  // Offered only when the owner has set that provider's client ID and secret. The browser is sent to the provider and comes back with a
+  // code; the server exchanges it and reads one thing, the account's id and name. No pretend version exists.
+  const OAUTH_COOKIE = 'lvtt_oauth';
+  const oauthCookie = (val, age) => `${OAUTH_COOKIE}=${val}; HttpOnly; SameSite=Lax; Path=/api/auth/oauth; Max-Age=${age}${app.config.secure ? '; Secure' : ''}`;
+  const provider = (ctx) => { const p = app.config.oauth[ctx.params.provider]; if (!p || !Object.hasOwn(app.config.oauth, ctx.params.provider)) throw E.notFound('Unknown sign-in provider.'); if (!p.available) throw new ApiError(404, 'not_available', 'That sign-in is not set up yet.'); return p; };
+  const callbackUrl = (ctx) => `${app.config.secure ? 'https' : 'http'}://${ctx.req.headers.host}/api/auth/oauth/${ctx.params.provider}/callback`;
+  const go = (ctx, to, cookies = []) => { ctx.res.writeHead(302, { Location: to, 'Set-Cookie': cookies, 'Cache-Control': 'no-store' }); ctx.res.end(); };
+  const readJson = async (url, init) => { const res = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(10000) }); if (!res.ok) throw new Error(`answered ${res.status}`); return res.json(); };
+  // A provider's name is made to fit the site's rules for names; if nothing usable is left, the account starts as "Adventurer".
+  const cleanName = (s) => { const n = String(s || '').normalize('NFKC').replace(/[^\p{L}\p{N} _.'-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 34); return n.length >= 2 && !nameProblem(n) ? n : 'Adventurer'; };
+
+  r.get('/api/auth/oauth/:provider/start', { auth: 'guest' }, (ctx) => {
+    const p = provider(ctx); signinLimit(ctx);
+    const state = token(24), verifier = token(48);
+    const q = new URLSearchParams({ response_type: 'code', client_id: p.id, redirect_uri: callbackUrl(ctx), scope: p.scope, state, code_challenge: crypto.createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256' });
+    go(ctx, `${p.authUrl}?${q}`, [oauthCookie(`${ctx.params.provider}.${state}.${verifier}`, 600)]);
+  });
+
+  r.get('/api/auth/oauth/:provider/callback', { auth: 'guest' }, async (ctx) => {
+    const p = provider(ctx); signinLimit(ctx);
+    const failed = (why) => { app.log(`Sign-in with ${ctx.params.provider} did not finish: ${why}`); go(ctx, '/#/signin?problem=provider', [oauthCookie('', 0)]); };
+    const [who, state, verifier] = String((ctx.req.headers.cookie || '').split(/;\s*/).map((c) => c.split('=')).find(([k]) => k === OAUTH_COOKIE)?.[1] || '').split('.');
+    if (who !== ctx.params.provider || !state || !verifier || typeof ctx.query.state !== 'string' || !safeEq(ctx.query.state, state)) return failed('the reply did not match the request that was sent');
+    if (typeof ctx.query.code !== 'string' || !ctx.query.code || ctx.query.code.length > 2000) return failed(ctx.query.error ? 'the provider reported a refusal' : 'no code came back');
+    let subject, name;
+    try {
+      const tok = await readJson(p.tokenUrl, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
+        body: new URLSearchParams({ grant_type: 'authorization_code', code: ctx.query.code, redirect_uri: callbackUrl(ctx), client_id: p.id, client_secret: p.secret, code_verifier: verifier }) });
+      if (!tok || typeof tok.access_token !== 'string' || !tok.access_token) throw new Error('no access token');
+      const me = await readJson(p.userUrl, { headers: { Authorization: `Bearer ${tok.access_token}`, Accept: 'application/json' } });
+      subject = String((me && (me.sub ?? me.id)) ?? ''); name = me && (me.name || me.global_name || me.username);
+    } catch (e) { return failed(`could not reach the provider (${e.message})`); }
+    if (!/^[\w.:@-]{1,128}$/.test(subject)) return failed('the provider sent no usable account id');
+    const user = findOrCreateUser(app, { displayName: cleanName(name), provider: ctx.params.provider, subject, simulated: false });
+    if (user.deleted) return failed('that account was deleted');
+    const s = createSession(app, user.id);
+    go(ctx, '/', [sessionCookie(app, s.raw), oauthCookie('', 0)]);
   });
 
   r.post('/api/auth/signout', { auth: 'user' }, (ctx) => {

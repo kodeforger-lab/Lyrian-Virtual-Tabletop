@@ -10,11 +10,15 @@ import { simulatedOfficialText } from './connections.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(here, 'data', f), 'utf8'));
 
-export function seedIfNeeded(db, clock) {
+export function seedIfNeeded(db, clock, { samples = false } = {}) {
+  const has = (k) => !!db.get('SELECT value FROM meta WHERE key = ?', k);
   let fresh = false;
-  if (!db.get("SELECT value FROM meta WHERE key = 'seed_v01'")) { db.tx(() => { seedV01(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_v01', '1')"); }); fresh = true; }
+  // A database made before v0.5.20 got the base data and the samples together under 'seed_v01'.
+  if (!has('seed_v01') && !has('seed_base')) { db.tx(() => { seedBase(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_base', '1')"); }); fresh = true; }
+  if (!samples) return fresh;
+  if (!has('seed_v01')) db.tx(() => { seedSamples(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_v01', '1')"); });
   // v0.2 samples are added to databases that were seeded by v0.1 as well.
-  if (!db.get("SELECT value FROM meta WHERE key = 'seed_v02'")) db.tx(() => { seedV02(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_v02', '1')"); });
+  if (!has('seed_v02')) db.tx(() => { seedV02(db, clock.now()); db.run("INSERT INTO meta (key, value) VALUES ('seed_v02', '1')"); });
   return fresh;
 }
 
@@ -29,7 +33,33 @@ function seedV02(db, now) {
   sample('ctn_sample_c', 'Rule', 'Sample Rest Rule', '', '', 'Staff edited wording (sample).', 'Earlier official wording (sample).');
 }
 
-function seedV01(db, now) {
+// What every install needs before anyone signs in: the starter pages, footer, links, icons, picture slots, and the reference lists.
+function seedBase(db, now) {
+  // ----- pages, footer, links, icons, slots -----
+  for (const key of D.PAGE_KEYS) {
+    const doc = D.emptyDoc();
+    doc.tiles = D.DEFAULT_TILES[key] || [];
+    doc.blocks = D.DEFAULT_BLOCKS[key] || [];
+    db.run('INSERT INTO pages (key, title, live, version, live_at) VALUES (?,?,?,1,?)', key, D.PAGE_TITLES[key], jstr(doc), now);
+    db.run('INSERT INTO page_history (page_key, version, doc, footer, by_name, by_level, at) VALUES (?,?,?,?,?,?,?)', key, 1, jstr(doc), null, 'Original build', '', now);
+  }
+  db.run("INSERT INTO site_kv (key, value, version, updated_at) VALUES ('footer_live', ?, 1, ?)", jstr(D.DEFAULT_FOOTER), now);
+  for (const l of D.DEFAULT_LINKS) db.run('INSERT INTO links (id, label, type, url, icon, style, new_tab) VALUES (?,?,?,?,?,?,?)', l.id, l.label, l.type, l.url, l.icon, l.style, l.newTab);
+  for (const i of D.DEFAULT_ICONS) db.run("INSERT INTO icons (id, name, kind, spec) VALUES (?,?,'built',?)", i.id, i.name, jstr(i.spec));
+  for (const s of D.SLOTS) db.run('INSERT INTO slots (id, name, w, h) VALUES (?,?,?,?)', s.id, s.name, s.w, s.h);
+
+  // ----- official reference data (titles and names only) -----
+  const rb = readJson('rulebook.json');
+  rb.sections.forEach((s, i) => db.run('INSERT INTO rulebook_sections (idx, level, title, anchor) VALUES (?,?,?,?)', i, s.level, s.title, s.anchor));
+  db.run("INSERT INTO meta (key, value) VALUES ('rulebook_version', ?)", rb.version);
+  const mon = readJson('monsters.json');
+  for (const m of mon.monsters) db.run('INSERT INTO compendium_official (name, rank, type, danger, summon, region, source_version) VALUES (?,?,?,?,?,?,?)', m.name, m.rank, m.type, m.danger, m.summon ? 1 : 0, 'Unassigned', mon.version);
+
+  db.run("INSERT INTO site_kv (key, value, version, updated_at) VALUES ('alert_threshold', '5', 1, ?)", now);
+}
+
+// Sample people, games and staff history. TESTS ONLY (v0.5.20): a normal start never calls this.
+function seedSamples(db, now) {
   const ago = (ms) => now - ms;
   // ----- users (sample people from the prototype; staff roster) -----
   const users = [
@@ -75,26 +105,6 @@ function seedV01(db, now) {
   db.run("UPDATE game_members SET character_id = 'chr_thessaly' WHERE game_id IN ('gam_archive','gam_ashes') AND user_id = 'usr_ilya'");
   db.run("UPDATE game_members SET character_id = 'chr_orrin' WHERE game_id = 'gam_archive' AND user_id = 'usr_bram'");
 
-  // ----- pages, footer, links, icons, slots -----
-  for (const key of D.PAGE_KEYS) {
-    const doc = D.emptyDoc();
-    doc.tiles = D.DEFAULT_TILES[key] || [];
-    doc.blocks = D.DEFAULT_BLOCKS[key] || [];
-    db.run('INSERT INTO pages (key, title, live, version, live_at) VALUES (?,?,?,1,?)', key, D.PAGE_TITLES[key], jstr(doc), now);
-    db.run('INSERT INTO page_history (page_key, version, doc, footer, by_name, by_level, at) VALUES (?,?,?,?,?,?,?)', key, 1, jstr(doc), null, 'Original build', '', now);
-  }
-  db.run("INSERT INTO site_kv (key, value, version, updated_at) VALUES ('footer_live', ?, 1, ?)", jstr(D.DEFAULT_FOOTER), now);
-  for (const l of D.DEFAULT_LINKS) db.run('INSERT INTO links (id, label, type, url, icon, style, new_tab) VALUES (?,?,?,?,?,?,?)', l.id, l.label, l.type, l.url, l.icon, l.style, l.newTab);
-  for (const i of D.DEFAULT_ICONS) db.run("INSERT INTO icons (id, name, kind, spec) VALUES (?,?,'built',?)", i.id, i.name, jstr(i.spec));
-  for (const s of D.SLOTS) db.run('INSERT INTO slots (id, name, w, h) VALUES (?,?,?,?)', s.id, s.name, s.w, s.h);
-
-  // ----- official reference data (titles and names only) -----
-  const rb = readJson('rulebook.json');
-  rb.sections.forEach((s, i) => db.run('INSERT INTO rulebook_sections (idx, level, title, anchor) VALUES (?,?,?,?)', i, s.level, s.title, s.anchor));
-  db.run("INSERT INTO meta (key, value) VALUES ('rulebook_version', ?)", rb.version);
-  const mon = readJson('monsters.json');
-  for (const m of mon.monsters) db.run('INSERT INTO compendium_official (name, rank, type, danger, summon, region, source_version) VALUES (?,?,?,?,?,?,?)', m.name, m.rank, m.type, m.danger, m.summon ? 1 : 0, 'Unassigned', mon.version);
-
   // ----- support, reports, LFG, audit samples -----
   db.run("INSERT INTO tickets (n, user_id, by_name, kind, text, status, owner_id, at) VALUES (200,'usr_ilya','Ilya','Feedback','The tile layout on my phone is great. Could the Games filter stay at the top?','In progress','usr_dev',?)", ago(86400000 * 2));
   db.run("INSERT INTO tickets (n, user_id, by_name, kind, text, status, at) VALUES (201,'usr_marn','Marn','Question','How do I export all my saves before my Patreon ends?','Received',?)", ago(86400000));
@@ -105,5 +115,4 @@ function seedV01(db, now) {
   for (const [u, k, t, off] of lfg) db.run('INSERT INTO lfg (id, user_id, kind, text, at) VALUES (?,?,?,?,?)', newId('lfg'), u, k, t, now - off);
   const aud = [[5.2e6, 'usr_mara', 'Mara', 'Admin', 'Published a page', 'Home'], [3.1e6, 'usr_dev', 'Dev', 'Moderator', 'Updated a support request', 'T-200'], [2.4e6, 'usr_sol', 'Sol', 'Moderator', 'Restricted an account', 'Marn, public games'], [9e5, 'usr_mara', 'Mara', 'Admin', 'Accepted a submission', 'Reed Lurker']];
   for (const [off, id, name, lvl, act, det] of aud) db.run('INSERT INTO audit (at, who_id, who_name, level, action, detail) VALUES (?,?,?,?,?,?)', now - off, id, name, lvl, act, det);
-  db.run("INSERT INTO site_kv (key, value, version, updated_at) VALUES ('alert_threshold', '5', 1, ?)", now);
 }

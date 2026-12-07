@@ -112,12 +112,13 @@ describe('smoke', { skip }, () => {
     assert.deepEqual({ a: r.body.authenticated, u: r.body.user }, { a: false, u: null });
   });
 
-  test('auth providers: dev, google, discord simulated; patreon unavailable with reason', async () => {
+  test('auth providers (v0.5.20): name and password; the developer sign-in in this test start; google, discord and patreon unavailable with a reason', async () => {
     const r = await guest.get('/api/auth/providers');
     assert.equal(r.status, 200);
     const by = Object.fromEntries(r.body.providers.map((p) => [p.id, p]));
     assert.ok(by.google && by.discord && by.patreon);
-    assert.equal(by.google.simulated, true);
+    assert.equal(by.password.available, true); assert.equal(by.dev.simulated, true);
+    for (const id of ['google', 'discord']) { assert.equal(by[id].available, false); assert.ok(by[id].reason); assert.equal(by[id].simulated, undefined); }
     assert.equal(by.patreon.available, false);
     assert.ok(by.patreon.reason);
     const p = await guest.get('/api/patreon/status');
