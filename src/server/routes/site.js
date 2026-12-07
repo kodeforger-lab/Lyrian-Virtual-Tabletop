@@ -1,4 +1,5 @@
 // Web-editor surface: pages (draft/publish/history/schedule), footer, banner, media slots, icons, links, assets, app-shell data.
+import { SLOT_FALLBACKS } from '../../public/js/rules/banners.js';
 import { SIZES, FONTS, COLORS, ALIGNS, BORDERS, SEPARATORS, SCROLLS, GAPS } from '../../public/js/rules/tilelook.js';
 import { UPLOAD_MAX, UPLOAD_BODY_MAX } from '../../public/js/rules/uploads.js';
 import crypto from 'node:crypto';
@@ -142,7 +143,10 @@ export function register(app) {
 
   // ---------- slots ----------
   const imgOut = (img) => (img ? { ...img, url: assetUrl(img.assetId) } : null);
-  const slotOut = (s, staff) => ({ id: s.id, name: s.name, w: s.w, h: s.h, live: imgOut(parseJson(s.live)), hist: s.hist, ...(staff ? { draft: imgOut(parseJson(s.draft)) } : {}) });
+  // v0.5.23 fallback: the bundled picture for this slot, offered only while staff have published nothing and have not cleared it on
+  // purpose. Order of what a visitor sees: a draft in an explicit preview, the published picture, the bundled one, a plain background.
+  const fallbackFor = (s) => (!s.live && !s.plain && SLOT_FALLBACKS[s.id] ? { ...SLOT_FALLBACKS[s.id], bundled: true } : null);
+  const slotOut = (s, staff) => ({ id: s.id, name: s.name, w: s.w, h: s.h, live: imgOut(parseJson(s.live)), fallback: fallbackFor(s), hist: s.hist, ...(staff ? { draft: imgOut(parseJson(s.draft)), plain: !!s.plain, hasBundled: !!SLOT_FALLBACKS[s.id] } : {}) });
   const slotsLive = (preview) => db.all('SELECT * FROM slots ORDER BY rowid').map((s) => {
     const o = slotOut(s, false);
     if (preview) { const d = imgOut(parseJson(s.draft)); if (d) o.live = d; }
@@ -507,15 +511,25 @@ export function register(app) {
   r.post('/api/slots/:id/publish', { auth: 'admin' }, (ctx) => {
     const s = slotOr404(ctx.params.id);
     if (!s.draft) throw E.conflict('There is no draft image for this slot.', 'no_draft');
-    db.run('UPDATE slots SET live = draft, draft = NULL, hist = hist + ? WHERE id = ?', s.live ? 1 : 0, s.id);
+    db.run('UPDATE slots SET live = draft, draft = NULL, plain = 0, hist = hist + ? WHERE id = ?', s.live ? 1 : 0, s.id);
     audit(app, ctx.user, 'Published media', s.name);
     return { slot: slotOut(slotOr404(s.id), true) };
   });
   r.del('/api/slots/:id/draft', { auth: 'editor' }, (ctx) => { const s = slotOr404(ctx.params.id); db.run('UPDATE slots SET draft = NULL WHERE id = ?', s.id); return { slot: slotOut(slotOr404(s.id), true) }; });
   r.del('/api/slots/:id', { auth: 'admin' }, (ctx) => {
     const s = slotOr404(ctx.params.id);
-    db.run('UPDATE slots SET live = NULL, hist = hist + ? WHERE id = ?', s.live ? 1 : 0, s.id);
+    // Removing is a choice: the slot stays plain. The bundled picture does not come back unless staff ask for it (below).
+    db.run('UPDATE slots SET live = NULL, plain = 1, hist = hist + ? WHERE id = ?', s.live ? 1 : 0, s.id);
     audit(app, ctx.user, 'Published media', `${s.name} removed`);
+    return { slot: slotOut(slotOr404(s.id), true) };
+  });
+  // v0.5.23: show the bundled picture again in a slot that was cleared. It never replaces a published picture.
+  r.post('/api/slots/:id/bundled', { auth: 'admin' }, (ctx) => {
+    const s = slotOr404(ctx.params.id);
+    if (!SLOT_FALLBACKS[s.id]) throw E.conflict('This slot has no bundled picture.', 'no_bundled');
+    if (s.live) throw E.conflict('This slot has a published picture. Remove it first.', 'has_live');
+    db.run('UPDATE slots SET plain = 0 WHERE id = ?', s.id);
+    audit(app, ctx.user, 'Published media', `${s.name}: bundled picture shown again`);
     return { slot: slotOut(slotOr404(s.id), true) };
   });
 

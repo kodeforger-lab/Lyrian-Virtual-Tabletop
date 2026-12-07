@@ -18,7 +18,7 @@ test('/api/site gives the shell in one call; guests get me=null', async () => {
   const g = await guest.get('/api/site');
   assert.equal(g.status, 200);
   assert.equal(g.body.me, null);
-  assert.ok(g.body.footer.org && Array.isArray(g.body.links) && Array.isArray(g.body.icons) && g.body.slots.length === 16);
+  assert.ok(g.body.footer.org && Array.isArray(g.body.links) && Array.isArray(g.body.icons) && g.body.slots.length === 17);
   const a = await admin.get('/api/site');
   assert.equal(a.body.me.staff, 'admin');
 });

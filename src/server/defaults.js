@@ -28,6 +28,7 @@ export const CUSTOM_SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
 
 export const SLOTS = [
   { id: 'home-hero', name: 'Home banner', w: 1600, h: 500 },
+  { id: 'home-hero-in', name: 'Home banner, signed in', w: 2880, h: 360 },
   { id: 'home-a', name: 'Home feature 1', w: 800, h: 450 },
   { id: 'home-b', name: 'Home feature 2', w: 800, h: 450 },
   { id: 'home-c', name: 'Home feature 3', w: 800, h: 450 },
@@ -36,7 +37,8 @@ export const SLOTS = [
   { id: 'comp-head', name: 'Compendium header', w: 1600, h: 300 },
 ];
 
-export const PRESET_BANNERS = ['marsh', 'cavern', 'coast', 'ice', 'ruins', 'forest', 'desert', 'night'];
+// v0.5.23: the colour banners and the illustrated ones, from the list the pages share (public/js/rules/banners.js).
+export { PRESET_BANNER_IDS as PRESET_BANNERS } from '../public/js/rules/banners.js';
 
 const T = (id, type, title, cfg = {}, o = {}) => ({ id, type, title, style: 'card', aud: 'all', cfg, ...o });
 

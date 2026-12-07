@@ -79,7 +79,8 @@ Game (listing):  { id, name, gm: User, vis:"public"|"friends"|"private", descrip
 
                    spectateStatus: null|"pending"|"approved"|"declined", createdAt }
 Game (detail) = Game + { settings:{weight,approve,homebrew,draw,trade: bool, monsterHp:'hidden'|'bar'|'numbers', rollsHidden: bool}, plan (GM only), inviteCode (GM only) }   (0.4.0: draw, trade, monsterHp, rollsHidden are the GM's Table rules; defaults draw/trade true, monsterHp 'hidden', rollsHidden true)   (readyCount = ready players, last = the game you opened most recently)
-Banner:          { kind:"preset", preset:"marsh"|"cavern"|"coast"|"ice"|"ruins"|"forest"|"desert"|"night" }
+Banner:          { kind:"preset", preset:"marsh"|"cavern"|"coast"|"ice"|"ruins"|"forest"|"desert"|"night"      // colour banners
+                                       |"mirane-steamwatch"|"stonane-ridgewatch"|"maple-hill-ruins"|"swallowfield-harvest"|"mothergreen-night-departure" }   // illustrated, 0.5.23; drawn from /art/banners/<id>.webp
                | { kind:"asset", assetId, url, x, y, z, nw, nh, alt }  |  { kind:"removed" }   (removed by staff)
 Character:       { id, ownerId, name, line, main:{Power,Focus,Agility,Toughness}, sub:{Fitness,Cunning,Reason,Awareness,Presence},
                    derived:{HP,Mana,RP,AP,Evasion,Guard,Save,Initiative,Potency,Speed}, classes:[[name,level]], bt:[string],
@@ -182,11 +183,12 @@ A page document (`Page doc`) bundles blocks, tiles, per-device layout and sectio
 | `GET /api/banner/admin` [0.1] | staff | | `{banner:{on,version,text,link,tone,start,end,state:"off"\|"scheduled"\|"showing"\|"expired"}\|null}` |
 | `PUT /api/banner` [0.1] | admin | `{text,link?,tone,start?,end?}` | `{banner}` (publishes; bumps `version` so dismissals reset) |
 | `DELETE /api/banner` [0.1] | admin | | `{ok:true}` (take down) |
-| `GET /api/slots` [0.1] | guest | | `{slots:[{id,name,w,h,live:SlotImage|null, hist:n, draft?:SlotImage (staff)}]}` |
+| `GET /api/slots` [0.1] | guest | | `{slots:[{id,name,w,h,live:SlotImage|null, hist:n, draft?:SlotImage (staff)}]}` Each slot also has `fallback` [0.5.23]: `{url, x, y, bundled:true}` for the picture bundled with the site, or `null`. It is offered only while the slot has no published picture and staff have not cleared it; pages draw a draft in an explicit preview first, then `live`, then `fallback`, then a plain background. Staff also get `plain` and `hasBundled`. The same field is on the slots in `GET /api/site`. |
 | `PUT /api/slots/:id/draft` [0.1] | editor | `{assetId,x,y,z,nw,nh,alt}` (x,y 0-100 focal %, z zoom % >=100) | `{slot}` |
 | `POST /api/slots/:id/publish` [0.1] | admin | | `{slot}` |
 | `DELETE /api/slots/:id/draft` [0.1] | editor | | `{slot}` |
-| `DELETE /api/slots/:id` [0.1] | admin | | `{slot}` (removes the live image) |
+| `DELETE /api/slots/:id` [0.1] | admin | | `{slot}` (removes the live image) From 0.5.23 this also clears a bundled picture: the slot is marked plain and stays plain until a picture is published or the bundled one is brought back. |
+| `POST /api/slots/:id/bundled` [0.5.23] | admin | | `{slot}`. Shows the slot's bundled picture again after it was cleared. `409 no_bundled` for a slot that has none, `409 has_live` while a picture is published. Audited. |
 | `GET /api/icons` / `POST /api/icons` / `DELETE /api/icons/:id` [0.1] | guest / admin / admin | POST: `{name, kind:"built", spec:{shape,color,sym}}` or `{name, kind:"upload", assetId}` | Icon `{id,name,kind,spec?,assetId?,url?}`. SVG text is never stored. |
 | `GET /api/links` [0.1] | guest | | `{links:[Link]}` |
 | `POST /api/links` / `PUT /api/links/:id` / `DELETE /api/links/:id` [0.1] | admin | `{label,type:"page"\|"web",url,icon?,style?:""\|"gold",newTab?}` (web url must be http/https) | Link `{id,label,type,url,icon,style,newTab}` |

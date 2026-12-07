@@ -9,10 +9,12 @@ export function slot(id, ratio, inner = null, { preview = false } = {}) {
   const src = (prev && state.get('previewSlots')) || state.get('site').slots || {};
   const s = src[id] || { id, name: id, w: 0, h: 0 };
   preview = prev;
-  const img = preview && s.draft ? s.draft : s.live;
+  // v0.5.23: a draft in an explicit preview, then the published picture, then the bundled one, then plain.
+  const img = preview && s.draft ? s.draft : s.live || s.fallback || null;
+  const bundled = !!(img && img.bundled);
   const has = hasImg(img);
   const style = `aspect-ratio:${ratio};${has ? imgStyle(img) : ''}`;
-  return html`<div class="slot ${has ? '' : 'empty'} ${inner ? 'hero' : ''}" data-slot="${id}" style="${style}" ${raw(has && img.alt ? `role="img" aria-label="${esc(img.alt)}"` : '')}>${has ? '' : html`<span class="slot-label">Media slot · ${s.name}${s.w ? ` · ${s.w} × ${s.h}` : ''}</span>`}${preview && s.draft ? html`<span class="rib">Preview, not live</span>` : ''}${inner ? html`<div class="over">${inner}</div>` : ''}</div>`;
+  return html`<div class="slot ${has ? '' : 'empty'} ${inner ? 'hero' : ''} ${bundled ? 'bundled' : ''}" data-slot="${id}" ${raw(bundled ? 'data-bundled="1"' : '')} style="${style}" ${raw(has && img.alt ? `role="img" aria-label="${esc(img.alt)}"` : '')}>${has ? '' : html`<span class="slot-label">Media slot · ${s.name}${s.w ? ` · ${s.w} × ${s.h}` : ''}</span>`}${preview && s.draft ? html`<span class="rib">Preview, not live</span>` : ''}${inner ? html`<div class="over">${inner}</div>` : ''}</div>`;
 }
 
 const BLOCKED = { full: 'Full', closed: 'Not accepting players', friends_only: 'Friends of the GM only', restricted: 'Not available', private: 'Private', blocked: 'Not available' };

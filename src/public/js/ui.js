@@ -1,6 +1,8 @@
 // ui.js: safe templating, DOM morph, event delegation, dialogs, toasts, small helpers.
 // Every dynamic value that goes through html`` is escaped. Only raw() and nested html`` results are trusted.
 
+import { artBanner, artBannerUrl } from './rules/banners.js';
+
 class Safe { constructor(s) { this.s = s; } toString() { return this.s; } }
 export const isSafe = (v) => v instanceof Safe;
 export const raw = (s) => new Safe(String(s ?? ''));
@@ -280,10 +282,12 @@ export function imgStyle(b) {
   if (!b) return '';
   if (typeof b === 'string') return GRADIENTS[b] ? `background-image:${GRADIENTS[b]}` : '';
   if (b.kind === 'removed') return '';
-  if (b.kind === 'preset' || b.preset) return GRADIENTS[b.preset] ? `background-image:${GRADIENTS[b.preset]}` : '';
+  if (b.kind === 'preset' || b.preset) { const art = artBanner(b.preset);   // v0.5.23: an illustrated built-in banner, a file of this site
+    if (art) return `background-image:url("${artBannerUrl(art.id)}");background-size:cover;background-repeat:no-repeat;background-position:${art.x}% ${art.y}%`;
+    return GRADIENTS[b.preset] ? `background-image:${GRADIENTS[b.preset]}` : ''; }
   if (b.gradient && GRADIENTS[b.gradient]) return `background-image:${GRADIENTS[b.gradient]}`;
   const u = String(b.url || b.src || '');
-  if (!/^(\/api\/assets\/|\/api\/world-map\/image\/|\/uploads\/|data:image\/(png|jpeg|webp|gif);|blob:)/.test(u)) return '';
+  if (!/^(\/api\/assets\/|\/api\/world-map\/image\/|\/uploads\/|\/art\/(home|banners)\/[a-z0-9/-]+\.webp$|data:image\/(png|jpeg|webp|gif);|blob:)/.test(u)) return '';
   return `background-image:url("${u.replace(/["\\()]/g, encodeURIComponent)}");background-size:${+b.z > 100 ? +b.z + '%' : 'cover'};background-repeat:no-repeat;background-position:${+(b.x ?? 50)}% ${+(b.y ?? 50)}%`;
 }
 export const hasImg = (b) => !!imgStyle(b);
