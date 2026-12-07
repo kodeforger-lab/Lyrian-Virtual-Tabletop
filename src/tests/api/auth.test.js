@@ -88,18 +88,11 @@ test('sign out everywhere else keeps only the current session', async () => {
   assert.equal((await a.get('/api/me')).body.authenticated, true);
 });
 
-test('simulated Google/Discord are flagged as simulation and link by email', async () => {
-  const a = t.client();
-  const r = await a.post('/api/auth/sim/google', { displayName: 'Gina Google', email: 'gina@example.test' });
-  assert.equal(r.status, 200);
-  assert.equal(r.body.simulated, true);
-  assert.deepEqual(r.body.user.providers, [{ provider: 'google', simulated: true }]);
-  const b = t.client();
-  const again = await b.post('/api/auth/sim/google', { displayName: 'Gina Renamed', email: 'GINA@example.test' });
-  assert.equal(again.body.user.id, r.body.user.id, 'same email, same simulated subject');
-  assert.equal((await t.client().post('/api/auth/sim/twitter', { displayName: 'Nope Nope' })).status, 404);
-  const prov = await t.client().get('/api/auth/providers');
-  assert.equal(prov.body.providers.find((p) => p.id === 'patreon').available, false);
+test('v0.5.20: the pretend Google and Discord sign-in is gone; in a test start the developer sign-in is listed as what it is', async () => {
+  for (const p of ['google', 'discord', 'twitter']) assert.equal((await t.client().post(`/api/auth/sim/${p}`, { displayName: 'Gina Google', email: 'gina@example.test' })).status, 404);
+  const prov = (await t.client().get('/api/auth/providers')).body.providers;
+  assert.deepEqual(prov.map((p) => [p.id, p.available]), [['password', true], ['dev', true], ['google', false], ['discord', false], ['patreon', false]]);
+  assert.equal(prov.find((p) => p.id === 'dev').simulated, true);
 });
 
 test('session cookie is not enough without matching CSRF token when one is sent; origin must match', async () => {

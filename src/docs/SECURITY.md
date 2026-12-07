@@ -36,17 +36,18 @@ Where LyrianVTT stands on network and web security, what was tightened in v0.2.1
 ## Still open (not changed, and why)
 
 1. **No encryption in transit.** Plain HTTP on localhost is fine for one computer. Hosting needs HTTPS in front of it, `LYRIANVTT_SECURE_COOKIE=1`, and `LYRIANVTT_ALLOWED_HOSTS=<the site name>`.
-2. **Dev sign-in is on by default on localhost.** Anyone who can reach the port from this computer can sign in as any name, including the seeded Admin. The simulated Google and Discord sign-ins accept any name or email too. Both are simulations and must be replaced by real providers before hosting; `NODE_ENV=production` already turns dev sign-in off.
+2. **Closed in 0.5.20: the developer sign-in and the pretend providers.** A normal start has neither, has no sample accounts, and no setting can add them; they remain only in the test start the suites use (`docs/SIGN-IN.md`). What is still open in their place: there is no password reset, because the app sends no email; Google and Discord sign-in were tested against a stand-in, not the real services; and a password account has no second factor.
 3. **The CSRF token is checked only when sent.** The cookie, Origin and Sec-Fetch-Site rules cover browsers today. Making the token required (planned for v0.3) means every client, including the pop-out windows and the test helpers, must send it.
 4. **`style-src 'unsafe-inline'`.** Pages use style attributes, so inline styles are allowed. Scripts are not, so injected markup cannot run code, but it could restyle the page. Removing it is a front-end refactor.
 5. **Rate limits are kept in memory and keyed by the connecting address.** They reset on restart. Behind a proxy every visitor would share one address, so hosting needs trusted-proxy handling first.
 6. **Other programs on the same computer can reach the app**, and the database and its key file are protected only by the operating system's file permissions. The app is not a defence against someone who already controls the computer.
-7. **No failed sign-in log or account lockout**, because real sign-in does not exist yet.
+7. **Sign-in lockout is kept in memory.** Ten wrong passwords lock a name for 15 minutes and sign-ins are limited per address, but both counts reset when the server restarts, and failed sign-ins are not written to a log.
 8. **Rules-version downloads trust the feed's content once it passes the checks above.** The checks cannot tell a legitimate rules change from a malicious one. That is why the roll-in shows what changed by name, keeps the old version, and sends differing staff edits to a person.
 
 ## Before hosting
 
-- [ ] Real sign-in (Google, Discord) with the provider's state check; dev sign-in and the simulated providers removed or off.
+- [x] Real sign-in: name and password, and Google and Discord with the provider's state check and PKCE; dev sign-in and the simulated providers gone from a normal start (0.5.20).
+- [ ] Google and Discord sign-in tried against the real services with the owner's keys; a way to recover a forgotten password.
 - [ ] HTTPS, HSTS, secure cookies, the site name in `LYRIANVTT_ALLOWED_HOSTS`.
 - [ ] Trusted-proxy handling for rate limits and real client addresses.
 - [ ] CSRF token required on every change.

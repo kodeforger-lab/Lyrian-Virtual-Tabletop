@@ -15,13 +15,14 @@ npm start               # same as: node --disable-warning=ExperimentalWarning se
 ```
 
 Environment (all optional): `PORT` (default 8787), `DATA_DIR` (database folder, default ./data), `LYRIANVTT_DB` (exact database file),
-`LYRIANVTT_TEST_MODE=1` (Dev Tools test mode for the dev sign-in "Kode"; see `docs/TEST-MODE.md`), `LYRIANVTT_DEV_AUTH` (dev sign-in; on for localhost, off when `NODE_ENV=production`), `LYRIANVTT_HOST` (non-loopback binds are refused). `LVTT_OFFICIAL_FEED` points the roll-in at a stand-in feed for tests (loopback addresses only). `LYRIANVTT_ALLOWED_HOSTS` adds host names the server will answer to (it answers only to localhost, 127.0.0.1 and [::1] otherwise). Security notes: `docs/SECURITY.md`.
+`LYRIANVTT_GOOGLE_CLIENT_ID` and `_SECRET`, `LYRIANVTT_DISCORD_CLIENT_ID` and `_SECRET` (real sign-in keys; see `docs/SIGN-IN.md`), `LYRIANVTT_HOST` (non-loopback binds are refused). `LVTT_OFFICIAL_FEED` points the roll-in at a stand-in feed for tests (loopback addresses only). `LYRIANVTT_ALLOWED_HOSTS` adds host names the server will answer to (it answers only to localhost, 127.0.0.1 and [::1] otherwise). Security notes: `docs/SECURITY.md`.
 
-Sign-in is simulated (no real Google/Discord/Patreon yet). On the sign-in page use "dev sign-in" with a seeded name:
-- **Mara**: staff Admin. **Dev**, **Sol**: staff Moderators.
-- **Rook** (GM of "The Long Winter" and "The Sunken Archive"), **Velka**, **Isolde**, **Thane**, **Ilya**, **Bram**, **Marn**: sample players and GMs.
+Sign-in is real (0.5.20): create an account with a name and a password on the sign-in page. Google and Discord sign-in turn on when
+their keys are set. A fresh install has no accounts and no sample games. To make your own account the Admin, enter the one-time setup
+code that the server window prints at start on your Account page. All of it is in `docs/SIGN-IN.md`.
 
-The game table is `http://localhost:8787/table.html?game=gam_winter` (sign in as Rook for the GM view).
+The test suites use a separate test start with a developer sign-in and sample accounts (`npm run start:test`, `docs/SIGN-IN.md`).
+`LYRIANVTT_TEST_MODE=1` with that test start turns on Dev Tools test mode (`docs/TEST-MODE.md`).
 
 ## Test it
 

@@ -67,7 +67,7 @@ Dice (server-side, `POST /table/roll`, `/r` in chat, ability dice): a formula is
 ```
 User (public):   { id, displayName }
 Me:              { id, displayName, email|null, staff: null|"moderator"|"admin", caps:[string], csrf, restricted: bool, trustedGm: bool,
-                   providers: [{provider:"dev"|"google"|"discord", simulated: bool}], createdAt,
+                   providers: [{provider:"name"|"google"|"discord"|"dev", simulated: bool}], nameSignIn: bool, adminSetup: bool, createdAt,   // "name": signs in with a name and password; adminSetup: the site has no Admin yet (0.5.20)
                    prefs: { notify:{invites,awards,sessions,mentions,patreon,site: bool}, theme:"dark"|"light"|"system", textSize:"normal"|"large"|"xl",
                             flow:"hearth"|"chronicle"|"workbench", tableLayout:"classic"|"command"|"theater", motion:"auto"|"reduce", railLabels: bool, shortcuts: bool,
                             popout:{sheet,gm,chat,order: bool} },
@@ -111,12 +111,17 @@ Zone:            { id, x, y, w, h, to: sceneId, label }   (GM only, never sent t
 
 | Method + path | Access | Request | Response |
 |---|---|---|---|
-| `GET /api/health` [0.1] | guest | | `{ok:true, apiVersion, appVersion, build, time, db:"ok", devAuth: bool, simulation:true}` |
+| `GET /api/health` [0.1] | guest | | `{ok:true, apiVersion, appVersion, build, time, db:"ok", devAuth: bool, simulation: bool}`. Both are `false` on a normal start and `true` only in the test start (0.5.20). |
 | `GET /api/me` [0.1] | guest | | `{authenticated:false, user:null}` or `{authenticated:true, user: Me}` |
 | `GET /api/site` [0.1] | guest | | one call for the app shell: `{apiVersion, appVersion, build (ISO time of the newest file in the running build), me: Me|null, banner, footer: Footer, slots:[SlotLive], links:[Link], icons:[Icon], unread:n, devAuth}` |
-| `GET /api/auth/providers` [0.1] | guest | | `{providers:[{id:"dev",available,simulated:true},{id:"google",available:true,simulated:true},{id:"discord",available:true,simulated:true},{id:"patreon",available:false,reason}]}` |
-| `POST /api/auth/dev-signin` [0.1] | guest | `{displayName}` | `{user: Me}` + `Set-Cookie`. Creates the account on first use. 404 `not_found` if dev auth is off. DEV ONLY. |
-| `POST /api/auth/sim/:provider` [0.1] | guest | provider `google\|discord`; `{displayName, email?}` | `{user: Me, simulated:true}` + cookie. SIMULATION: no real Google/Discord is contacted. |
+| `GET /api/auth/providers` [0.1] | guest | | `{providers:[{id:"password",available:true},{id:"google",available,reason?},{id:"discord",available,reason?},{id:"patreon",available:false,reason}]}`. Google and Discord are available only when their keys are set (docs/SIGN-IN.md). The test start adds `{id:"dev",available:true,simulated:true}` [0.5.20]. |
+| `POST /api/auth/dev-signin` [0.1] | guest | `{displayName}` | `{user: Me}` + `Set-Cookie`. TEST START ONLY (`tests/support/server.mjs`). On a normal start it is `404 not_found`, and no setting turns it on [0.5.20]. |
+| `POST /api/auth/signup` [0.5.20] | guest | `{displayName (2 to 40), password (10 to 128)}` | `{user: Me}` + `Set-Cookie`. Creates an account. `409 name_taken` (look-alike spellings count). `400` with the reason when the password is too short, too uniform or contains the name. Only a salted scrypt hash is stored. Limited per address with the other sign-ins. |
+| `POST /api/auth/signin` [0.5.20] | guest | `{displayName, password}` | `{user: Me}` + `Set-Cookie`. `401 bad_credentials` "That name and password do not match." for an unknown name and for a wrong password alike, after the same work. Ten wrong tries for one name: `429` for 15 minutes, for the right password too. |
+| `POST /api/account/password` [0.5.20] | user | `{current?, next}` | `{ok:true, ended}`. Changes the password; `current` is required when the account has one (`403 bad_credentials` if wrong). An account that signs in with Google or Discord may set a first password without it. Every other sign-in of the account is ended (`ended` is how many). |
+| `POST /api/auth/claim-admin` [0.5.20] | user | `{code}` | `{user: Me}` with `staff:"admin"`. Works only while the site has no Admin: the code is the one-time setup code printed in the server window at start. `409 admin_exists` once there is an Admin. `403 bad_code` for a wrong code; five tries per ten minutes per address, and twenty wrong codes void the code until the next start. The code is never sent to a browser. |
+| `GET /api/auth/oauth/:provider/start` [0.5.20] | guest | provider `google\|discord` | `302` to the provider, with a short-lived `lvtt_oauth` cookie holding the state and the PKCE verifier. `404 not_available` while that provider has no keys. `404 not_found` for any other provider. |
+| `GET /api/auth/oauth/:provider/callback` [0.5.20] | guest | `?code&state` from the provider | `302` to `/` + `Set-Cookie` when the state matches the cookie and the provider confirms the code. The server reads only the account id and name. Any other reply: `302` to `/#/signin?problem=provider`, no session, and the provider is not called. |
 | `POST /api/auth/signout` [0.1] | user | | `{ok:true}` + clears cookie |
 | `POST /api/auth/signout-others` [0.1] | user | | `{ok:true, ended:n}` |
 | `GET /api/account` [0.1] | user | | `{user: Me, sessions:n, storage:{characters,campaigns,files,journals: {count,mb}}, patreon:{linked:false, available:false}}` |

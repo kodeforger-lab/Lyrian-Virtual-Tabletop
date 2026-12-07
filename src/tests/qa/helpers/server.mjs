@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 export const ENTRY = join(ROOT, 'server', 'index.js');
+// v0.5.20: the developer sign-in and the sample accounts exist only in the test start. A test that asks for them off
+// (LYRIANVTT_DEV_AUTH=0, or production without asking) gets the normal start, exactly as a person running npm start does.
+export const TEST_ENTRY = join(ROOT, 'tests', 'support', 'server.mjs');
+export const entryFor = (env) => (env.LYRIANVTT_DEV_AUTH === '0' || (env.NODE_ENV === 'production' && env.LYRIANVTT_DEV_AUTH !== '1') ? ENTRY : TEST_ENTRY);
 export const serverExists = () => existsSync(ENTRY);
 
 export function freePort() {
@@ -26,9 +30,10 @@ export async function startServer({ env = {}, dataDir, timeoutMs = 20000, port }
   port = port || (await freePort());
   const logPath = join(dataDir, '_server.log');
   const launch = () => {
-    const proc = spawn(process.execPath, [ENTRY], {
+    const full = { ...process.env, PORT: String(port), DATA_DIR: dataDir, LYRIANVTT_DB: join(dataDir, 'lyrianvtt.db'), LYRIANVTT_HOST: '127.0.0.1', NODE_ENV: 'test', ...env };
+    const proc = spawn(process.execPath, [entryFor(full)], {
       cwd: ROOT,
-      env: { ...process.env, PORT: String(port), DATA_DIR: dataDir, LYRIANVTT_DB: join(dataDir, 'lyrianvtt.db'), LYRIANVTT_HOST: '127.0.0.1', NODE_ENV: 'test', ...env },
+      env: full,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     proc.stdout.on('data', (d) => appendFileSync(logPath, d));

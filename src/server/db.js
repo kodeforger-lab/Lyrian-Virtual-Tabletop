@@ -71,6 +71,8 @@ export class Db {
     } catch (e) { fs.rmSync(part, { force: true }); throw e; }
     return dest;
   }
+  // A named copy taken before a one-off change to what the database holds (v0.5.20: before pretend accounts are removed).
+  backupBefore(label, dir) { return this.backupTo(path.join(dir || backupDirFor(this.file), `lyrianvtt-${label}-${stamp()}.db`)); }
   // Before a new version changes the tables of an existing database, keep a copy of it as it was. Only the newest few are kept.
   preMigrationBackup(nextId, dir) {
     const folder = dir || backupDirFor(this.file);

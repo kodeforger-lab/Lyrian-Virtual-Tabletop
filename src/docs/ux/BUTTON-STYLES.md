@@ -41,7 +41,7 @@ pending-site-icons: search, bell, menu, close, sound, chev, home, games, charact
 
 ## Buttons that stay words, and why
 
-95 buttons. Everything else in the app is a symbol button. Menu rows (the account menu), tabs, filters, chips, option cards, links that name a place
+93 buttons. Everything else in the app is a symbol button. Menu rows (the account menu), tabs, filters, chips, option cards, links that name a place
 (Go home, Find a table, Account page) and the dice and ability names are not buttons that carry an action word, so they are not on this list.
 
 text-button: builder/views.js#more | carries a live cost or count (EXP, IP, how many more)
@@ -54,7 +54,6 @@ text-button: components.js#spectate | the label is a state, a filter, a number o
 text-button: components.js#menu | sign-in and account linking: the provider or the account is named in the words
 text-button: next.js#menu | the label is a state, a filter, a number or a confirm answer decided at run time
 text-button: next.js#toinv | the label is a state, a filter, a number or a confirm answer decided at run time
-text-button: pages/account.js#link | sign-in and account linking: the provider or the account is named in the words
 text-button: pages/account.js#signoutothers | sign-in and account linking: the provider or the account is named in the words
 text-button: pages/account.js#Link Patreon | sign-in and account linking: the provider or the account is named in the words
 text-button: pages/account.js#export | account-level data action on a card with no other words; the exact words matter before it is pressed
@@ -77,12 +76,11 @@ text-button: pages/room.js#close | a choice between two outcomes, or a rare cons
 text-button: pages/room.js#lv | the label is a state, a filter, a number or a confirm answer decided at run time
 text-button: pages/setup.js#rotate | a choice between two outcomes, or a rare consequential action: the words are the choice
 text-button: pages/sheet.js#spendip | carries a live cost or count (EXP, IP, how many more)
-text-button: pages/signin.js#prov | sign-in and account linking: the provider or the account is named in the words
-text-button: pages/signin.js#prov | sign-in and account linking: the provider or the account is named in the words
+text-button: pages/account.js#${u.nameSignIn ? 'Change password' : 'Set password'} | sign-in and account linking: the words say which of the two it does
+text-button: pages/account.js#Make this account the Admin | a rare consequential action: gives this account full control of the site
+text-button: pages/signin.js#${isNew ? 'Create my account' : 'Sign in'} | sign-in and account linking: the words say which of the two it does
 text-button: pages/signin.js#Sign in as this name | sign-in and account linking: the provider or the account is named in the words
 text-button: shell.js#mute | the label is a state, a filter, a number or a confirm answer decided at run time
-text-button: shell.js#signin | sign-in and account linking: the provider or the account is named in the words
-text-button: shell.js#signin | sign-in and account linking: the provider or the account is named in the words
 text-button: shell.js#Sign in for testing | sign-in and account linking: the provider or the account is named in the words
 text-button: staff/editor.js#sload | a choice between two outcomes, or a rare consequential action: the words are the choice
 text-button: staff/editor.js#sover | a choice between two outcomes, or a rare consequential action: the words are the choice

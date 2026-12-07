@@ -84,7 +84,7 @@ Written 2 December 2026 against LyrianVTT 0.5.11.
 ## 3. Sign-in
 
 ### AS-6. Sign-in services
-**Today:** the Google and Discord buttons are simulations that accept any name. They must be replaced before anyone outside uses the app. There are no passwords.
+**Today (0.5.20):** people sign in with a name and a password. Real Google and Discord sign-in are built and switched off until keys are supplied. The pretend sign-ins and the sample accounts are gone from the site.
 **The choice:** which services to offer (Google, Discord, Patreon, others), and whose developer accounts hold the keys. The keys decide what name players see on the consent screen ("Angel's Sword wants to...").
 **Needed from you:** the list, and the client ID and secret for each, given to whoever runs the server and never put in the app's files or in chat.
 **Answer:**

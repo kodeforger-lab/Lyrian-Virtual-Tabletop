@@ -17,6 +17,8 @@ function download(name, text, type = 'application/json') {
 
 export default function account(ctx) {
   let acct = null, social = null, socialNote = '', meNow = null, restr = null, appealText = '';
+  // A message is written straight into its form, never by redrawing the page: a redraw would empty what the person has typed.
+  const tell = (testid, text, id) => { const n = document.querySelector(`[data-testid="${testid}"]`); if (n) n.textContent = text; const el = id && document.getElementById(id); if (el) el.focus(); };
   return {
     title: 'Account',
     async load() { acct = await api.account(); const fr = await api.get('/api/friends').catch(() => ({})); social = fr.prefs || null; meNow = fr.me || null; restr = await api.get('/api/me/restriction').catch(() => null); },
@@ -31,8 +33,20 @@ export default function account(ctx) {
           <div class="sub">Reason from staff: ${restr.reason || 'none given'}</div>
           ${restr.appeal ? html`<div class="note" data-testid="appeal-status">${{ waiting: 'Your appeal is waiting for a staff member who was not involved.', lifted: 'Your appeal was accepted.', shortened: 'Your appeal shortened the restriction.', kept: 'Your appeal was turned down.' }[restr.appeal.status] || ''}${restr.appeal.reply ? html`<div>Reply: ${restr.appeal.reply}</div>` : ''}</div>`
             : html`<form data-form="appeal" class="f"><label class="f" for="ap-t">Ask for a second look (once per restriction). Someone other than the staff member who restricted you decides.<textarea id="ap-t" rows="3" maxlength="1000" data-input="appeal" data-testid="appeal-text">${appealText}</textarea></label><div class="row"><button type="submit" class="pill sm" data-testid="appeal-send">Send appeal</button></div></form>`}</div>` }] : []),
+        // v0.5.20: while the site has no Admin, the one-time setup code from the server window makes this account the Admin.
+        ...(u.adminSetup ? [{ id: 'account:admin', req: true, span: 12, html: html`<div class="card hi" data-testid="account-admin-setup"><h2>This site has no Admin yet</h2>
+          <div>If you run this site: the window the server was started in shows a one-time setup code. Enter it here and this account becomes the Admin.</div>
+          <form data-form="claim" class="f" novalidate><label class="f" for="ac-code">Setup code<input id="ac-code" type="text" name="code" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" data-testid="admin-code"></label>
+            <div role="alert" aria-live="assertive" class="sub" style="color:var(--danger)" data-testid="admin-note"></div>
+            <div class="row"><button type="submit" class="pill gold" data-testid="admin-claim">Make this account the Admin</button></div></form></div>` }] : []),
         { id: 'account:signin', span: 6, html: html`<div class="card"><h2>Sign-in</h2><div class="sub">Signed in as <b>${u.displayName}</b>${u.email ? html` (${u.email})` : ''}</div>
-          ${['google', 'discord'].map((p) => html`<div class="row"><span class="grow">${p === 'google' ? 'Google' : 'Discord'}</span>${prov[p] ? html`<span class="chip g">Linked</span>` : html`<button type="button" class="pill sm" data-act="link" data-p="${p}">Link</button>`}</div>`)}
+          ${['google', 'discord'].filter((p) => prov[p]).map((p) => html`<div class="row"><span class="grow">${p === 'google' ? 'Google' : 'Discord'}</span><span class="chip g">You sign in with this</span></div>`)}
+          <form data-form="password" class="f" data-testid="form-password" novalidate><h3>${u.nameSignIn ? 'Change your password' : 'Add a password'}</h3>
+            ${u.nameSignIn ? html`<label class="f" for="ac-cur">Current password<input id="ac-cur" type="password" name="current" required maxlength="128" autocomplete="current-password" data-testid="pw-current"></label>` : html`<div class="sub">With a password you can also sign in with your name.</div>`}
+            <label class="f" for="ac-new">New password (at least 10 characters)<input id="ac-new" type="password" name="next" required minlength="10" maxlength="128" autocomplete="new-password" data-testid="pw-next"></label>
+            <label class="f" for="ac-new2">New password again<input id="ac-new2" type="password" name="again" required maxlength="128" autocomplete="new-password" data-testid="pw-again"></label>
+            <div role="alert" aria-live="assertive" class="sub" style="color:var(--danger)" data-testid="pw-note"></div>
+            <div class="row"><button type="submit" class="pill sm" data-testid="pw-save">${u.nameSignIn ? 'Change password' : 'Set password'}</button></div><div class="sub">Changing it signs you out on every other device. There is no way to reset a forgotten password yet.</div></form>
           <div class="sub">You stay signed in on this browser for 30 days from your last visit.</div><div class="row"><button type="button" class="pill sm" data-act="signoutothers" data-testid="signout-others">Sign out everywhere else</button></div></div>` },
         { id: 'account:display', span: 6, html: html`<div class="card"><h2>Display</h2><div class="sub">Choose how site pages look on this device.</div><div class="seg" role="group" aria-label="Theme">${[['dark', 'Dark'], ['light', 'Light'], ['system', 'Match my device']].map(([v, l]) => html`<button type="button" data-act="theme" data-v="${v}" aria-pressed="${th === v}" data-testid="theme-${v}">${l}</button>`)}</div>
           <h3>Text size</h3><div class="seg" role="group" aria-label="Text size">${[['normal', 'Standard'], ['large', 'Large'], ['xl', 'Extra large']].map(([v, l]) => html`<button type="button" data-act="tsize" data-v="${v}" aria-pressed="${ts === v}">${l}</button>`)}</div>
@@ -51,7 +65,22 @@ export default function account(ctx) {
     },
     events: {
       input: { appeal(el) { appealText = el.value; } },
-      submit: { async appeal() { if (appealText.trim().length < 10) { toast('Write at least a sentence or two.', 'error'); return; } try { await api.post('/api/me/appeal', { text: appealText.trim() }); appealText = ''; toast('Appeal sent. You will be notified of the decision.'); ctx.reload(); } catch (e) { toast(e.message, 'error'); } } },
+      submit: {
+        async password(f) {
+          const fd = new FormData(f); const cur = String(fd.get('current') || ''), nx = String(fd.get('next') || '');
+          const say = (text, id) => tell('pw-note', text, id);
+          if ((user() || {}).nameSignIn && !cur) return say('Enter your current password.', 'ac-cur');
+          if (nx.length < 10) return say('Use at least 10 characters for the new password.', 'ac-new');
+          if (nx !== String(fd.get('again') || '')) return say('The two new passwords are not the same.', 'ac-new2');
+          try { await api.changePassword(cur, nx); say(''); f.reset(); await afterAuth('Password saved. Other devices were signed out.'); } catch (e) { say(e.message, e.code === 'bad_credentials' ? 'ac-cur' : 'ac-new'); }
+        },
+        async claim(f) {
+          const code = String(new FormData(f).get('code') || '').trim();
+          if (!code) { tell('admin-note', 'Enter the setup code from the server window.', 'ac-code'); return; }
+          try { await api.claimAdmin(code); await afterAuth('This account is now the Admin.'); } catch (e) { tell('admin-note', e.message, 'ac-code'); }
+        },
+        async appeal() { if (appealText.trim().length < 10) { toast('Write at least a sentence or two.', 'error'); return; } try { await api.post('/api/me/appeal', { text: appealText.trim() }); appealText = ''; toast('Appeal sent. You will be notified of the decision.'); ctx.reload(); } catch (e) { toast(e.message, 'error'); } },
+      },
       change: {
         async social(el) { const f = el.dataset.f; const val = f === 'showOnlineStatus' ? el.checked : el.value; try { social = (await api.patch('/api/account/social', { [f]: val })).prefs; socialNote = 'Saved.'; meNow = (await api.get('/api/friends').catch(() => ({}))).me || meNow; } catch (e) { socialNote = ''; toast(e.message, 'error'); } ctx.update(); const again = document.getElementById(el.id); if (again) again.focus(); },
       },
@@ -59,7 +88,6 @@ export default function account(ctx) {
         theme(el) { applyTheme(el.dataset.v); ctx.update(); },
         tsize(el) { applyTextSize(el.dataset.v); ctx.update(); },
         sound(el) { setSound(el.dataset.v === 'true'); ctx.update(); },
-        link(el) { toast((el.dataset.p === 'google' ? 'Google' : 'Discord') + ' linking is simulated on this local build.'); },
         async signoutothers() { if (await confirmDialog({ title: 'Sign out other devices?', text: 'You stay signed in here. Other browsers will need to sign in again.', yes: 'Sign out other devices', no: 'Cancel' })) { try { await api.signOutOthers(); toast('Signed out on every other device.'); } catch (e) { toast(e.message, 'error'); } } },
         async export() { try { const d = await api.exportAccount(); download('lyrianvtt-export.json', JSON.stringify(d, null, 2)); toast('Export downloaded.'); } catch (e) { toast(e.message, 'error'); } },
         async clear() { if (await confirmDialog({ title: 'Clear stored data?', text: 'This removes your characters, campaigns and journals from the site. Export them first if you want to keep them.', yes: 'Clear my stored data', no: 'Keep everything' })) { try { await api.clearAccount(); toast('Stored data cleared.'); ctx.reload(); } catch (e) { toast(e.message, 'error'); } } },

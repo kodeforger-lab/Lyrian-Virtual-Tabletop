@@ -185,6 +185,8 @@ export function register(app) {
     nav: app.navFor(navLive(), ctx.user), customPages: app.customPagesFor(ctx.user),
     unread: ctx.user ? db.get('SELECT COUNT(*) AS n FROM notifications WHERE user_id = ? AND read = 0', ctx.user.id).n : 0,
     devAuth: app.config.devAuth,
+    // v0.5.20: which outside sign-ins the owner has set up, so the page offers only those.
+    signIn: { google: app.config.oauth.google.available, discord: app.config.oauth.discord.available },
   }));
 
   // ---------- pages ----------

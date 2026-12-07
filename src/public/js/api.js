@@ -84,7 +84,11 @@ export const api = {
   me: () => get('/api/me'),
   site: () => get('/api/site'),
   signInDev: (displayName) => post('/api/auth/dev-signin', { displayName }),
-  signInSim: (provider, displayName, email) => post('/api/auth/sim/' + E(provider), email ? { displayName, email } : { displayName }),
+  // v0.5.20: real accounts. signInDev above exists only in a test start.
+  signUp: (displayName, password) => post('/api/auth/signup', { displayName, password }),
+  signInPassword: (displayName, password) => post('/api/auth/signin', { displayName, password }),
+  changePassword: (current, next) => post('/api/account/password', current ? { current, next } : { next }),
+  claimAdmin: (code) => post('/api/auth/claim-admin', { code }),
   signOut: () => post('/api/auth/signout'),
   signOutOthers: () => post('/api/auth/signout-others'),
   account: () => get('/api/account'),

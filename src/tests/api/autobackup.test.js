@@ -58,7 +58,7 @@ test('it can be switched off, and an in-memory database has none', async () => {
   const off = await startApp({ autoBackup: false });
   try { off.app.tick(); assert.deepEqual(backups(off), []); assert.equal(off.app.runDailyBackup, undefined); } finally { await off.stop(); }
   const { createApp } = await import('../../server/app.js');
-  const mem = await createApp({ dbFile: ':memory:', quiet: true, tickMs: 0 });
+  const mem = await createApp({ devAuth: true, samples: true, dbFile: ':memory:', quiet: true, tickMs: 0 });
   try { assert.equal(mem.runDailyBackup, undefined); mem.tick(); } finally { await mem.close(); }
 });
 

@@ -11,7 +11,7 @@ export async function refreshAll() {
   const slots = {};
   for (const sl of s.slots || []) slots[sl.id] = sl;
   state.set({
-    session: { user: me, devAuth: !!s.devAuth, apiVersion: s.apiVersion },
+    session: { user: me, devAuth: !!s.devAuth, signIn: s.signIn || {}, apiVersion: s.apiVersion },
     site: { banner: s.banner || null, footer: s.footer || null, slots, links: s.links || [], icons: s.icons || [], version: s.apiVersion || '', appVersion: s.appVersion || '', build: s.build || '', nav: s.nav || null, customPages: s.customPages || [] }, // v0.3.11: nav (site menu), customPages
     unread: s.unread || 0,
     notes: [],

@@ -61,10 +61,10 @@ function menuHtml() {
   }
   const s = state.get('session') || {};
   return html`<div class="menu" role="dialog" aria-label="Sign in" data-testid="signin-menu"><h2 class="menu-h">Sign in</h2><div class="sub menu-note">You are browsing as a guest. Sign in to join a game, keep characters or ask to spectate.</div>
-    <button type="button" class="pill gold" data-act="signin" data-how="google" data-testid="signin-google">Continue with Google</button>
-    <button type="button" class="pill" data-act="signin" data-how="discord" data-testid="signin-discord">Continue with Discord</button>
-    ${s.devAuth ? html`<form class="menu-dev" data-form="devsignin" data-testid="form-devsignin"><div class="sub">Developer sign-in. Testing only.</div><label class="f">Name<input type="text" name="displayName" required minlength="2" maxlength="40" autocomplete="off" placeholder="Any name, or Mara for staff"></label><button type="submit" class="pill sm" data-testid="submit-devsignin">Sign in for testing</button></form>` : ''}
-    <div class="sub menu-note">You stay signed in on this browser for 30 days after your last visit. Sign-in with Google and Discord is simulated on this local build.</div>
+    <a class="pill gold" href="#/signin" data-testid="menu-signin">Sign in</a>
+    <a class="pill" href="#/signin?new=1" data-testid="menu-signup">Create an account</a>
+    ${s.devAuth ? html`<form class="menu-dev" data-form="devsignin" data-testid="form-devsignin"><div class="sub">Developer sign-in. This is a test start, not a real site.</div><label class="f">Name<input type="text" name="displayName" required minlength="2" maxlength="40" autocomplete="off" placeholder="Any name, or Mara for staff"></label><button type="submit" class="pill sm" data-testid="submit-devsignin">Sign in for testing</button></form>` : ''}
+    <div class="sub menu-note">You stay signed in on this browser for 30 days after your last visit.</div>
     ${prefs}<button type="button" class="item" data-act="reportopen">Report a problem</button></div>`;
 }
 
@@ -90,20 +90,6 @@ export async function afterAuth(msg) {
   if (msg) toast(msg);
 }
 
-/** Simulated Google/Discord sign-in: asks for a display name the way a consent screen would. Nothing real is contacted. */
-export function openSimSignIn(provider, then) {
-  const label = provider === 'google' ? 'Google' : 'Discord';
-  const d = dialog({
-    title: `Continue with ${label} (simulated)`, testid: 'sim-signin-dialog',
-    body: html`<p class="sub">This is a simulation. No real ${label} account is contacted. Choose the name you want to appear at the table.</p><form data-form="sim" style="display:flex;flex-direction:column;gap:10px"><label class="f">Display name<input type="text" name="displayName" required minlength="2" maxlength="40" autocomplete="off" data-testid="sim-name"></label><label class="f">Email (optional)<input type="email" name="email" maxlength="120" autocomplete="off"></label><div class="row"><button type="submit" class="ib gold" data-testid="submit-sim" ${named("Continue")}>${icon("next")}</button><button type="button" class="ib" data-act="close" ${named("Cancel")}>${icon("close")}</button></div></form>`,
-    events: { submit: { async sim(f) {
-      const fd = new FormData(f);
-      try { await api.signInSim(provider, String(fd.get('displayName') || '').trim(), String(fd.get('email') || '').trim() || undefined); d.close(); snd.confirm(); await (then || afterAuth)('Signed in.'); } catch (e) { snd.error(); toast(e.message, 'error'); }
-    } } },
-  });
-  return d;
-}
-
 let retryTimer = null;
 function watchNet() {
   if (state.get('net') === 'ok') { if (retryTimer) { clearInterval(retryTimer); retryTimer = null; toast('You are back online.'); show(parse()); } return; }
@@ -125,7 +111,6 @@ export function initShell() {
       reportopen() { menu = null; drawTop(); openReport(); },
       report(el) { openReport({ type: el.dataset.type || 'Bug', about: el.dataset.about || '' }); },
       async readall() { try { await api.readAllNotes(); await loadNotes(); state.set({ unread: 0 }); drawTop(); } catch (e) { toast(e.message, 'error'); } },
-      signin(el) { menu = null; drawTop(); openSimSignIn(el.dataset.how); },
       async signout() { try { await api.signOut(); } catch { /* ignore */ } menu = null; await afterAuth('You are signed out.'); navigate('/home'); },
       loadretry() { show(parse()); },
       async netretry() { try { await api.health(); state.set({ net: 'ok' }); show(parse()); } catch { /* still offline; banner stays */ } },

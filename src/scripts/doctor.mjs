@@ -116,8 +116,8 @@ const port = Number(process.env.PORT || 8787);
 const host = process.env.LYRIANVTT_HOST || '127.0.0.1';
 if (!['127.0.0.1', 'localhost', '::1'].includes(host)) say('PROBLEM', `LYRIANVTT_HOST is ${host}. LyrianVTT only runs on this computer for now and will refuse to start.`);
 else ok(`It listens on ${host} only, so nothing else on the network can reach it.`);
-const devAuth = process.env.LYRIANVTT_DEV_AUTH === '1' || (process.env.LYRIANVTT_DEV_AUTH !== '0' && process.env.NODE_ENV !== 'production');
-say(devAuth ? 'WARNING' : 'OK', devAuth ? 'Dev sign-in is on (anyone who can open the page here can sign in as any name). Fine on your own computer; turn it off with LYRIANVTT_DEV_AUTH=0 before sharing it.' : 'Dev sign-in is off.');
+ok('npm start has no developer sign-in and no sample accounts. People sign in with a name and password (docs/SIGN-IN.md).');
+for (const [name, key] of [['Google', 'GOOGLE'], ['Discord', 'DISCORD']]) { const id = process.env[`LYRIANVTT_${key}_CLIENT_ID`], secret = process.env[`LYRIANVTT_${key}_CLIENT_SECRET`]; if (!!id !== !!secret) say('WARNING', `${name} sign-in has one of its two keys set but not the other, so it stays off.`); else ok(`${name} sign-in is ${id ? 'set up' : 'not set up (no keys)'}.`); }
 
 // 8. port
 const free = await new Promise((resolve) => {

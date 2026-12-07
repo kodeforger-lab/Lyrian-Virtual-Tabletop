@@ -38,9 +38,9 @@ test('only the Kode simulated sign-in sees or activates it; a same-named or staf
     assert.equal((await other.get(TM)).status, 404);
     assert.equal((await other.post(`${TM}/activate`)).status, 404);
     // Same display name through another provider is a different account, so it is not the operator.
-    const twin = t.client(); const tw = await twin.post('/api/auth/sim/google', { displayName: 'Kode', email: 'kode@example.test' });
-    assert.equal(tw.status, 200); twin.csrf = tw.body.user.csrf;
-    assert.equal((await twin.get(TM)).status, 404);
+    const twin = t.client(); await twin.signIn('Kode Twin');
+    t.app.db.run("UPDATE users SET display_name = 'Kode' WHERE id = ?", twin.user.id);   // the same name shown, a different stored identity
+    assert.equal((await twin.get('/api/me')).body.user.displayName, 'Kode'); assert.equal((await twin.get(TM)).status, 404);
     // An admin who is not the operator cannot either.
     const first = t.client(); await first.signIn('Avery');
     t.app.db.run("UPDATE users SET staff_level = 'admin' WHERE id = ?", first.user.id);
